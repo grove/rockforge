@@ -79,6 +79,11 @@ establish that every language integration has the same guarantees.
   justified dependencies and revisable planning feedback. Practitioner advice,
   not qualification evidence; the linked course was not evaluated.
 
+- [Coding Agents Don't Know When to Act](https://arxiv.org/abs/2605.07769)
+  motivates testing both needless changes and false abstention; [Evaluating
+  AGENTS.md](https://arxiv.org/abs/2602.11988) motivates concise instructions.
+  Neither study establishes Rockforge's behavior; use its own fixtures.
+
 ## GitHub integration
 
 - [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)

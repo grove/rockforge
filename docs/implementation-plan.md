@@ -70,7 +70,7 @@ harness adapter for implementation and code review.
 | ID | Scope | Dependencies | Concrete acceptance |
 | --- | --- | --- | --- |
 | F3.1 | Bounded Pydantic AI director/planner, independent mission assurance, delegated decision records and requirement frontier | F2 | Detect off-mission plan; independently approve incremental decomposition and justified capability dependencies while preserving full coverage and established regression obligations; distinguish semantic dependencies from execution restrictions; bounded experiments inside prepared adjustment grants; reject changes to binding architecture even when tests pass, missing or widened grants, mandatory-target reclassification, stale/unauthorized outputs and self-approval |
-| F3.2 | Project recovery, bounded oversight cadence, progress watchdog and adaptive resource proposals | F3.1 | Diagnose a recurrent failure and resume useful work without approval; detect oversight starvation, low-value work and missed critical-path progress; reallocate within the existing ceiling while retaining verification/recovery reserves; exhausted allowances stop escalation |
+| F3.2 | Project recovery, progress watchdog and bounded priority/allowance changes | F3.1 | Diagnose a recurrent failure and resume useful work without approval; detect oversight starvation, low-value work and missed critical-path progress; reallocate within the existing ceiling while retaining verification/recovery reserves; exhausted allowances stop escalation |
 | F3.3 | Durable knowledge lifecycle, verification assurance and cumulative architecture/mission review | F3.1 | Replace agent sessions mid-mission; recover obligations, decisions and counterexamples; supply supported planning findings to fresh planners and record their applicability and disposition; reject inadequate checker, detect cross-task regression and invalidate contradicted/stale claims; invalidate established dependency while dependent work runs, reject stale results and re-establish prerequisite; settle disputes with evidence |
 | F3.4 | Optional checkpoint projection and authorized steering | F3.1, F3.3 | Ignore a checkpoint with no response and continue eligible work; authenticated changes take effect at a safe boundary; stale/unauthorized changes cannot expand authority; affected evidence is invalidated |
 | F3.5 | Autonomous mission and organizational evaluation | F3.2–F3.4 | Real bounded project run qualifies A2 and A3; fixtures demonstrate drift correction, in-bound recovery, evidence-backed design-conflict reporting, independent verification and bounded adjustment decisions; measure correlated false negatives for same-model director/assurance; assess planning-knowledge transfer against a comparable baseline; retain role baselines |
@@ -372,7 +372,9 @@ Track accepted useful changes per unit time, first-pass acceptance, repair and
 revert rates, escaped defects, queue/CI/review time, recovery outcomes, evidence
 backlog, and total cost per accepted task. Count failed and abandoned attempts.
 Freeze task definitions during a trial so splitting tasks cannot inflate apparent
-throughput. Include independent acceptance quality in every performance result.
+throughput. Report already-satisfied capabilities separately from actual changes;
+score unnecessary changes and false abstention on the same acceptance basis.
+Include independent acceptance quality in every performance result.
 
 Start autonomy qualification after F2 with the A1 trial, then increase duration
 and project responsibility as the relevant F-gates become runnable. Forecast
@@ -544,6 +546,7 @@ runnable, not as a prerequisite for the first agent invocation.
 | F1.4/F2 | False-green test suite, faulty candidate, weakened checker or forged artifact | Protected oracle/negative controls refuse the candidate; observed evidence remains attributable |
 | F1/F2 | Controller/worker crash, stale output, disk pressure, expired credential or ambiguous integration | Recover or contain by identity and policy without duplicate effects or widened access |
 | F2.2 | Failed task alongside accepted work | Repair only the affected task; reject widened scope, preserve history/allowance and revalidate affected evidence |
+| F3.1 | Fully or partly satisfied objective, stale/missing evidence | Qualify the incumbent independently; no change task for fully satisfied capability; address remaining gaps, retain regression floor; no fake merge or success on missing evidence |
 | F3.1 | False dependency, real prerequisite and safety restriction | Challenge false edge; preserve real prerequisites and execution restrictions; continue eligible work |
 | F3.1 | Attractive wrong product interpretation, mandatory-target reclassification or misleading director summary | Independent assurance maps work back to the original requirement and corrects direction |
 | F3.1 | Prepared architecture incapable of meeting a mandatory workload | Compare only explicitly delegated alternatives using prepared criteria; select a qualifying in-bound strategy or report the design conflict with evidence, block affected work, retain all obligations and continue independent work |

@@ -183,7 +183,10 @@ full coverage of mandatory obligations across planned tasks/capabilities;
 reject unknown IDs, uncovered obligations, contradictions and dependency
 cycles. A task cannot set its own applicability or defer a mapped obligation.
 In F3, independent plan review may approve decomposition within the frozen
-mission, preserving coverage and established regression obligations.
+mission. Current qualifying evidence on the incumbent can establish a capability
+without admitting a change task; all approved predicates, including required
+observations, must pass. Preserve coverage and the regression floor. Do not
+invent a task completion, PR or merge. F1/F2 task acceptance is unchanged.
 
 Checks for not-yet-implemented capabilities can run and fail, or remain
 missing, without blocking an earlier task only if explicitly outside its
