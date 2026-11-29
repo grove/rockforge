@@ -28,10 +28,21 @@ factory. Do not report planned functionality or unexecuted checks as working.
 - Update design and implementation status with behavior changes. Record actual
   commands, versions, results, and limits. Do not silently weaken acceptance
   criteria to close a milestone.
+- Sustained unattended delivery, with zero required human interventions, is the
+  primary objective. Design for bounded diagnosis, recovery and replanning,
+  retaining verified project knowledge across disposable agent sessions. An
+  optional external checkpoint must never be a routine approval gate.
+- Treat the project director, planner, architect and independent mission
+  assurance as logical bounded roles, not privileged agents or additional
+  schedulers. Test whether oversight detects and corrects project drift;
+  a director cannot waive evidence or approve its own plan independently.
 - Fully unattended operation applies inside a provisioned mission and policy.
-  If an operation is outside that grant, record a bounded blocker and continue
-  independent authorized work. This file does not provision credentials or
-  authorize a running deployment.
+  Exhaust reasonable authorized recovery alternatives within the existing
+  allowance, record genuine blockers and continue independent authorized work.
+  This file does not provision credentials or authorize a running deployment.
+- Distinguish implemented F-gates from measured autonomy A-gates. Record
+  observation windows, fault outcomes, actual useful progress and interventions;
+  uptime alone is not evidence of sustained autonomous delivery.
 - Keep database-specific SQL, storage, model checking, and benchmark logic in
   Rockstream. Rockforge consumes their declared evidence through the generic
   project contract.

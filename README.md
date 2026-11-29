@@ -1,6 +1,7 @@
 # Rockforge
 
-**A software factory for unattended, evidence-driven development.**
+**An autonomous software engineering factory for sustained, unattended,
+evidence-driven project delivery.**
 
 Rockforge will take a prepared software project, a bounded mission, and an
 explicit operating policy, then coordinate coding agents through implementation,
@@ -14,11 +15,20 @@ configuration described here are implementation contracts, not available tools.
 
 ## What “fully automated” means
 
-After initial provisioning, an authorized mission needs no routine human task
-dispatch, code review, approval, or milestone promotion. The system must also
-handle interruption, failed checks, exhausted budgets, and unresolved decisions
-without waiting indefinitely for a chat reply. Its terminal outcomes are
-`completed`, `blocked`, `budget_exhausted`, and `cancelled`.
+After initial provisioning, Rockforge owns the entire normal engineering
+feedback loop: planning, architecture within the mandate, implementation,
+verification, review, integration, qualification, diagnosis, and recovery.
+The target is **zero required human interventions during sustained operation**,
+not merely unattended execution of individual tasks. External parties may
+optionally assess progress and steer the mission at checkpoints; silence means
+continue under the existing mandate, never wait for approval.
+
+The factory must actively recover or replan when work stalls, preserve project
+knowledge across disposable agent sessions, and reach an honest terminal
+outcome when progress is no longer possible within its authority or resources.
+Mission outcomes remain `completed`, `blocked`, `budget_exhausted`, and
+`cancelled`. Autonomy does not guarantee mission success or an unlimited supply
+of external inputs.
 
 Completion means the selected requirements have their required evidence. It does
 not mean every imaginable software project can be completed, that tests prove
@@ -66,10 +76,19 @@ or implement domain-specific correctness oracles.
 5. Integrate the checked candidate through protected GitHub rules.
 6. Recheck the resulting revision and unlock eligible dependent work.
 
-Later increments add bounded planning, evidence-based decisions, qualification,
-and controlled upgrades. Each addition must improve real project delivery.
-Running more agents, generating more code, or closing more issues is not itself
-progress.
+Later increments add autonomous planning and recovery, evidence-based
+architectural decisions, persistent project knowledge, optional nonblocking
+checkpoints, and controlled upgrades. Distinct [agent roles](DESIGN.md#agent-roles-and-mission-oversight)
+include a project director that steers the mission and independent mission
+assurance that challenges drift; both remain inside deterministic policy. Each addition must improve real project
+delivery. Running more agents, generating more code, or closing more issues is
+not itself progress.
+
+The [autonomy qualification ladder](docs/implementation-plan.md#7-sustained-autonomy-qualification)
+adds 24-hour, 7-day, 30-day, and 90-day unattended trials and ongoing
+qualification after controlled upgrades. These are evidence windows, not a
+forecast or claims of existing reliability. Safe recovery and useful accepted
+work, not uptime alone, are required.
 
 ## License
 
