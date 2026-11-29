@@ -650,6 +650,19 @@ The initial implementation uses one repair budget, for example three total
 coding attempts per task, capped by policy. Replanning cannot reset attempts or
 spend. No unbounded agent debate or recursive creation of retry tasks.
 
+Keep correction local to the failing task or affected capability. A correction
+brief assembled from existing attempt, task and evidence records identifies the
+failed obligation, verdict and failure class, reproducible evidence, candidate
+and base, permitted repair scope, prior remedies and remaining allowance. Do
+not redispatch unaffected accepted work merely because another task failed.
+Preserve its source changes and history; revalidate or invalidate its evidence
+when dependencies, governing identity or shared invariants change. If a repair
+requires a wider scope, reject the out-of-scope candidate and use the existing
+bounded recovery/replanning path; scope changes require normal admission and
+cannot broaden mission authority. Retry exhaustion is a diagnostic input, not
+proof that the plan is wrong. Codex retains the inner repair loop; this is the
+contract for correction across factory attempt boundaries.
+
 ### Risk and independence
 
 | Change | Acceptance |
@@ -657,6 +670,18 @@ spend. No unbounded agent debate or recursive creation of retry tasks.
 | Ordinary implementation under a stable contract | Registered checks, one independent review, and post-merge observation |
 | Persistence, concurrency, auth, formats, or acceptance infrastructure | Contract-specific failure/negative-control tests and an additional domain review when boundaries cross |
 | New invariant, broader permissions, unsupported release destination | Block unless explicitly covered by the mission's standing decision policy |
+
+Use the existing risk classification and effect policy conservatively: consider
+blast radius (affected capabilities and consumers), reversibility of actual
+consequences, strength and independence of evidence, downstream external
+effects and relevant regression/recovery history. A code revert may not undo
+a migration or deployment. Unknown impact escalates checks or blocks an effect
+whose consequences cannot be bounded under the current grant. Use these
+considerations in task decomposition, admission, verification and recovery;
+no model confidence score substitutes for evidence or permits a prohibited
+effect. Hard-to-reverse effects need the existing explicit standing authority
+and applicable qualification and containment rules, not routine human approval.
+No new risk scoring engine is required.
 
 Different sessions or model families do not guarantee independent reasoning.
 F3.5 explicitly measures correlated false negatives when director and assurance
@@ -1147,6 +1172,18 @@ capability test. Replan on new evidence, not on a timer that repeatedly
 rewrites the roadmap. Prioritize regressions, finishing work, and unblocking the
 critical path before creating more parallel work.
 
+At F3, justify each proposed prerequisite by naming the capability or evidence
+that the dependent task needs and the invariant, interface or obligation it
+protects. Independent planning review challenges unnecessary sequencing,
+missing dependencies and decomposition that splits inseparable obligations.
+Distinguish semantic dependencies from execution restrictions such as conflicting
+ownership, resource capacity, protected integration serialization and effect
+ordering. A lack of a data dependency does not establish safe concurrency;
+apply existing controller restrictions independently of the semantic graph.
+A serial executor can still advance independent eligible work while a true
+prerequisite is blocked. Exploit concurrency only at the existing measured F4
+boundary; no additional graph engine or scheduler is needed.
+
 Execution plans and candidates must conform to the prepared architecture and
 binding decisions. Ordinary implementation choices need no separate design
 approval. Material adjustments require a bounded experiment record referencing
@@ -1211,6 +1248,29 @@ compact views, not the underlying evidence. If material claims cannot be
 reconstructed, refresh or block the affected decision. Keep records bounded,
 searchable and reproducible from retained source and evidence. No vector
 database or new knowledge platform is required.
+
+Separate correction of the present task from learning that changes a later
+plan. At F3, derive candidate planning constraints from independently accepted
+outcomes, reproduced failures and diagnosed causes, not merely from model
+summaries. Reuse the existing knowledge and decision records: state the
+observation, supporting evidence and applicable revisions, the proposed
+planning consequence (for example, group coupled obligations or avoid a
+redundant dependency), scope, limitations and revisit/invalidation condition.
+A supported finding is an input to the planner's handoff, not a new source of
+product requirements, binding architecture, authority or protected acceptance
+rules. Independent assurance checks material consequences, applicability and
+provenance. Record how a later plan applied the relevant finding, why it was
+inapplicable, or what evidence justified a different in-bound choice. A stale,
+contradicted or unresolved finding cannot silently become a binding rule.
+
+Exercise this learning path in F3.3/F3.5: after a diagnosed decomposition or
+sequencing problem, use a fresh planner on a different comparable case and
+independently assess whether the retained finding changes planning decisions
+and improves useful delivery without losing required coverage or weakening
+checks. Compare to a baseline without that finding; count rework, retries,
+time, cost and knowledge maintenance. A null or negative result is admissible
+and must not be reported as improvement. Retain useful F1/F2 evidence through
+existing records; do not implement a new learning subsystem in those gates.
 
 For a useful engineering capability, retain a concise evidence-linked record
 in the existing handoff or decision records: what a fresh authorized worker can

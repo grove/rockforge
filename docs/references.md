@@ -71,6 +71,22 @@ establish that every language integration has the same guarantees.
   integration and retains mission authority, durable domain state,
   independent acceptance and external-effect reconciliation.
 
+## Planning feedback and scoped correction
+
+- *Loops and Graphs: how to stop babysitting agents and only approve the last
+  step (full course)* (article excerpt supplied by the project owner; original
+  publication URL and author not provided; companion course linked in the
+  excerpt: [Agent Layers](https://agent-layers.vercel.app/)). The useful design
+  distinction is bounded correction within a unit versus evidence-backed
+  changes to subsequent decomposition, with justified dependencies, targeted
+  retries and consequence-based gates. Rockforge adapts these ideas in its
+  existing planner, recovery and knowledge lifecycle rather than introducing
+  a graph runtime, new approval stage or permanent learned rules. Safety
+  ordering can exist without a data dependency; scoped findings are revisable;
+  hard-to-reverse effects require standing authorization and qualification.
+  This is practitioner guidance, not evidence of qualified factory behavior.
+  The supplied excerpt, not the linked course, was used for this refinement.
+
 ## GitHub integration
 
 - [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
