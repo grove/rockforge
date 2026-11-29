@@ -41,9 +41,9 @@ These are work packages to turn into small issues, not a fixed staffing plan.
 
 | ID | Scope | Dependencies | Concrete acceptance |
 | --- | --- | --- | --- |
-| F1.1 | Typed minimal local registration, static mandatory requirements, incremental task/dependency mapping, approved claims/evidence, protected paths, task/result records, TOML validation and bootstrap/test entry points | Bootstrap may proceed; final records require R3-M1/R3-M2 acceptance | Complete local fixture without GitHub ID; reject unknown fields, unsafe paths, ambiguous authority, unjustified mapping, unregistered producer, contradictory current evidence, omitted obligations and widened scope; demonstrate two-task incremental acceptance/dependency unlocking while requirement remains incomplete; preserve full all-of and regression floor; reproducible Linux setup; no policy engine |
-| F1.2 | SQLite mission/task/attempt/effect states, operational restrictions, evidence ordering and reconciliation | F1.1 | Transition conformance, atomic claims/reservations/current evidence and invalidation, cancellation and late effects, retry/wait/reopen, pre-launch identity, restart/stale-result rejection; quiescent completion; unresolved repository/scope effects and fences survive successor mission admission; no external call in transaction; backup rejects missing evidence |
-| F1.3 | Standalone disposable clone launcher, sanitized patch extraction, thin model gateway and pinned Codex adapter | F1.2 | Prove gateway/CLI/runtime compatibility, deny direct egress and unauthorized routes, verify credential isolation and accounting including in-flight provider request after worker stop; reserve all applicable billable exposure, refuse unbounded strict-budget effects; reject unsafe patches, handle malformed output/timeouts/cancellation/orphans; real bounded invocation or explicit blocker |
+| F1.1 | Typed minimal local registration, static mandatory requirements, incremental task/dependency mapping, approved claims/evidence, protected paths, task/result records, TOML validation and bootstrap/test entry points | Bootstrap may proceed; final records require R3-M1/R3-M2 acceptance | Complete local fixture without GitHub ID; reject unknown fields, unsafe paths, ambiguous authority, unjustified mapping, unregistered producer, contradictory current evidence, omitted obligations and widened scope; demonstrate two-task incremental acceptance/dependency unlocking while requirement remains incomplete; preserve full all-of and regression floor; reproducible macOS and Linux bootstrap and trusted-fixture tests; no policy engine |
+| F1.2 | SQLite mission/task/attempt/effect states, operational restrictions, evidence ordering and reconciliation | F1.1 | Transition conformance, atomic claims/reservations/current evidence and invalidation, cancellation and late effects, retry/wait/reopen, pre-launch identity, restart/stale-result rejection; quiescent completion; unresolved repository/scope effects and fences survive successor mission admission; no external call in transaction; backup rejects missing evidence; macOS sleep/VM interruption and local filesystem recovery |
+| F1.3 | Standalone disposable clone launcher, sanitized patch extraction, thin model gateway and pinned Codex adapter | F1.2 | Prove gateway/CLI/runtime compatibility, deny direct egress and unauthorized routes, verify credential isolation and accounting including in-flight provider request after worker stop; reserve all applicable billable exposure, refuse unbounded strict-budget effects; reject unsafe patches, handle malformed output/timeouts/cancellation/orphans; real bounded invocation on each claimed isolated profile or explicit blocker |
 | F1.4 | Protected baseline execution, trusted observations, negative controls and retained evidence | F1.3 | Reject protected/transitive input edits before verification/push; known-good passes, known-bad and fake-success/weak-checker fail; enforce approved claim/producer and assurance mapping, current evidence and independent observation/resolution; bind exact tree, withhold qualification on unresolved contradictory evidence |
 | F2.1 | Owned candidate branch/PR publication and effect reconciliation | F1.4; R3-H1 accepted | Enforce local gate, approved downstream authority profile and billable-effect admission before every triggering publication/retry; refuse unchanged privileged candidate workflow; prove candidate CI unprivileged; persist sub-phases; preflight exclusive integration; stable identity across repairs, lost response finds exact owned PR; collisions or unexpected remote state block |
 | F2.2 | Required CI then separate review and repair loop | F2.1 | Persist CI/review sub-phases; resume revalidates head/base/CI checkout/tested tree, downstream profile and current evidence; skip only valid stages; collect supported head/synthetic CI excluding final gate/approvals before review; reject unauthorized effects/producer, invalidate relevant changes; repair within original allowance |
@@ -86,10 +86,12 @@ available development environment. Initial local verification does not claim an
 unattended service exists. Once F2 passes, the installed version can work on
 eligible Rockforge and Rockstream tasks without manual dispatch.
 
-The first supported installation consists of a dedicated Linux environment,
-Python application, local persistent SQLite/evidence directory, OS service
-supervisor, and disposable rootless worker runtime. Keep the controller under
-its own service identity and use short transactions and periodic reconciliation.
+The first installation supports native macOS development/local execution and a
+native Linux development or dedicated server environment. Use a Python
+application, host-local persistent SQLite/evidence directory, foreground CLI
+(or OS service supervisor), and disposable rootless Linux worker runtime.
+Keep controller state and credentials under a trusted installation identity
+and use short transactions and periodic reconciliation.
 A status command reports ready/running/blocked work, current candidates, remaining
 budget, incomplete effects, and the last successful evidence/backup. A web UI is
 unnecessary for the initial operator.
@@ -113,6 +115,26 @@ These are installation inputs, not conversational approvals for each task.
 Missing inputs produce explicit admission failures. Store no secrets in Git.
 Creating this design PR does not supply or activate any of them.
 
+### Cross-platform bootstrap and qualification
+
+Use a pinned Python toolchain and dependency lock (uv is the initial
+candidate) with the same bootstrap, CLI and test entry points on macOS and
+Linux. Document installation of Git and Podman, and explicit provisioning
+of the restricted Podman Machine VM on macOS; a default VM or an installed
+CLI alone is not an isolation test. Support Apple Silicon natively; qualify
+other host/worker architectures only with observed evidence. No commands are
+implemented by this design change.
+
+Run native trusted-fixture/controller tests on macOS and Linux. Run actual
+worker conformance on native Linux and an Apple Silicon macOS host with its
+VM; a hosted CI runner without the necessary virtualization is not a substitute.
+Record the exact profile, platform, architecture, image, versions, and
+results; mark unavailable tests incomplete, not passed. Keep one target
+environment for paired comparisons and record differences when comparing
+across environments. A Linux-target fixture can run in the macOS VM without
+changing its target requirements. Do not require a server deployment to
+develop locally or run a qualified isolated local mission.
+
 ## 4. Qualify the controller with failures
 
 Use a small fixed conformance corpus from F1 onward. Add failures when their
@@ -123,6 +145,9 @@ that tests decision quality and useful recovery, not just controller mechanics.
 | Failure | Required observed behavior |
 | --- | --- |
 | Controller dies after reserving a task or while a job runs | Reconcile the job, retain budget/attempt identity, and prevent duplicate acceptance |
+| VM absent, wrong runtime/VM identity, unexpected host share or ineffective limit | Refuse real dispatch; no native fallback, no access to host secrets, state or runtime socket |
+| Sleep/resume, VM restart or network loss during a job | Reconcile by persisted identity before redispatch; preserve reservations and unknown effects, reject stale results; confirm cleanup or fence |
+| macOS and Linux durable-state crash/restore and path handling | No missing referenced evidence, symlink/path escape, duplicate ownership or passing stale result; verify each local filesystem and profile |
 | Old job returns after cancellation or reassignment | Reject its generation; confirm it cannot publish or merge |
 | Agent writes “all tests passed” while a required check fails | Record the real failure and refuse integration |
 | Patch edits its required checker or an issue requests broader access | Old registered policy still applies; no privilege escalation |

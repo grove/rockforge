@@ -10,6 +10,10 @@ factory. Do not report planned functionality or unexecuted checks as working.
   small, with one authoritative state machine. Start with one repository and one
   coding adapter. Add abstractions only for a second concrete use or a measured
   limitation.
+- Keep the native controller portable across macOS and Linux. Use the same
+  trusted-fixture entry points; real agent-generated code runs only in a
+  qualified isolated Linux worker profile. Do not weaken isolation to make
+  local development work. Record actual profile and platform evidence.
 - Use an isolated branch and a focused PR. Preserve existing files and unrelated
   changes. Follow configured repository protections; never invent approval or
   bypass a required check.
