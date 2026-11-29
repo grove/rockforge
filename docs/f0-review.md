@@ -1,10 +1,11 @@
 # F0 independent review and closure record
 
-Current status: **CONDITIONAL PASS — F0 reopened for six targeted
-dispositions.** The earlier independent PASS on the PR #4 revision is
-preserved below as historical design qualification. The second independent
-review is recorded separately; the corrective design proposals await acceptance.
-F1.1 can begin after its immediate contract dispositions are accepted.
+Current status: **CONDITIONAL PASS — three targeted third-review
+corrections pending acceptance.** The earlier independent PASS on the PR #4
+revision remains historical design qualification. The third review accepted
+four second-review dispositions and partially accepted two. F1.1 bootstrap
+and test infrastructure may begin; finalize its contracts after acceptance
+of R3-M1/R3-M2, and accept R3-H1 before remote publication.
 No runtime or autonomy qualification is claimed.
 
 ## Review provenance
@@ -119,13 +120,65 @@ M1–M4 and S1–S2 remain historical.
 | R2-M3 | Medium | Total billable exposure | Admission reservation across every relevant service and triggered charge; reject unknown/unbounded strict exposure | F1.3 / F1.3, F2.4 |
 | R2-M4 | Medium | CI identity | Distinct B/H/T/C/tested tree/M identities, verified supported head or synthetic merge execution, actual merged observations | F2.2 / F2.2–F2.3 |
 
-These are proposed design corrections in
-[DESIGN.md](../DESIGN.md), [project-contract.md](project-contract.md), and
-[implementation-plan.md](implementation-plan.md), not independent acceptance
-or runtime evidence. Record acceptance or reopening of each disposition.
-F1.1 may start after the immediate completion-predicate and trust-assumption
-contract corrections are accepted; accept the remaining design dispositions
-before their affected gates. Close reopened F0 only after the six design
-dispositions have been accepted. Implementation tests belong to their
-respective gates, not to F0. Prefer executable invariant tests over further
-speculative architecture expansion.
+The third independent review below records the later assessment of these
+dispositions. The second review's corrections alone did not establish runtime
+evidence. Implementation tests belong to their respective gates, not to F0.
+
+
+## Third independent review
+
+The project owner supplied a separate independent review dated 2026-11-29,
+on [`ea457caa33ec30286f66d5fd156e20c52857ca6d`](https://github.com/grove/rockforge/commit/ea457caa33ec30286f66d5fd156e20c52857ca6d),
+merge of [PR #6](https://github.com/grove/rockforge/pull/6). Verdict:
+**CONDITIONAL PASS** — fundamental architecture endorsed, three targeted
+contract corrections required (one high, two medium). No F3–F5 redesign
+or broad implementation delay requested.
+
+### Second-review dispositions assessed at PR #6
+
+| ID | Independent verdict | Remaining issue |
+| --- | --- | --- |
+| R2-H1 | Accepted / design closed | Quiescent completion and persistent obligations adequate |
+| R2-H2 | Accepted / design closed | Single-use exact authorization and exclusive authority adequate |
+| R2-M1 | Partially accepted | Incremental task/dependency predicates; see R3-M1 |
+| R2-M2 | Partially accepted | Approved semantic mapping/current evidence; see R3-M2 |
+| R2-M3 | Accepted / design closed | Total billable exposure and uncertainty addressed |
+| R2-M4 | Accepted / design closed | Verified CI and merge revision identities addressed |
+
+The reviewer reported all seven Markdown files inspected, 46 relative links
+checked with zero missing files/anchors, and valid Python `tomllib` parsing
+of the example verified against blob `b1d97d57fef3d60664eae95e67b1976a4592ce56`.
+These are reported independent checks on that revision, not new executions
+by the author of this record. No controller, gateway/isolation, live GitHub
+rule enforcement or Rockstream qualification was tested.
+
+### Proposed third-review dispositions
+
+| ID | Severity | Finding | Proposed correction | Resolve before / demonstrate during |
+| --- | --- | --- | --- | --- |
+| R3-H1 | High | Candidate publication can trigger privileged code before review; merge may trigger unauthorized release/deployment | Frozen restricted downstream-effect profile, action-specific preflight, disposable unprivileged CI, explicit trust/destination/artifact boundaries, refuse unknown/excessive effects even for PR-only fallback | F2.1 remote publication / F2.1–F2.3 |
+| R3-M1 | Medium | Full requirement checks can deadlock incremental tasks | Static approved incremental task acceptance, capability prerequisite and full all-of predicates; preserve mandatory coverage and established regression floor | F1.1 final records / F1.1, F3.1 |
+| R3-M2 | Medium | Semantic adequacy and current evidence selection underspecified | Installation-approved frozen claim/evidence/producer/trust mapping; deterministic effective verdict; unresolved same-identity failure blocks even after later pass; explicit independent resolution | F1.1 final records / F1.1, F1.4 |
+
+The normative changes are in [DESIGN.md](../DESIGN.md) and
+[project-contract.md](project-contract.md). The
+[implementation plan](implementation-plan.md) includes all five non-blocking
+conformance recommendations (successor mission fences, in-flight model
+accounting after worker stop, merge dispatch invalidation race, dependent
+work invalidation and protected successor/broker evaluation), plus tests
+for the three findings.
+
+### Remaining F0 closure checklist
+
+- Accept or reopen R3-H1, R3-M1 and R3-M2 against the exact corrected revision.
+- Record acceptance of the residual R2-M1/R2-M2 dispositions with the
+  corresponding third-review corrections.
+- Verify the normative contract and conformance cases; preserve exact
+  reviewed revision and independent verdict.
+
+Bootstrap/test infrastructure can proceed immediately. Accept R3-M1/R3-M2
+before final F1.1 record/schema contracts, R3-H1 before enabling remote
+publication, and all three before unconditional F0 closure. This record
+does not self-certify the proposed dispositions. Runtime tests and longer
+autonomy qualification remain implementation-gate evidence. Prefer
+executable conformance over further speculative architectural expansion.

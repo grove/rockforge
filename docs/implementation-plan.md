@@ -1,11 +1,13 @@
 # Implementation plan
 
-Status: F0 reopened after a second independent conditional pass on revision
-`d0d1f985ee2004529b1a3cc7141203304610bde7`; the previous PASS remains historical evidence.
-See [the F0 review record](f0-review.md) for the six proposed dispositions.
-F1.1 can proceed once its immediate contract clarifications are accepted;
-the other dispositions must be accepted before the affected gates.
-F1 onward is unimplemented. Gate
+Status: third independent conditional pass on revision
+`ea457caa33ec30286f66d5fd156e20c52857ca6d`; four second-review dispositions
+accepted, two partially accepted, and three targeted third-review corrections
+proposed. See [the F0 review record](f0-review.md). The earlier PASS remains
+historical evidence. F1.1 bootstrap/test infrastructure can proceed now;
+finalize its record contracts after R3-M1/R3-M2 are accepted, and accept
+R3-H1 before remote publication. Full F0 closure awaits acceptance of the
+three targeted dispositions. F1 onward is unimplemented. Gate
 names describe evidence to obtain, not configured capabilities or a delivery
 forecast. Start with the next runnable behavior, and keep each implementation PR
 focused on one behavior and its meaningful failure cases. Sustained unattended
@@ -39,13 +41,13 @@ These are work packages to turn into small issues, not a fixed staffing plan.
 
 | ID | Scope | Dependencies | Concrete acceptance |
 | --- | --- | --- | --- |
-| F1.1 | Typed minimal local registration, static mandatory requirement/check mapping, protected paths, task/result records, TOML validation and bootstrap/test entry points | F0 (immediate contract disposition accepted) | Complete local fixture loads without GitHub ID; reject unknown fields, unsafe paths, ambiguous authority, omitted checks and widened scope; validate fixed all-of completion predicates and check trust assumptions; distinguish task/candidate acceptance from integrated qualification; no delegated-choice engine; reproducible Linux setup |
-| F1.2 | SQLite mission/task/attempt/effect states, operational restrictions, evidence ordering and reconciliation | F1.1 | Transition conformance, atomic claims/reservations, cancellation and late effects, retry/wait/reopen, pre-launch identity, restart/stale-result rejection; enforce quiescent completion, separate outstanding observation/containment obligations and current qualification; no external call in transaction; backup rejects missing evidence |
-| F1.3 | Standalone disposable clone launcher, sanitized patch extraction, thin model gateway and pinned Codex adapter | F1.2 | Prove gateway/CLI/runtime compatibility, deny direct egress and unauthorized routes, verify credential isolation and accounting; reserve bounded exposure of all applicable billable effects, refuse unbounded strict-budget effects; reject unsafe patches, handle malformed output/timeouts/cancellation/orphans; real bounded invocation or explicit blocker |
-| F1.4 | Protected baseline execution, trusted observations, negative controls and retained evidence | F1.3 | Reject protected/transitive input edits before verification/push; known-good passes, known-bad and fake-success/weak-checker candidates fail; enforce registered check assurance floor, including independent external observation where candidate interference can invalidate required evidence; bind evidence to exact tree and restrict claims to demonstrated trust scope |
-| F2.1 | Owned candidate branch/PR publication and effect reconciliation | F1.4 | Persist local-verification and publication sub-phases/checkpoints; enforce local gate and billable-effect admission before every push including after restart; preflight PR-only/exclusive integration authority before enabling merge; deterministic identity reused across repairs; lost response finds exact owned PR; collisions and unexpected remote state block |
-| F2.2 | Required CI then separate review and repair loop | F2.1 | Persist CI and review sub-phases/checkpoints; restart/resume revalidates exact head/base/CI checkout/tested tree and evidence; skip only valid stages; collect supported head or verified synthetic merge CI excluding final gate/approvals before review; invalidate on relevant change; repair within original allowance |
-| F2.3 | Protected integration and post-merge observation | F2.2 | Demonstrate exclusive PR-only integration and reject other actors, direct pushes, stale same-SHA gate, cancelled authorization, stale head/base, missing/skipped/wrong-source checks; reconcile issued merges; confirm actual merge/tree and required observations; distinguish transient waits from regression, retain obligations without duplicate merge |
+| F1.1 | Typed minimal local registration, static mandatory requirements, incremental task/dependency mapping, approved claims/evidence, protected paths, task/result records, TOML validation and bootstrap/test entry points | Bootstrap may proceed; final records require R3-M1/R3-M2 acceptance | Complete local fixture without GitHub ID; reject unknown fields, unsafe paths, ambiguous authority, unjustified mapping, unregistered producer, contradictory current evidence, omitted obligations and widened scope; demonstrate two-task incremental acceptance/dependency unlocking while requirement remains incomplete; preserve full all-of and regression floor; reproducible Linux setup; no policy engine |
+| F1.2 | SQLite mission/task/attempt/effect states, operational restrictions, evidence ordering and reconciliation | F1.1 | Transition conformance, atomic claims/reservations/current evidence and invalidation, cancellation and late effects, retry/wait/reopen, pre-launch identity, restart/stale-result rejection; quiescent completion; unresolved repository/scope effects and fences survive successor mission admission; no external call in transaction; backup rejects missing evidence |
+| F1.3 | Standalone disposable clone launcher, sanitized patch extraction, thin model gateway and pinned Codex adapter | F1.2 | Prove gateway/CLI/runtime compatibility, deny direct egress and unauthorized routes, verify credential isolation and accounting including in-flight provider request after worker stop; reserve all applicable billable exposure, refuse unbounded strict-budget effects; reject unsafe patches, handle malformed output/timeouts/cancellation/orphans; real bounded invocation or explicit blocker |
+| F1.4 | Protected baseline execution, trusted observations, negative controls and retained evidence | F1.3 | Reject protected/transitive input edits before verification/push; known-good passes, known-bad and fake-success/weak-checker fail; enforce approved claim/producer and assurance mapping, current evidence and independent observation/resolution; bind exact tree, withhold qualification on unresolved contradictory evidence |
+| F2.1 | Owned candidate branch/PR publication and effect reconciliation | F1.4; R3-H1 accepted | Enforce local gate, approved downstream authority profile and billable-effect admission before every triggering publication/retry; refuse unchanged privileged candidate workflow; prove candidate CI unprivileged; persist sub-phases; preflight exclusive integration; stable identity across repairs, lost response finds exact owned PR; collisions or unexpected remote state block |
+| F2.2 | Required CI then separate review and repair loop | F2.1 | Persist CI/review sub-phases; resume revalidates head/base/CI checkout/tested tree, downstream profile and current evidence; skip only valid stages; collect supported head/synthetic CI excluding final gate/approvals before review; reject unauthorized effects/producer, invalidate relevant changes; repair within original allowance |
+| F2.3 | Protected integration and post-merge observation | F2.2 | Demonstrate exclusive PR-only integration; reject competing writers/direct pushes, obsolete same-SHA gate, cancelled authorization, unauthorized merge-triggered deployment, stale head/base and missing/skipped/wrong-source checks; test invalidation between intent and dispatch; reconcile issued merges; verify merge/tree and observations; retain regression obligations without duplicate merge |
 | F2.4 | Operational qualification of the first release | F2.3 | Restore older backup with old installation fenced; reconstruct later effects/usage or block; demonstrate full mission budget across model, CI, infrastructure, external services, storage and cleanup where strict cap claimed; isolation, credential expiry/renewal, disk pressure and exhausted-budget behavior verified; real eligible task unattended |
 
 Durability, isolation, and resource limits are part of the first runner. They are
@@ -63,14 +65,14 @@ invocations through the existing adapter.
 
 | ID | Scope | Dependencies | Concrete acceptance |
 | --- | --- | --- | --- |
-| F3.1 | Role-bound director/planner, independent mission assurance, delegated decision records and requirement frontier | F2 | Independent assurance detects an attractive but off-mission plan; director replans within the mandate; choose between bounded competing architecture experiments using frozen criteria; reject reclassification of failed mandatory targets, stale/unauthorized role outputs and self-approval |
+| F3.1 | Role-bound director/planner, independent mission assurance, delegated decision records and requirement frontier | F2 | Detect off-mission plan; independently approve incremental decomposition and capability dependencies while preserving full coverage and established regression obligations; bounded competing architecture experiments; reject mandatory-target reclassification, stale/unauthorized outputs and self-approval |
 | F3.2 | Project recovery, bounded oversight cadence, progress watchdog and adaptive resource proposals | F3.1 | Diagnose a recurrent failure and resume useful work without approval; detect oversight starvation, low-value work and missed critical-path progress; reallocate within the existing ceiling while retaining verification/recovery reserves; exhausted allowances stop escalation |
-| F3.3 | Durable knowledge lifecycle, verification assurance and cumulative architecture/mission review | F3.1 | Replace all agent sessions mid-mission; recover obligations, decisions and counterexamples; independently reject an inadequate checker, detect injected cross-task regression and invalidate contradicted/stale claims; settle disputes with evidence |
+| F3.3 | Durable knowledge lifecycle, verification assurance and cumulative architecture/mission review | F3.1 | Replace agent sessions mid-mission; recover obligations, decisions and counterexamples; reject inadequate checker, detect cross-task regression and invalidate contradicted/stale claims; invalidate established dependency while dependent work runs, reject stale results and re-establish prerequisite; settle disputes with evidence |
 | F3.4 | Optional checkpoint projection and authorized steering | F3.1, F3.3 | Ignore a checkpoint with no response and continue eligible work; authenticated changes take effect at a safe boundary; stale/unauthorized changes cannot expand authority; affected evidence is invalidated |
 | F3.5 | Autonomous mission and organizational evaluation | F3.2–F3.4 | Real bounded project run qualifies A2 and A3; fixtures demonstrate drift correction, architecture recovery, independent verification and evidence-based decision; measure correlated false negatives for same-model director/assurance; retain role baselines |
 | F4.1 | Sustained operation, continuity/incident recovery and portability | F3.5 | Two real projects use unchanged core; test credential renewal/expiry, dependency/provider outages, resource pressure, scoped incident containment, replacement-host restore with old-owner fencing, and qualified fallback where provisioned |
 | F4.2 | Long-horizon qualification | F4.1 | A4 passes on a real project workload with predeclared evidence and progress thresholds |
-| F5.1 | Protected upgrade authority and compatible state handoff | F4.2 | Successor cannot bypass supervisor; conformance, negative fixtures, canary, single-owner fencing, failed activation and rollback pass |
+| F5.1 | Protected upgrade authority and compatible state handoff | F4.2 | Successor cannot bypass supervisor, manufacture its own conformance evidence or invoke broker by alternate path; conformance, negative fixtures, canary, single-owner fencing, failed activation and rollback pass |
 | F5.2 | Evidence-driven organizational self-improvement and ongoing qualification | F5.1 | Factory identifies a measured weakness, compares role/model/process alternatives with held-out and real outcomes, qualifies its own improvement; protected activation and rollback exercised; A5 maintained |
 
 Operational reliability is a cross-cutting requirement beginning in F1; only
@@ -138,7 +140,7 @@ Add focused F0 follow-up conformance cases at the relevant gate:
 
 | Gate | Failure case and required observation |
 | --- | --- |
-| F1.1 | Local profile needs no GitHub ID; reject dropping mandatory checks or widening paths |
+| F1.1 | Local profile needs no GitHub ID; reject dropping task-mapped or established regression checks or widening paths |
 | F1.2 | Crash after container creation before returned ID persisted: recover by runtime name/labels; stale generation cannot publish |
 | F1.2 | Cancel active states, retry no-candidate failure, wait/reopen with preserved consumption; record late confirmed merge |
 | F1.2/F2.4 | Crash during evidence publication/backup: no committed reference to absent file; verify manifest, reconcile newer effects; GC cannot remove snapshot inputs |
@@ -160,6 +162,26 @@ Second independent review conformance cases (see
 | F1.4 | Candidate compromises in-process checker or fakes success: a mandatory claim requiring independent external evidence cannot pass on that output; reject unsupported assurance scope |
 | F2.2–F2.3 | Check is attached to expected head but CI checked out wrong commit; synthetic merge has wrong base/parents/tree; same tree with revision-sensitive evidence: withhold review/gate or rerun affected checks; verify actual merge and observe actual merged revision |
 | F2.3 | Other actor attempts merge/direct push; old passing gate on same SHA under new policy; cancel after gate publication before dispatch; invalidate or block and reconcile; if dispatch already won, reconcile late success/failure and contain as needed |
+
+Third independent review conformance cases (see
+[review record](f0-review.md#third-independent-review)); implement at the
+named gates, not as additional F0 runtime requirements:
+
+| Gate | Failure case and required observation |
+| --- | --- |
+| F1.1 | R1 needs A and B; T1 establishes A and accepts while B fails/is missing; T2 unlocks on A, preserves A, establishes B; only full current A and B evidence qualifies R1. Reject opportunistic deferral, uncovered requirement or dropped regression floor |
+| F1.1, F1.4 | Missing or unjustified approval, unregistered producer, pass/fail/pass at same identity: no current qualification until independently resolved under registered procedure; historical pass/fail retained; actual producer boundary tested at F1.4 |
+| F1.2 | Non-success terminal mission has ambiguous effect; successor targets same scope: retain repository-level fence/obligation and block conflicting work until reconciled |
+| F1.3 | Worker stops while model request remains in flight: retain reservation and account confirmed/uncertain exposure without double counting |
+| F2.1–F2.3 | Unchanged workflow executes candidate with privileged credential, runner, cache/artifact or unauthorized destination: publication refused; negative controls prove candidate CI cannot acquire privilege/create unauthorized effect; merge would trigger unauthorized release/deployment: refuse merge |
+| F2.3 | Invalidate authorization between recording merge intent and network request: before durable dispatch boundary no request; after boundary reconcile potentially issued effect, never restart blindly |
+| F3.3 | Regression invalidates established capability during dependent work: freeze affected promotion, invalidate evidence, stop/revalidate and reject stale results until prerequisite restored |
+| F5.1 | Successor manufactures apparent conformance or attempts privileged broker alternate path: independent evaluator/broker rejects, no authority activation |
+
+Use executable invariant and fault-injection tests as the primary refinement
+mechanism. For F1.2, exercise consequential transition sequences against a
+small reference state model; deterministic table-driven or stateful
+property-based tests are acceptable. No new framework is required.
 
 Also test the gate itself: removing a necessary check, inventing a passing
 artifact, or accepting a stale review must be detected. Log redaction and artifact

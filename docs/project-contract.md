@@ -128,9 +128,9 @@ Installation inputs remain outside worker write access.
 | Record | Minimum fields and validation |
 | --- | --- |
 | Installation policy | `policy_id`, `revision`, `profile` (local or github), `repository_identity` (local ID and approved canonical path, or GitHub ID and owner/name), `target_branch`, `worker_image_digest`, `setup_recipe_digest`, `protected_paths`, `allowed_paths`, `allowed_check_ids`, `limits` (attempt count/time, concurrency, CPU/memory/disk, patch/artifact bytes, recovery/cleanup reserve, model request/exposure allowance and applicable total billable-effect allowance), `model_route` (approved route ID or none for fake-agent fixture); F2 adds app credential handles and owned branch namespace; no secrets exposed to jobs |
-| Registration | `registration_id`, `policy_revision`, `source_commit`, `contract_digest`, `project_config` (validated v1), `environment_digest`, `mandatory_requirements` (IDs, source references, nonempty `required_check_ids`, `required_observation_ids`, `completion_predicate` as defined below), `checks` (registered records), `mission_allowance` capped by policy |
+| Registration | `registration_id`, `policy_revision`, `source_commit`, `contract_digest`, `project_config` (validated v1), `environment_digest`, `mandatory_requirements` (IDs, source references, nonempty `required_check_ids`, `required_observation_ids`, `completion_predicate` as defined below), `checks` (registered records), `approved_claim_mapping` and `incremental_acceptance` (frozen mappings defined below), `mission_allowance` capped by policy |
 | Registered check | `id`, `recipe_digest`, `argv`, `timeout_seconds`, `runner_image_digest`, `protected_inputs` (paths/digests or pinned external harness digest), `success_rule` (registered predicate ID: F1 observed status plus required independent observations), `applicability` (F1 always for required checks), `negative_controls` (fixture IDs and expected failures), `expected_evidence`, `trust_assumption` (boundary, assumptions and permitted claim scope as defined below) |
-| Prepared task | `task_id`, `registration_id`, `requirement_ids`, `objective`, `exclusions`, `dependencies`, `allowed_paths`, `required_check_ids`, `acceptance_cases`, `risk` (ordinary or escalated), `limits` (attempt/time/resource allowance); may narrow scope/limits and add checks, never drop mapped checks or override protected inputs |
+| Prepared task | `task_id`, `registration_id`, `requirement_ids`, `objective`, `exclusions`, `dependencies` (approved prerequisite capability IDs), `allowed_paths`, `required_check_ids`, `required_observation_ids`, `acceptance_cases`, `risk` (ordinary or escalated), `limits` (attempt/time/resource allowance); may narrow scope/limits and add checks, never drop task-mapped or established regression obligations, override protected inputs or alter full requirement predicates |
 | Attempt/result | Controller assigns `task_id`, `attempt_id`, `generation`, `base_commit`, `policy_revision`, reservation/deadlines and runtime identity. Agent repeats task/attempt/generation/base/policy, `status` (candidate, blocked, failed), `candidate_patch_ref` (required for candidate), `summary`, `diagnostics`, `findings`, `artifact_refs`. Reject stale or mismatched identity; reports and patches untrusted; only controller records accepted tree/commit and observed evidence |
 
 F1.1 represents each mandatory requirement's completion predicate as the fixed
@@ -145,23 +145,75 @@ policy interpreter. F1.1 tests the conjunction with small synthetic evidence
 records: absent, failing, stale, mismatched-revision or insufficient-trust
 evidence must not satisfy it.
 
-A task advances requirements; a completed task is not a completion predicate.
-F1 local candidate acceptance concerns the exact verified local tree only;
-it does not assert qualification of integrated project state. F2 integrated
-qualification evaluates required evidence at the applicable current merged
-revision, using only explicitly validated evidence relationships permitted
-by the registered check, and required post-merge observations at that revision.
-Mission completion additionally requires the quiescent boundary in the design.
+### Incremental acceptance and dependency contracts
+
+Keep three distinct predicates, each evaluated against current admissible
+evidence at its applicable revision and governing identity:
+
+- **Task acceptance:** all frozen incremental checks/observations and
+  applicable protected regression obligations pass. F1 accepts only the
+  verified local candidate; F2 task completion also requires authorized
+  integration and required post-merge observations.
+- **Dependency satisfaction:** the specifically named prerequisite capability
+  has its registered evidence predicate satisfied at the applicable base for
+  dependent work, not merely a completed task label. In the local-only fixture
+  use an accepted local candidate tree; in F2 use the observed integrated
+  revision. Verify ancestry/identity and rerun or invalidate evidence on
+  changes unless explicitly approved relationships support reuse.
+- **Requirement completion:** the unchanged full mandatory `all_of` predicate
+  passes at the applicable qualified revision. Task acceptance and a subset
+  of established dependencies do not substitute for it. Mission completion
+  additionally requires the quiescent boundary in the design.
+
+For F1.1, the installation approves a static `incremental_acceptance` mapping
+of task IDs to incremental check/observation IDs, prerequisite capability IDs
+and established capability IDs. Each capability has a stable ID and nonempty
+all-of evidence set drawn from the approved requirement mapping. Record
+always-required baseline checks and the applicable regression floor. Preserve
+full coverage of mandatory obligations across planned tasks/capabilities;
+reject unknown IDs, uncovered obligations, contradictions and dependency
+cycles. A task cannot set its own applicability or defer a mapped obligation.
+In F3, independent plan review may approve decomposition within the frozen
+mission, preserving coverage and established regression obligations.
+
+Checks for not-yet-implemented capabilities can run and fail, or remain
+missing, without blocking an earlier task only if explicitly outside its
+approved incremental and regression set. Retain true nonpassing requirement
+evidence; never manufacture a pass or `not_applicable` result. Unconditional
+baseline, risk-specific and established regression obligations cannot be
+excluded. If a future capability is inseparable from an always-required
+baseline or invariant, require a different plan rather than weaken that check.
+
+Establishing a capability adds its evidence obligations to the regression
+floor for subsequent affected changes. On regression, invalidate dependent
+evidence conservatively, freeze affected promotion, stop/revalidate in-flight
+dependent work and reject stale results until the prerequisite is re-established.
+File paths alone do not prove semantic noninterference.
+
+In a two-task fixture, R1 requires A and B. T1 establishes A while B remains
+incomplete; T1 passes its registered incremental and baseline checks and
+unlocks T2 using A evidence. T2 preserves A and establishes B. Only current
+passing A and B evidence satisfies R1. F1.1 tests the predicates using synthetic
+local revisions, without executing workers or claiming a merge. F1.2 onward
+persists/enforces these decisions.
 
 Each registered check has a mandatory structured `trust_assumption` record:
 `boundary` (in-process or independent external observation), `assumptions`
 (nonempty registered conditions), and `claim_scope` (the behavior/evidence
-the method can support). Validate that the mapped requirement's claim is
-within that scope and that independent observation is required wherever
-candidate interference can invalidate mandatory evidence. Unknown or
-unjustified trust assumptions cannot satisfy a mandatory check. The schema
-records the registered assumption in F1.1; F1.4 demonstrates the boundary
-and rejects insufficient evidence.
+the method can support). Semantic adequacy is an installation-owned approval at registration, not
+something a schema or controller can infer from prose. The frozen
+`approved_claim_mapping` names claim IDs, source references, required evidence
+IDs, permitted producer IDs, required trust boundaries and registered success
+predicates, with approving authority and a revision/digest of its rationale.
+The approver must justify why the check supports the claim and whether
+candidate interference necessitates independent external observation. The
+loader verifies approval provenance against installation policy, exact
+references, coverage and declared boundary/scope compatibility; it cannot
+prove the approval's domain reasoning correct. Reject absent, unauthorized,
+contradictory or explicitly unjustified approvals. Agents cannot approve
+mappings or broaden claims. F1.1 tests deterministic enforcement with fixtures;
+F1.4 demonstrates the producer/trust boundary. Changes require the existing
+protected registration process.
 
 For the smallest fixture register policy `local-demo@1`, approved source
 `demo`, branch `main`, pinned image/setup and offline caches, allowed
@@ -170,7 +222,8 @@ check `baseline` with an independently observable expected result and
 explicit trust assumption, and mandatory requirement `R1` with predicate
 `all_of`, required check `baseline` and its registered required observations.
 Task `T1` advances `R1`, changes only `src/`, has no dependencies and
-requires `baseline`. The fixture supplies actual limits, digests and
+requires `baseline` in its approved incremental mapping. Include the approved
+claim/producer mapping and the two-task predicate case described above. The fixture supplies actual limits, digests and
 known-good/bad candidates; placeholders do not pass the loader. A task
 with no checks, another registration, widened path or baseline override fails.
 F1 needs no delegated-choice or role hierarchy engine.
@@ -242,6 +295,38 @@ must include known bad candidates and negative controls that the independent
 check actually detects. Capability/profile qualification links all mandatory
 results to the exact candidate and records absent or stale evidence as such.
 
+### Current evidence and contradictory observations
+
+Maintain immutable evidence records and a deterministic effective verdict per
+registered evidence requirement. At minimum a record identifies its
+`evidence_id`, evidence slot ID, producer ID, run/attempt and controller-assigned
+observation sequence, full candidate/revision/contract/policy/environment/
+recipe identity, observed outcome (pass, fail, missing or invalid), artifact
+digests and any explicit resolution reference. Trusted harness/adapter
+observations establish producer identity, not worker self-assertion. The approved
+mapping and registered success predicate determine admissibility. Reject or
+quarantine unregistered producers and invalid identity/provenance; neither can
+supply passing evidence. Stale records remain historical.
+
+The effective verdict derives from admissible observations for the governing
+identity, not existence of a historical pass or the newest timestamp. No
+admissible pass is nonpassing. A required pending/failed rerun or unresolved
+conflicting observation withholds a passing verdict. Pass followed by fail is
+nonpassing; another pass alone cannot erase the unresolved failure. A later
+admissible failure invalidates affected task/dependency/requirement qualification
+and triggers containment. A new revision may be qualified only on current
+evidence; changing identity cannot erase outstanding containment obligations.
+
+Only a predeclared bounded resolution procedure with independent registered
+evidence and an approved disposition referencing conflicting records may
+supersede a same-identity failure (e.g., a demonstrated infrastructure fault
+and valid independent rerun). No author override or majority vote. Unresolved
+contradictions or exhausted resolution allowance remain nonpassing. Preserve
+all records and resolution history. Recompute on identity/mapping/evidence
+change; in F1.2 persist effective verdict and invalidation atomically with
+affected state transitions. F1.1 tests the pure selection/predicate rules
+with synthetic records; F1.4 qualifies actual collection and resolution.
+
 ### Protected verification
 
 Registration resolves the baseline recipe and all transitive trusted inputs:
@@ -306,7 +391,8 @@ coordinate changes to rules or privileges only after stopping and reconciling
 integration. Test effective rules and actual API behavior; if the host or
 repository cannot enforce this combination without a bypass, the initial
 profile is not admissible for unattended integration. The factory may still
-produce checked PRs without automatic merge. Independent agent review is mandatory at
+produce checked PRs without automatic merge only when the downstream effect
+profile admits publication. Independent agent review is mandatory at
 the controller gate. If existing policy requires PR approvals, admit only
 after a distinct eligible reviewer identity and permissions are provisioned
 and demonstrated. Never self-approve or weaken repository rules.
@@ -315,6 +401,50 @@ merge authorization. Cancellation, authority changes and evidence invalidation
 must serialize against dispatch; reconcile any already-issued merge and
 obsolete gate effect. The final authority and CI identity rules are in
 [the design](../DESIGN.md#6-integration-and-evidence).
+
+### Publication and downstream effect profile
+
+Before a remote write that may trigger execution (branch creation/push/update,
+PR creation/update, check publication, workflow rerun, merge), require a
+frozen installation-approved downstream effect profile for the action and
+destination. Register repository identity, effective workflow/configuration
+and rule/settings revisions, events/ref filters, triggered workflows and
+recursively triggered automation (reusable workflows, webhooks, Apps,
+external integrations, deferred jobs, release/deployment automation), pinned
+trusted executables, execution identities/permissions, runner isolation,
+secrets/credentials, network and destination grants, artifact/cache
+readers/writers and bounded billable exposure. Include source and artifact
+disclosure to the remote repository and its readers. Use explicit restricted
+provisioning, not a general workflow scanner or an assumption that unchanged
+workflow files are safe.
+
+Candidate-triggered CI requires disposable isolated runners, no privileged
+repository/cloud/deployment credentials, no write-capable repository token
+or OIDC identity granting elevated authority, and no access to controller
+state, gate credentials, production resources or privileged persistent
+runners. Supply only approved read access and explicitly scoped test
+resources/egress. Separate candidate caches/artifacts from trusted ones;
+candidate outputs are untrusted and cannot flow into privileged automation
+without protected provenance and validation. Candidate code and dependencies
+remain untrusted even when the triggering workflow is unchanged.
+
+For each triggering action, preflight the effective profile against its
+approved snapshot, demonstrate enforcement, reserve downstream exposure and
+journal the intent. Unreadable, unknown or excessive authority, changed
+settings or uncertain trigger chains block the action, including checked-PR-only
+fallback. Coordinate administrator changes with the integration fence;
+unexpected changes freeze triggering actions pending reconciliation and
+containment. Never weaken checks or permissions to pass preflight.
+Release/deploy effects need their own standing grant and demonstrated
+restricted profile; default F2 has none. Refuse even an otherwise passing
+merge if it would trigger unauthorized deployment/publication. This
+precondition complements exact merge authorization and independent review.
+
+Prove on a disposable repository that an unchanged privileged workflow
+executing ordinary candidate code causes publication refusal, that candidate
+CI cannot acquire privileged credentials or create unauthorized effects, and
+that an unauthorized merge-triggered deployment prevents merging. If the
+restrictions cannot be demonstrated, the remote action is unsupported.
 
 One owned branch/PR per task execution identity:
 `rockforge/<installation-id>/<mission-id>/<task-id>` with Git-ref-safe

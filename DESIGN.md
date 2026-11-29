@@ -301,9 +301,10 @@ applicable grant wins; ambiguous authority is not inferred from agent text.
 
 A target marked mandatory is not adjustable merely because it is numerical.
 Do not infer which layer a statement belongs to from the document heading or
-a model's interpretation. In F1, registration validates only a static mapping of mandatory requirement
-IDs, required check IDs, protected inputs and allowed scope. Reject unknown
-obligations, omitted checks and attempted overrides; no constitution
+a model's interpretation. In F1, registration validates only a static approved mapping of mandatory
+requirements, incremental task/capability predicates, claims to evidence,
+protected inputs and allowed scope. Reject uncovered obligations, omitted
+mapped checks and attempted overrides; no constitution
 interpretation or delegated-choice engine is needed in F1. F3 adds
 typed, revision-bound proposals for delegated choices and plan/architecture
 changes. Each approved change records the reason, old and new decisions,
@@ -390,9 +391,16 @@ regressed task does not dispatch implementation as though its original merge
 never happened. Linked containment tasks use normal admission and remaining
 allowance. Even a cancelled task can retain a confirmed merge and require
 containment; cancellation cannot erase history or qualify a requirement.
-Dependencies unlock on current applicable qualifying evidence, not a task
-label. Invalidate affected downstream evidence and suppress affected promotion
-on regression.
+Dependencies unlock on current evidence for the specifically registered
+prerequisite capability, not a task label or necessarily the full requirement.
+Task acceptance, dependency satisfaction and full requirement completion
+are distinct predicates in the [incremental acceptance contract](docs/project-contract.md#incremental-acceptance-and-dependency-contracts).
+Established capabilities enter the regression floor. Invalidate affected
+downstream evidence and suppress promotion on regression; stop/revalidate
+in-flight dependent work and reject stale results. Observation obligations
+and integration fences are repository/scope-level and survive mission
+termination; successor mission admission must respect unresolved effects
+and restrictions in that scope.
 
 Transient post-merge infrastructure failures or missing observation retain the
 merge and enter bounded observation waits; no inferred product defect or
@@ -541,6 +549,9 @@ administrator deliberately breaking the boundary.
    repository, using a non-forced update of the owned branch. Use normal
    merge/update or repair on conflict. Run path and local protected checks for
    exact `(H,B)` before publication; no ordinary protected/workflow edits pushed.
+   Preflight the frozen downstream effect profile for the specific remote
+   action, including triggered code execution, credentials, destinations and
+   reserved exposure. No publication if the profile is unknown or excessive.
 2. Publish/update the uniquely owned candidate PR. Wait for required remote CI
    excluding the final Rockforge gate and PR approvals. Check exact candidate,
    expected source, tested revision/tree and actual job set using the CI identity
@@ -555,7 +566,9 @@ administrator deliberately breaking the boundary.
    obsolete published gate result. Do not treat an old success on the same SHA
    as authorization under a new policy or after cancellation. If the remote
    result or authority boundary is uncertain, freeze integration until resolved.
-4. Recheck head, base, effective rules, checks and review. Emit controller-owned
+4. Recheck head, base, effective rules, checks, review and downstream effect
+   profile for gate publication and merge, including deployment triggers.
+   Emit controller-owned
    acceptance for the verified head as required by the supported GitHub rule
    profile, revalidate the controller authorization immediately before dispatch,
    request a merge commit with expected head SHA H, then reconcile actual
@@ -569,6 +582,15 @@ administrator deliberately breaking the boundary.
    integration/promotion and creates a linked checked repair/revert task.
    Revert against current main and dependent changes; never reset a shared
    branch or automatically roll back durable production data as a code revert.
+
+The controller enforces the frozen approved claim/evidence mapping and
+current-evidence selection in the [project contract](docs/project-contract.md#current-evidence-and-contradictory-observations).
+Protected registration approval establishes the intended semantic support;
+runtime validation enforces that approval, not semantic truth. An admissible
+later failure or unresolved conflicting observation invalidates affected
+qualification, even when the candidate identity is unchanged. Preserve
+historical passes and failures; a new pass cannot silently supersede a
+negative result. Resolve only through registered independent evidence.
 
 ### Remote CI and merge evidence identity
 
@@ -881,8 +903,15 @@ instructions. A model review alone does not enforce security.
 The initial container profile shares a host kernel and is not advertised as
 hostile multi-tenant isolation. Use dedicated compute and upgrade to disposable
 VMs before accepting that threat model. Do not execute arbitrary public PR code
-on a persistent privileged runner. Registered project CI is unprivileged; any
-cloud qualification runs in a separate scoped environment with cleanup limits.
+on a persistent privileged runner. Candidate publication is an execution
+boundary, even for an unchanged workflow or a checked PR that will not merge.
+Before any triggering write, enforce the registered [downstream effect profile](docs/project-contract.md#publication-and-downstream-effect-profile),
+including recursively triggered workflows/integrations, credentials, runner
+privileges, artifacts/caches, permitted external destinations and release or
+deployment effects. Candidate CI is unprivileged and disposable; cloud
+qualification runs in a separate explicitly scoped environment with cleanup
+limits. Unknown or excessive downstream authority blocks the triggering
+write, not just the later acceptance gate.
 
 ## 9. Planning, decisions, and qualification
 
@@ -893,9 +922,12 @@ scope, budget, and duplicate identities; an independent planning review checks
 coverage and whether acceptance matches the requirement. Semantic correctness
 of a plan is not something schema validation can prove.
 
-Accepted plans bind task IDs to requirement IDs. Split tasks retain the parent's
-unmet obligations. Completed issues and a green dashboard cannot satisfy a
-missing capability test. Replan on new evidence, not on a timer that repeatedly
+Accepted plans bind task IDs to requirement IDs and prerequisite capabilities.
+Independently reviewed splits retain the parent's unmet obligations and
+already-established regression floor. Partial incremental acceptance may
+unlock specific dependencies while full requirement evidence remains
+nonpassing. Completed issues and a green dashboard cannot satisfy a missing
+capability test. Replan on new evidence, not on a timer that repeatedly
 rewrites the roadmap. Prioritize regressions, finishing work, and unblocking the
 critical path before creating more parallel work.
 
@@ -1086,7 +1118,8 @@ read-only policy file alone cannot constrain code that holds the credentials.
 This is a prerequisite for F5, not another service to build in F1/F2.
 
 The incumbent produces a versioned successor artifact. The supervisor validates
-independent conformance evidence, replays retained workflow fixtures, and starts
+independent conformance evidence from its protected evaluator, not evidence
+manufactured by the successor, replays retained workflow fixtures, and starts
 a canary against disposable resources. It quiesces the old controller and fences
 its workers before activating a single new owner. It keeps a known-good binary
 and a supported state rollback path. Irreversible state migrations are outside
