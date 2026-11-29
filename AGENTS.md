@@ -10,11 +10,16 @@ factory. Do not report planned functionality or unexecuted checks as working.
   small, with one authoritative state machine. Start with one repository and one
   coding adapter. Add abstractions only for a second concrete use or a measured
   limitation.
-- Use Python, uv, Pydantic, the direct Codex harness, and Pydantic AI for
+- Start with F1.0: establish the protected Codex baseline and evaluate native
+  Goals/CLI/app-server and Symphony reuse. Delegate the inner engineering
+  loop to Codex. Implement only measured gaps in factory guarantees; do not
+  duplicate harness context, planning, tools or repair loops.
+- Use Python, uv, Pydantic, one qualified Codex integration and Pydantic AI for
   bounded reasoning as its roles enter F3. Keep standard SQLite and local
-  artifacts. DBOS is conditional on the comparative spike; retain domain-owned
-  state and the SQLite fallback. Do not add deferred frameworks, a shared
-  runtime package or a second scheduler. Qualify actual external effects.
+  artifacts. DBOS is optional, only for a residual gap and a passing comparative
+  spike. Retain domain-owned state and the SQLite fallback. Do not add deferred
+  frameworks, a shared runtime package or a second scheduler. Qualify actual
+  external effects.
 - Keep the native controller portable across macOS and Linux. Use the same
   trusted-fixture entry points; real agent-generated code runs only in a
   qualified isolated Linux worker profile. Do not weaken isolation to make

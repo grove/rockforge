@@ -9,7 +9,7 @@ testing, independent review, integration, and qualification. Rockstream 2 is the
 first intended integration project. Rockforge should eventually build and
 qualify its own successor using the same project interface.
 
-**Status: F0 closed at design level; F1.1 is next.** The three outstanding
+**Status: F0 closed at design level; F1.0 baseline assessment is next.** The three outstanding
 third-review dispositions have been accepted in a scoped technical follow-up,
 and the owner directed closure. See the [review and closure record](docs/f0-review.md)
 for the reviewed revision, review scope and remaining implementation evidence.
@@ -77,11 +77,15 @@ changes; independently collected evidence controls acceptance.
 
 The preferred stack is Python, uv, Pydantic, Codex, SQLite, Git and Podman,
 with Pydantic AI for bounded reasoning and oversight as those roles are
-introduced. Embedded DBOS is the preferred durable-execution candidate,
-subject to a comparative qualification spike; the original SQLite controller
-remains the fallback. Rockforge and Rockwright remain separate repositories
-and independent runtimes. The [design](DESIGN.md#3-technology-decisions)
-explains the choices and deferred dependencies.
+introduced. First evaluate Codex Goals, noninteractive execution, app-server
+and reusable Symphony mechanisms against a protected local task. Delegate
+the inner engineering loop to the harness and build only missing factory
+capabilities. Start with the smallest qualifying SQLite domain controller;
+consider embedded DBOS only if the baseline exposes a durable-execution gap
+that it can close with a net reduction in complexity. Rockforge and Rockwright
+remain separate repositories and independent runtimes. See the
+[F1.0 baseline and capability assessment](docs/implementation-plan.md#f10-baseline-and-capability-assessment)
+and [technology decisions](DESIGN.md#3-technology-decisions).
 
 ## Read the proposal
 

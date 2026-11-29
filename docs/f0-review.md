@@ -237,7 +237,11 @@ owner-directed design gate is closed; runtime qualification remains separate.
 - [x] Record owner-directed closure and advance to F1.1 without relaxing
   implementation gates.
 
-Start F1.1. Prefer executable conformance over further speculative
+Start F1.1 (the next increment at the closure revision). The subsequent
+[implementation plan](implementation-plan.md#f10-baseline-and-capability-assessment)
+adds F1.0 before finalizing F1.1–F1.3; this does not reopen the recorded F0
+findings or relax their implementation obligations. Prefer executable
+conformance over further speculative
 architecture expansion. Material changes to binding contracts still require
 the applicable review; the scoped closure does not substitute for independent
 review of changes authored by the follow-up reviewer or for runtime evidence.
