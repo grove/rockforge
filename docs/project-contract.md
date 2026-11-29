@@ -127,16 +127,48 @@ Installation inputs remain outside worker write access.
 
 | Record | Minimum fields and validation |
 | --- | --- |
-| Installation policy | `policy_id`, `revision`, `profile` (local or github), `repository_identity` (local ID and approved canonical path, or GitHub ID and owner/name), `target_branch`, `worker_image_digest`, `setup_recipe_digest`, `protected_paths`, `allowed_paths`, `allowed_check_ids`, `limits` (attempt count/time, concurrency, CPU/memory/disk, patch/artifact bytes, recovery/cleanup reserve, model request/exposure allowance), `model_route` (approved route ID or none for fake-agent fixture); F2 adds app credential handles and owned branch namespace; no secrets exposed to jobs |
-| Registration | `registration_id`, `policy_revision`, `source_commit`, `contract_digest`, `project_config` (validated v1), `environment_digest`, `mandatory_requirements` (IDs, source references, nonempty required check IDs), `checks` (registered records), `mission_allowance` capped by policy |
-| Registered check | `id`, `recipe_digest`, `argv`, `timeout_seconds`, `runner_image_digest`, `protected_inputs` (paths/digests or pinned external harness digest), `success_rule` (registered predicate ID: F1 observed status plus required independent observations), `applicability` (F1 always for required checks), `negative_controls` (fixture IDs and expected failures), `expected_evidence` |
+| Installation policy | `policy_id`, `revision`, `profile` (local or github), `repository_identity` (local ID and approved canonical path, or GitHub ID and owner/name), `target_branch`, `worker_image_digest`, `setup_recipe_digest`, `protected_paths`, `allowed_paths`, `allowed_check_ids`, `limits` (attempt count/time, concurrency, CPU/memory/disk, patch/artifact bytes, recovery/cleanup reserve, model request/exposure allowance and applicable total billable-effect allowance), `model_route` (approved route ID or none for fake-agent fixture); F2 adds app credential handles and owned branch namespace; no secrets exposed to jobs |
+| Registration | `registration_id`, `policy_revision`, `source_commit`, `contract_digest`, `project_config` (validated v1), `environment_digest`, `mandatory_requirements` (IDs, source references, nonempty `required_check_ids`, `required_observation_ids`, `completion_predicate` as defined below), `checks` (registered records), `mission_allowance` capped by policy |
+| Registered check | `id`, `recipe_digest`, `argv`, `timeout_seconds`, `runner_image_digest`, `protected_inputs` (paths/digests or pinned external harness digest), `success_rule` (registered predicate ID: F1 observed status plus required independent observations), `applicability` (F1 always for required checks), `negative_controls` (fixture IDs and expected failures), `expected_evidence`, `trust_assumption` (boundary, assumptions and permitted claim scope as defined below) |
 | Prepared task | `task_id`, `registration_id`, `requirement_ids`, `objective`, `exclusions`, `dependencies`, `allowed_paths`, `required_check_ids`, `acceptance_cases`, `risk` (ordinary or escalated), `limits` (attempt/time/resource allowance); may narrow scope/limits and add checks, never drop mapped checks or override protected inputs |
 | Attempt/result | Controller assigns `task_id`, `attempt_id`, `generation`, `base_commit`, `policy_revision`, reservation/deadlines and runtime identity. Agent repeats task/attempt/generation/base/policy, `status` (candidate, blocked, failed), `candidate_patch_ref` (required for candidate), `summary`, `diagnostics`, `findings`, `artifact_refs`. Reject stale or mismatched identity; reports and patches untrusted; only controller records accepted tree/commit and observed evidence |
+
+F1.1 represents each mandatory requirement's completion predicate as the fixed
+enum `all_of`: every registered required check and required observation must
+have a passing, applicable result for the same registered target revision
+and governing identity. Observation IDs reference registered expected evidence
+requirements; the list may be empty only if the frozen requirement truly needs
+no additional observation. The nonempty check list, observation IDs, predicate
+and source reference are mandatory fields; reject unknown predicates, dangling
+IDs and omissions of mandatory evidence. No general expression language or
+policy interpreter. F1.1 tests the conjunction with small synthetic evidence
+records: absent, failing, stale, mismatched-revision or insufficient-trust
+evidence must not satisfy it.
+
+A task advances requirements; a completed task is not a completion predicate.
+F1 local candidate acceptance concerns the exact verified local tree only;
+it does not assert qualification of integrated project state. F2 integrated
+qualification evaluates required evidence at the applicable current merged
+revision, using only explicitly validated evidence relationships permitted
+by the registered check, and required post-merge observations at that revision.
+Mission completion additionally requires the quiescent boundary in the design.
+
+Each registered check has a mandatory structured `trust_assumption` record:
+`boundary` (in-process or independent external observation), `assumptions`
+(nonempty registered conditions), and `claim_scope` (the behavior/evidence
+the method can support). Validate that the mapped requirement's claim is
+within that scope and that independent observation is required wherever
+candidate interference can invalidate mandatory evidence. Unknown or
+unjustified trust assumptions cannot satisfy a mandatory check. The schema
+records the registered assumption in F1.1; F1.4 demonstrates the boundary
+and rejects insufficient evidence.
 
 For the smallest fixture register policy `local-demo@1`, approved source
 `demo`, branch `main`, pinned image/setup and offline caches, allowed
 `src/`, protected `tests/baseline/` and `scripts/check.sh`, required
-check `baseline`, and mandatory requirement `R1` referencing it.
+check `baseline` with an independently observable expected result and
+explicit trust assumption, and mandatory requirement `R1` with predicate
+`all_of`, required check `baseline` and its registered required observations.
 Task `T1` advances `R1`, changes only `src/`, has no dependencies and
 requires `baseline`. The fixture supplies actual limits, digests and
 known-good/bad candidates; placeholders do not pass the loader. A task
@@ -236,10 +268,17 @@ Trusted launch, timeout, process observation, expected-result evaluation and
 artifact ingestion remain outside candidate write access. Candidate stdout,
 exit status or files alone do not establish that assertions ran: an in-process
 runner may be compromised. F1 requires known-bad/fake-success candidates
-that the protected baseline rejects. For higher assurance, a trusted
-black-box oracle drives inputs and evaluates outcomes outside the candidate
-process/container, with scoped transport and bounded time/resources.
-Record in-process limitations and do not qualify beyond evidence. Verification
+that the protected baseline rejects, but finite negative controls alone do not
+prove checker integrity. For every mandatory check, enforce the registered
+trust assumption and claim scope. When candidate interference could make
+the required evidence false, require trusted observation and evaluation
+outside the candidate-controlled process, with independently protected
+expectations and scoped transport; a black-box oracle is one suitable
+method. Use a separate process/container boundary sufficient to protect
+observations from the candidate. In-process checks may support only claims
+whose stated trust assumptions justify that use; otherwise treat them as
+diagnostic or supplementary. Record limitations and reject qualification
+where the required independent evidence cannot be established. Verification
 is network-disabled by default; explicitly provision scoped service
 exceptions. Inability to establish a trustworthy baseline blocks qualification.
 
@@ -255,12 +294,27 @@ Read applicable rulesets through effective branch-rule endpoints where
 supported. Unknown, unreadable or incompatible effective rules block
 automatic integration. Verify actual permissions/behavior on a disposable repo.
 
-Initial unattended profile: strict up-to-date protection, required CI,
-required Rockforge check bound to the expected App, merge commits, zero
-required GitHub PR approvals. Independent agent review is mandatory at
+Initial unattended profile: PR-only target updates, exclusive normal merge
+authority held by the controller-owned integration App, strict up-to-date
+protection, required CI, required Rockforge check bound to the expected App,
+merge commits, zero required GitHub PR approvals. Direct pushes (including
+by the App), other actors' merges, uncontrolled auto-merge/merge queue and
+unapproved bypass must be prevented. Protect the owned candidate branch
+namespace against other writers as well. Trusted rule administrators and the
+installation controlling App credentials are explicit trust assumptions;
+coordinate changes to rules or privileges only after stopping and reconciling
+integration. Test effective rules and actual API behavior; if the host or
+repository cannot enforce this combination without a bypass, the initial
+profile is not admissible for unattended integration. The factory may still
+produce checked PRs without automatic merge. Independent agent review is mandatory at
 the controller gate. If existing policy requires PR approvals, admit only
 after a distinct eligible reviewer identity and permissions are provisioned
 and demonstrated. Never self-approve or weaken repository rules.
+A passing remote check is necessary but does not grant current controller
+merge authorization. Cancellation, authority changes and evidence invalidation
+must serialize against dispatch; reconcile any already-issued merge and
+obsolete gate effect. The final authority and CI identity rules are in
+[the design](../DESIGN.md#6-integration-and-evidence).
 
 One owned branch/PR per task execution identity:
 `rockforge/<installation-id>/<mission-id>/<task-id>` with Git-ref-safe

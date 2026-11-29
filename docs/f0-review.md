@@ -1,8 +1,11 @@
 # F0 independent review and closure record
 
-Status: **PASS — F0 closed.** Independent follow-up accepted all eleven
-findings on the corrected design revision. F1.1 is the next work package.
-This is design qualification only; no runtime or autonomy qualification is claimed.
+Current status: **CONDITIONAL PASS — F0 reopened for six targeted
+dispositions.** The earlier independent PASS on the PR #4 revision is
+preserved below as historical design qualification. The second independent
+review is recorded separately; the corrective design proposals await acceptance.
+F1.1 can begin after its immediate contract dispositions are accepted.
+No runtime or autonomy qualification is claimed.
 
 ## Review provenance
 
@@ -55,7 +58,7 @@ See [design](../DESIGN.md), [project contract](project-contract.md), and
 [implementation plan](implementation-plan.md) for normative contracts and
 acceptance. This record is a disposition index, not a second roadmap.
 
-## F0 closure criteria — satisfied
+## First review closure criteria — satisfied on reviewed revision
 
 - [x] Independent follow-up accepted H1–H5, M1–M4 and S1–S2, with no
   reopened findings or new high-/medium-severity contradictions.
@@ -78,5 +81,51 @@ The [task lifecycle](../DESIGN.md#one-task-through-the-system) and
 [implementation backlog](implementation-plan.md#2-first-implementation-backlog)
 record this requirement. It is not a new F0 blocker.
 
-F1.1 may proceed. No runtime tests, provider compatibility, hard dollar cap,
-GitHub rule enforcement or A-gate qualification are established by F0.
+At the time of the first follow-up, F1.1 was ready to proceed. No runtime
+tests, provider compatibility, hard dollar cap, GitHub rule enforcement or
+A-gate qualification were established by that review.
+
+## Second independent review
+
+The project owner supplied a separate independent F0 technical assessment,
+dated 2026-11-29, at
+[`d0d1f985ee2004529b1a3cc7141203304610bde7`](https://github.com/grove/rockforge/commit/d0d1f985ee2004529b1a3cc7141203304610bde7),
+the merge of [PR #5](https://github.com/grove/rockforge/pull/5).
+The verdict was **CONDITIONAL PASS**, with two high and four medium findings,
+no requested architecture changes and no additional F3–F5 blockers. The
+review affirmed the prior eleven dispositions' architectural direction but
+identified narrower enforceability gaps. The earlier PASS is not erased or
+presented as acceptance of the new findings.
+
+The reviewer reported successful Python `tomllib` parsing verified against
+the example's Git blob, 41 relative Markdown links checked across seven
+documents with no missing paths/anchors, and exact review provenance. No
+controller, live isolation, provider compatibility, GitHub protections,
+Rockstream or autonomy qualification was tested. No repository state was
+changed by the reviewer. These are reported review results, not new command
+execution by the author of this record.
+
+### Proposed second-review dispositions
+
+IDs below are scoped to the second review; the first review's H1–H5,
+M1–M4 and S1–S2 remain historical.
+
+| ID | Severity | Finding | Proposed disposition | Resolve before / demonstrate during |
+| --- | --- | --- | --- | --- |
+| R2-H1 | High | Completion with unresolved effects | Quiescent reconciled completion guard, distinct current qualification and persistent observation/containment obligations | F1.2 / F1.2, F2.3 |
+| R2-H2 | High | Commit-level gate is not exact merge authority | Enforce PR-only, exclusive controller integration, no bypass, coordinated rule changes and single-use local authorization serialized with cancellation/invalidation | F2.1 / F2.3 |
+| R2-M1 | Medium | Missing requirement completion predicate | Fixed all-of predicate with required checks/observations; distinguish task, local candidate and integrated qualification | F1.1 / F1.1 |
+| R2-M2 | Medium | Verification assurance floor | Mandatory trust assumption and claim scope per check; independent external observation where interference threatens mandatory evidence | F1.1 record / F1.4 enforcement |
+| R2-M3 | Medium | Total billable exposure | Admission reservation across every relevant service and triggered charge; reject unknown/unbounded strict exposure | F1.3 / F1.3, F2.4 |
+| R2-M4 | Medium | CI identity | Distinct B/H/T/C/tested tree/M identities, verified supported head or synthetic merge execution, actual merged observations | F2.2 / F2.2–F2.3 |
+
+These are proposed design corrections in
+[DESIGN.md](../DESIGN.md), [project-contract.md](project-contract.md), and
+[implementation-plan.md](implementation-plan.md), not independent acceptance
+or runtime evidence. Record acceptance or reopening of each disposition.
+F1.1 may start after the immediate completion-predicate and trust-assumption
+contract corrections are accepted; accept the remaining design dispositions
+before their affected gates. Close reopened F0 only after the six design
+dispositions have been accepted. Implementation tests belong to their
+respective gates, not to F0. Prefer executable invariant tests over further
+speculative architecture expansion.

@@ -9,7 +9,9 @@ testing, independent review, integration, and qualification. Rockstream 2 is the
 first intended integration project. Rockforge should eventually build and
 qualify its own successor using the same project interface.
 
-**Status: F0 design qualification passed; F1.1 is next.** See the
+**Status: F0 reopened after a second independent conditional pass.** Six
+targeted design dispositions await acceptance; F1.1 is next once its immediate
+contract corrections are accepted. See the
 [independent review record](docs/f0-review.md). There is no working controller,
 configured agent service, or unattended deployment yet. The commands and
 configuration described here are implementation contracts, not available tools.

@@ -341,10 +341,25 @@ occur after commit, never inside a database transaction.
 
 A mission is active until the controller records one of the four terminal
 outcomes in section 9. A stop request suppresses new dispatch while cancellation,
-cleanup and effect reconciliation proceed. A terminal outcome can retain
-unresolved effects; the service continues reconciliation without new mission
-work. Reopening a terminal mission requires a new authorization; task reopens
-within an active mission preserve consumption, obligations and effect history.
+cleanup and effect reconciliation proceed. Non-success terminal outcomes can
+retain unresolved effects; successful completion cannot. Mission completion
+requires the quiescent boundary specified in section 9. Reopening a terminal
+mission requires a new authorization; task reopens within an active mission
+preserve consumption, obligations and effect history.
+
+Persist observation/containment obligations separately from historical task and
+mission outcomes, keyed by repository, affected scope, effect and actual merged
+revision (or verified local candidate for F1). An obligation is pending,
+observing, contained-but-unqualified, or resolved with current evidence.
+A confirmed regression invalidates affected evidence and imposes the applicable
+integration freeze atomically with recording the failure; only independently
+verified repair/requalification resolves it. Cancellation never clears an
+obligation. The controller can reconcile, observe and perform already authorized
+bounded containment/cleanup after a non-success terminal outcome, using reserved
+resources, without resuming ordinary mission work. If repair is outside that
+authority or allowance, persist the unresolved obligation and report the blocker;
+a new authorized mission must address it. Do not imply that recording a task as
+cancelled or blocked closes the associated obligation.
 
 | From | To | Trigger and guard |
 | --- | --- | --- |
@@ -383,8 +398,13 @@ Transient post-merge infrastructure failures or missing observation retain the
 merge and enter bounded observation waits; no inferred product defect or
 automatic revert. Expiry blocks with observation incomplete. Reproduced
 defects or independently decisive failures are regressions. A late merge
-confirmation during blocked/cancelled reconciliation is recorded immediately;
-observe/contain it without issuing a second merge.
+confirmation during blocked/cancelled reconciliation is recorded immediately
+and creates or advances a pending observation obligation in the same local
+transaction; preserve the task's historical outcome. Observe the actual merged
+revision, retain incomplete observations, or record a regression and freeze the
+affected scope without issuing a second merge. A contradictory external effect
+discovered after completion invalidates the current qualification, records a
+completion-invariant violation, and triggers the same containment path.
 
 ### Attempts, effects and operational modes
 
@@ -489,10 +509,28 @@ Hashing supports identity; it does not prove the evidence is true.
 
 Start with serialized integration; do not require GitHub's merge queue.
 F2 supports one protected branch under classic protection or repository
-rulesets only when effective strict up-to-date checks, expected check source,
-no Rockforge bypass and merge-commit semantics can be verified by preflight
-and real negative tests. See [GitHub integration profile](docs/project-contract.md#github-integration-profile).
-Unknown rules or incompatible approval requirements block automatic integration.
+rulesets only when PR-only updates, exclusive normal integration authority,
+strict up-to-date checks, expected check source, no bypass and merge-commit
+semantics can all be demonstrated by preflight and real negative tests. See [GitHub integration profile](docs/project-contract.md#github-integration-profile).
+Unknown rules, other normal integration actors or incompatible approval
+requirements block automatic integration. A GitHub check conclusion alone
+cannot enforce Rockforge's full merge authorization. Only the controller's
+current, unconsumed authorization for the exact PR, head, base, policy,
+contract, evidence and authority epoch permits a merge request. The controller
+journals that authorization and consumes it with the merge intent before
+issuing the request. Serialize cancellation, policy/contract changes, evidence
+invalidation and merge dispatch at this boundary; if an invalidation wins
+before dispatch, issue no merge and reconcile/revoke obsolete gate publication.
+If dispatch wins, cancellation cannot retract the request: hold the integration
+fence, reconcile its actual outcome and observe/contain it as needed. Never
+infer revocation from a timeout or from replacing a check.
+
+Trusted administrators can change effective rules; coordinate those changes
+by first stopping integration, reconciling issued effects and re-establishing
+the verified authority boundary. Unexpected rule, actor or target changes
+freeze integration and invalidate affected authorization/evidence. Do not
+claim an atomic transaction with GitHub or protection against a trusted
+administrator deliberately breaking the boundary.
 
 1. Build head `H` containing current target `B` in the clean controller
    repository, using a non-forced update of the owned branch. Use normal
@@ -500,20 +538,23 @@ Unknown rules or incompatible approval requirements block automatic integration.
    exact `(H,B)` before publication; no ordinary protected/workflow edits pushed.
 2. Publish/update the uniquely owned candidate PR. Wait for required remote CI
    excluding the final Rockforge gate and PR approvals. Check exact candidate,
-   expected source and actual job set. Missing, cancelled, skipped or timed-out
-   checks fail; not_applicable needs preapproved applicability and cannot
+   expected source, tested revision/tree and actual job set using the CI identity
+   rules below. Missing, cancelled, skipped or timed-out checks fail; not_applicable needs preapproved applicability and cannot
    replace a mandatory GitHub-required job.
 3. Obtain independent review of head, base, policy, contract and local/CI
    evidence. If existing policy requires GitHub approvals, use a distinct
    eligible reviewer identity, never the PR author. Changes to head, base,
    policy or required evidence invalidate affected checks/review; return to
-   alignment, local checks, publication/CI and review as needed. Invalidate
-   or replace any obsolete trusted gate result before another merge attempt;
-   F2 preflight must reject stale gate reuse and unauthorized concurrent
-   merges under the effective branch rules.
+   alignment, local checks, publication/CI and review as needed. Invalidate the
+   controller authorization immediately and reconcile/revoke or supersede any
+   obsolete published gate result. Do not treat an old success on the same SHA
+   as authorization under a new policy or after cancellation. If the remote
+   result or authority boundary is uncertain, freeze integration until resolved.
 4. Recheck head, base, effective rules, checks and review. Emit controller-owned
-   acceptance for the verified head, request a merge commit with expected head
-   SHA H, then reconcile actual outcome. The API head guard does not guard the
+   acceptance for the verified head as required by the supported GitHub rule
+   profile, revalidate the controller authorization immediately before dispatch,
+   request a merge commit with expected head SHA H, then reconcile actual
+   outcome. The API head guard does not guard the
    base; strict server rules and serialized integration are necessary.
    Verify actual ancestry and tree equal accepted candidate at intended base.
    Never blindly retry ambiguous publication or merge.
@@ -523,6 +564,31 @@ Unknown rules or incompatible approval requirements block automatic integration.
    integration/promotion and creates a linked checked repair/revert task.
    Revert against current main and dependent changes; never reset a shared
    branch or automatically roll back durable production data as a code revert.
+
+### Remote CI and merge evidence identity
+
+Record repository/PR, intended base B, candidate head H, synthetic PR test merge
+commit T if used, actual CI checkout commit C and tested tree, trusted workflow/
+job/check producer and run identity, and actual merged revision M separately.
+For initial F2, support head CI (C = H and H contains B) and a synthetic test merge
+CI only when the adapter independently establishes that T has parents B and H
+in the expected order, its tree equals the accepted H tree, C = T, and the
+required checks are attributable to that exact run and checkout. Independently
+verify Git objects and protected workflow/runner evidence; an agent or candidate
+log asserting the checkout is not sufficient. A check attached to H or T alone
+does not establish what ran. Unknown check-selection semantics, other checkout
+strategies, unresolved ancestry or differing tested trees block automatic merge.
+Preflight the actual GitHub required-check selection for each admitted execution
+form, including the final gate association; if a form cannot be enforced, it
+is unsupported rather than approximated.
+
+Review and authorization bind the complete verified identity tuple and evidence.
+A change to H, B, T, C, relevant run/check evidence or policy invalidates affected
+results; identical trees alone do not transfer revision-sensitive evidence.
+After merge confirm M's actual parents and tree match the authorized B/H and
+accepted candidate. Record M separately even if its tree equals H or T.
+Require post-merge observations at M and rerun revision-sensitive checks as
+needed; do not manufacture an M-bound result from an H/T-bound CI conclusion.
 
 GitHub can accept skipped/neutral conclusions under some rules. Rockforge's
 aggregate check is stricter and validates source, candidate and expected job
@@ -660,17 +726,34 @@ and repair attempts. Release or reconcile reservations after actual termination.
 Keep capacity for verification and cleanup so a full coding queue cannot prevent
 acceptance or reclaiming disposable resources.
 
-Record model usage, CI time, and provisioned resource consumption. A CLI's final
-usage report and a cloud billing alert are not a hard dollar limit. The first
-adapter must state its metering gaps and the authorized maximum in-flight
-exposure. A strict monetary envelope requires demonstrated provider-side limits or the
-F1 gateway reserving conservative maximum request exposure before forwarding,
-including output/tool/retry costs and uncertain usage. If the protocol cannot
-bound maximum cost, strict-budget missions do not start. Separately authorized
-non-strict development experiments declare known exposure and uncertainties;
-they cannot claim a hard dollar cap. Runtime and job-count limits are
-still enforced locally. Pricing assumptions are versioned, and missing usage
-does not become zero cost.
+Record usage and conservative monetary exposure for every billable service:
+model requests, CI (including workflows triggered by publication or updates),
+workers/hosts, external verification, storage, network and cleanup. A CLI
+usage report or billing alert is not a hard cap. Before any billable effect,
+including one that triggers downstream charges, atomically reserve the
+maximum remaining exposure and enforce the invariant
+
+    spent + reserved + new_exposure <= authorized
+
+in one currency using conservative integer monetary units and versioned pricing.
+Here spent is accounted consumption; reserved is outstanding exposure not yet
+accounted as spent, including protected recovery/cleanup capacity; new_exposure
+is the additional worst-case cost not already reserved. Charge usage against
+its reservation without double counting; do not release uncertain exposure
+on timeout or worker exit. Account for provider retries, concurrency, minimum
+charges, billing delays and remaining resource lifetime. Limit recurring or
+automatically triggered services at the provider or trusted boundary, including
+the cost of stopping them. A PR publish/update cannot proceed if its possible
+CI charges lack a bounded reservation.
+
+A strict monetary envelope requires demonstrated enforceable limits across
+all relevant services, not only the F1 model gateway. Reject admission or
+a new effect if the bound is unavailable or would exceed the remaining
+allowance; do not rely on eventual invoice reconciliation to enforce it.
+Separately authorized non-strict development experiments may disclose known
+exposure and uncertainty, but cannot claim a hard monetary cap. Local runtime,
+job-count and resource limits still apply. Missing usage never becomes zero
+cost.
 
 Budget exhaustion stops new work and invokes bounded shutdown/cleanup from a
 reserved allowance. It never deletes authoritative user data or the only copy
@@ -907,9 +990,29 @@ ceilings or external permissions require a separate installation-authorized
 revision; already-spent resources and evidence history remain. External
 steering never manufactures missing evidence or retroactively qualifies work.
 
-Mission outcomes follow four rules:
+Mission outcomes and current qualification follow these rules:
 
-- `completed` requires valid evidence for every mandatory requirement.
+- `completed` requires a quiescent, reconciled boundary, not just passing
+  requirement evidence. Stop new mission dispatch and reconcile every effect
+  that could change the qualified state, including optional work, outstanding
+  merges and deferred external actions. Confirm that relevant workers have
+  terminated, their authority is revoked, no such effect is unresolved, no
+  required observation or regression/containment obligation remains open, and
+  all mandatory completion predicates pass against the current applicable
+  revision. Retire unused optional work without concealing its effects. Under
+  the supported single integration authority, record the revision, evidence
+  snapshot and terminal completion atomically with the checked local guards;
+  if external state or authority is uncertain, withhold completion. A merely
+  informational or separately accounted cleanup effect may remain only if
+  proven incapable of affecting qualification or the resource/authority
+  boundary; otherwise reconcile it first.
+- Keep the historical outcome at its revision separate from current
+  qualification (valid, invalidated or unknown, with reason and evidence).
+  Later changes or discovered defects can invalidate a legitimately completed
+  mission's qualification. An undiscovered pre-completion effect is an
+  invariant violation, not legitimate completion; explicitly mark the claim
+  unjustified, retain the original event for audit, and withdraw current
+  qualification. Never silently continue reporting success.
 - A blocked task leaves independent authorized work eligible to run.
 - `blocked` applies when mandatory obligations remain and no executable work or
   bounded wait can advance them. The result names missing evidence or authority.
