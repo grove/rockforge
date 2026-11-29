@@ -233,6 +233,39 @@ second model adapter for measured quality, availability, or cost needs; increase
 concurrency when review and CI keep up. Persisted waiting states alone do not
 justify a distributed scheduler. No gate requires adopting those technologies.
 
+### Observe and test compounding
+
+Use the existing work packages and their evidence, not additional F- or A-gates.
+The [engineering improvement design](../DESIGN.md#engineering-improvement-and-compounding)
+is subordinate to useful mission delivery and all existing review/acceptance
+conditions. No new controller service, mandatory project configuration or
+prerequisite for F1/F2 is introduced.
+
+| Stage | Improvement evidence to collect |
+| --- | --- |
+| F1/F2 | Retain reproducible fixtures, protected observations, failure/retry history, queue time and cost. Record any assets that transfer from local execution and restart testing to integration/reconciliation testing. Do not expand the initial runtime for this measurement. |
+| F3 | Use the existing director, recovery, decision and mission-assurance work to investigate a measured constraint, compare elimination/simplification with automation or no change, and independently evaluate one bounded in-scope improvement. Exercise transfer and recognition of stale assumptions on fresh cases in F3.3/F3.5. |
+| F4 | During the two-project portability trial, test whether existing generic engineering assets support a distinct later capability or class of work, with its own acceptance criteria. Record adaptation, limits and upkeep; do not share project-specific evidence without authorization or require domain-specific controller logic. |
+| F5 | Compare qualified improvements to the factory against its incumbent and independent fixtures/real outcomes. Record which earlier capabilities made the successor easier to develop or qualify. Activation and rollback remain subject to F5's protected supervisor and delegation. |
+
+A small first experiment is to retain the F1 prepared-task and failure fixtures,
+then record how much they contribute to developing F2 integration and
+reconciliation checks. Later examine whether the resulting evidence machinery
+reduces the effort of building a distinct F3 organizational evaluation. Use
+comparable cases and the same acceptance standard; establish a credible
+baseline before the later work where practical. If the comparison is only an
+estimate, label it as such and do not claim a measured causal effect.
+
+Alongside existing delivery/autonomy metrics, report recurring work removed,
+end-to-end elapsed time and required human attention, cost per comparable
+qualified outcome, transfer to new cases, and cost/quality of developing a
+distinct later capability with earlier assets. Include unsuccessful attempts,
+adaptation, verification, maintenance, work shifted elsewhere and displaced
+delivery. Separate stored artifacts, reuse, savings reinvested and measured
+compounding. Record the observed constraint and whether it moved. A null or
+negative result is useful evidence, not grounds to weaken acceptance or inflate
+activity. There is no assumed 10× gain or required compounding multiplier.
+
 ## 7. Sustained autonomy qualification
 
 The A-gates below are minimum observation windows and evidence requirements,
