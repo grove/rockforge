@@ -190,16 +190,14 @@ provider or framework is required.
 
 #### Steering and independent challenge
 
-A director evaluates the whole mission at admission and meaningful progress
-events, and on a persisted bounded cadence if no progress event arrives.
-Use a shared requirement/evidence map, accepted capabilities, architectural
-decisions, costs, unresolved findings and critical path, not counts of open or
-closed issues. Trigger independent mission assurance before adopting a new
-execution plan or material bounded adjustment, at milestone/qualification
-boundaries, on relevant regression or stall signals, and at a bounded
-periodic interval. Reserve capacity for oversight and recovery so continuous
-implementation cannot starve them. Reviews have deadlines and budgets; they
-are not a reason to wait for external feedback or stop unrelated work.
+Use the existing reconciliation loop: assess direction at admission, material
+progress, regression/stall signals and bounded no-progress deadlines. Do not
+invoke agents on routine polls or unchanged state. Independent mission
+assurance reviews new plans/material adjustments, qualification boundaries,
+regressions or stalls and the registered bounded review interval. Reserve
+verification/recovery/oversight capacity; no second scheduler or routine
+external approval. Assess the requirement/evidence map, costs, findings and
+critical path, not issue counts.
 
 Look explicitly for local optimization at the expense of the mission:
 unmapped mandatory outcomes, repeated low-value work while critical
@@ -954,75 +952,32 @@ provider outages have explicit blocked or degraded states.
 
 ### Adaptive resource allocation
 
-F1/F2 use simple admission limits and explicit verification, cleanup and
-recovery reserves. At F3, the director proposes a bounded allocation across
-delivery, verification/assurance, research, technical debt and recovery.
-The controller enforces mission-wide ceilings, remaining commitments,
-protected minimum reserves, and per-attempt limits independently of that
-proposal. No fixed percentage split is required. Reallocate on observed
-critical-path risk, cost per accepted outcome, uncertainty reduced by an
-experiment, regression debt, and diminishing returns; do not maximize token
-use, issue closures, or short-term PR throughput. A plan records opportunity
-cost, the expected improvement and when to reconsider. Track factory work
-separately from product delivery; stop discretionary work before starving
-mandatory verification or recovery.
-
-Revisit unsuccessful research or optimizations against the same decision
-criteria and remaining budget. A promising hypothesis is not an unlimited
-spending grant. If useful work is no longer feasible within the envelope,
-stop honestly rather than generate low-value tasks to maintain apparent
-activity.
+Use the existing mission ceiling, per-attempt limits and protected verification,
+cleanup and recovery reserves. At F3 the director may reprioritize work or
+propose narrower or reallocated allowances only when observed progress, risk
+or cost justifies it. The controller enforces remaining commitments and
+limits; no allocation optimizer, separate spending pools or target percentages.
+Track discretionary factory work separately; stop it before starving mandatory
+work. Record the expected benefit and revisit condition in the existing plan.
 
 ### Engineering improvement and compounding
 
-Apply the distinction between investigation (the software farm) and delivery
-(the software factory) from
-[Compounding Engineering](https://grove.github.io/compounding-engineering/foundations.html)
-inside the existing project feedback loop. The factory delivers prepared work;
-investigation starts with a consequential question exposed by delivery or
-qualification. Both use the same bounded jobs, durable records, task admission
-and authority model. Do not introduce another scheduler, permanent agent role,
-service or knowledge platform for this purpose.
+Use [Compounding Engineering](https://grove.github.io/compounding-engineering/foundations.html)
+inside the existing project loop. F1/F2 retain useful observations and
+counterexamples. From F3 investigate measured delivery constraints using the
+same bounded jobs, records and authority. Prefer no change, elimination,
+reuse or simplification to new machinery. For a material investment record the
+problem, alternatives, baseline, criteria, allowance, predicted end-to-end
+benefit, lifetime cost (including upkeep/displaced work), stop condition and
+possible later use. Independent assurance challenges the result under the
+existing policy; no separate improvement budget or approval process.
 
-At F1/F2, retain the existing observations and reproducible failures so later
-work can use them. At F3, the director may propose a small investigation when
-evidence identifies a recurring problem, wait, costly handoff, or other
-constraint on useful delivery. Investigate the cause rather than treating
-every exception as a reason for more retries, agents or review. Compare using
-an existing capability, eliminating unnecessary work, simplifying, redesigning
-a permitted workflow or implementation boundary, automating, accelerating,
-and doing nothing. A quicker local step is not a benefit if the end-to-end
-outcome does not improve.
-
-The prepared design remains binding. Improvements to a target project must
-conform to its approved requirements, architecture, interfaces, technology
-constraints and qualification criteria. Material adjustments require the
-existing explicit delegation and independent review. An out-of-bounds design
-alternative may be reported with evidence for external preparation or steering,
-but cannot be implemented or admitted as discretionary work. Improving the
-factory's own methods does not grant authority to change its active policy,
-protected verifier or live controller; section 10 governs activation.
-
-Use the existing decision/experiment and task records for material investments.
-State the outcome and suspected constraint, alternatives, baseline and
-prediction, quality bar, delegated scope, cost and displaced work, stop/review
-condition, and who or what will use and maintain the result. Include build,
-adaptation, investigation, operation, verification and upkeep. Name a possible
-follow-on capability and what it could inherit, if there is one. Independent
-mission assurance challenges the proposal and evidence under the existing
-risk policy. Use the existing allocation and reserves; do not mandate a fixed
-investment percentage or introduce routine external approvals. A finding that
-supports no change is a valid outcome.
-
-Distinguish a retained asset (such as a fixture), a recurring saving from
-using it, a qualified capability that combines assets, and a compounding
-effect: earlier assets measurably reduce the cost or improve the quality of
-developing a distinct subsequent capability after adaptation and upkeep.
-Reinvesting savings can be valuable but is not itself evidence of that effect.
-Record observed outcomes and alternative explanations, including failed
-investments. Revisit, simplify or retire obsolete optional assets within
-authority; protected acceptance evidence and mandatory controls keep their
-existing retention, invalidation and change rules.
+Prepared requirements, architecture and delegations stay binding. Out-of-scope
+improvements are proposals; changes to the active factory follow section 10.
+Reuse and recurring savings are useful, but compounding requires measured
+improvement in developing a distinct later capability, net of adaptation and
+upkeep. Retain failures and alternative explanations; simplify or retire
+obsolete optional assets without weakening mandatory controls or evidence.
 
 ### Operational continuity and incidents
 
@@ -1136,8 +1091,13 @@ write, not just the later acceptance gate.
 ## 9. Planning, decisions, and qualification
 
 Add planning after the task loop is proven. The planner proposes a small ready
-frontier of tasks from unmet mission requirements. It does not generate hundreds
-of speculative issues. The controller checks schema, dependency acyclicity,
+frontier from unmet mission requirements. Before admitting a change, use current
+admissible evidence or run the registered checks on the incumbent. If all
+applicable capability predicates already pass, retain the evidence and schedule
+no implementation task or PR; if only partly satisfied, address the remaining
+gap. Missing, stale or contradictory evidence cannot establish satisfaction;
+obtain valid evidence or report a blocker. This F3 planning rule needs no new
+task outcome or F1/F2 transition. The controller checks schema, dependency acyclicity,
 scope, budget, and duplicate identities; an independent planning review checks
 coverage and whether acceptance matches the requirement. Semantic correctness
 of a plan is not something schema validation can prove.
@@ -1152,8 +1112,10 @@ rewrites the roadmap. Prioritize regressions, finishing work, and unblocking the
 critical path before creating more parallel work.
 
 At F3 justify dependencies by the needed capability/evidence; challenge missing
-or unnecessary edges and split obligations. Enforce safety, ownership and
-resource restrictions separately, including serialized integration. Continue
+or unnecessary edges and split obligations. Bound each task by required outcome,
+acceptance, exclusions and allowance; stop at the smallest sufficient change.
+Review extra scope against actual need, not patch size. Enforce safety,
+ownership and resource restrictions separately, including serialized integration. Continue
 independent eligible work; concurrency remains conditional at F4.
 
 Execution plans and candidates must conform to the prepared architecture and
