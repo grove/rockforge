@@ -47,8 +47,9 @@ reason to delay the first runnable increments.
 
 ### Operating envelope
 
-Start with one operator, one Linux installation, one active project, one coding
-worker at a time, GitHub, and pre-provisioned disposable resources. Independent
+Start with one operator, one native macOS or Linux installation, one active
+project, one coding worker at a time, GitHub, and pre-provisioned disposable
+Linux worker resources. Independent
 review and verification use fresh jobs. Later allow up to three non-overlapping
 implementation tasks when measurements justify it. No availability promise is
 made while the host, GitHub, model service, or required test service is down.
@@ -228,9 +229,65 @@ useful delivery continues, not by the number of agents or reviews.
 | Coding agent | Pinned Codex CLI using noninteractive execution, structured output and an installation-owned thin model gateway | Another adapter measurably improves acceptance quality or cost |
 | Agent framework | No mandatory framework dependency | A bounded Microsoft Agent Framework integration removes real application code or provides needed provider/session capabilities |
 | Work tracking | GitHub issues/PRs plus local execution state; polling initially | Polling latency or rate limits justify webhooks |
-| Workers | Standalone disposable clones/exports in rootless containers on dedicated Linux compute for the initial single-operator profile | Untrusted tenants or workloads require stronger VM isolation |
+| Workers | Standalone disposable Linux clones/exports in rootless Podman; Podman Machine on macOS, native Podman on Linux | Untrusted tenants or workloads require stronger VM isolation |
+| Host portability | Native macOS (Apple Silicon first) and Linux controller; foreground CLI, optional launchd on macOS, systemd for Linux server | Additional operating systems or architectures require conformance evidence |
 | Configuration | Small versioned TOML project file plus referenced Markdown and test commands | A concrete second project needs an extension |
 | Observability | Structured events, persisted attempts, costs, and a status CLI | Operational evidence justifies an additional telemetry backend |
+
+### Host portability and execution profiles
+
+The control plane runs natively on macOS (Apple Silicon first; other macOS
+architectures require conformance evidence) and Linux. Linux remains the
+standard worker environment, not a requirement for the developer's host.
+Start with a small worker lifecycle adapter and installation-selected profiles;
+do not introduce another scheduler, database or platform-specific mission logic.
+
+| Profile | Controller | Workers and intended use |
+| --- | --- | --- |
+| `local-test` | Native macOS or Linux, foreground | Fake workers and trusted, pre-authored fixtures only; never a sandbox or evidence of real isolation |
+| `local-isolated` | Native macOS or Linux | Disposable Linux containers; rootless Podman in a dedicated Podman Machine VM on macOS, rootless Podman directly on Linux |
+| `server` | Native Linux on dedicated compute, supervised by systemd | Same isolated Linux worker contract for sustained unattended operation |
+
+Use a foreground CLI during development; launchd is an optional macOS
+supervisor for local operation. Profile selection is installation-owned and
+cannot be requested or downgraded by an agent or candidate project. All real
+agent code execution, experiment and protected verification jobs require a
+qualified isolated profile. Missing runtime, unavailable limits or failed
+preflight block dispatch, never fall back to native execution.
+
+Keep SQLite, immutable evidence, controller credentials and singleton locks
+on the host's supported local filesystem outside worker/VM shares. Use only
+explicitly provisioned per-job input/output staging and bounded validated
+artifact transfer; do not share the host home, state directory, credential
+stores, Git metadata or runtime socket. The trusted launcher selects the
+expected runtime/VM identity and verifies mounts and permissions. On macOS,
+inspect the VM's host shares and connections as well as container mounts;
+default VM configuration is not an isolation proof. Containers share their
+Linux kernel (on macOS, the VM kernel); neither profile is assumed suitable
+for hostile multi-tenancy.
+
+Pin compatible host tools, VM/runtime and architecture-specific image
+digests (arm64 and amd64 where supported). Demonstrate CPU, memory, process,
+disk, time, network and credential boundaries and the scoped metered gateway
+on each claimed profile, including across the macOS VM boundary; never
+substitute unrestricted VM networking or raw provider credentials. Run
+offline jobs without network access. Record host OS/architecture, worker
+architecture, image, runtime/VM, limits, filesystem and toolchain in evidence.
+Emulated or VM benchmark results do not qualify a different target environment.
+
+Persist runtime identity and launch intent before dispatch. On controller
+restart, laptop sleep/resume, VM loss/restart or network interruption,
+reconcile jobs, deadlines, generations, effects and reservations before
+resuming; retain uncertainty, reject stale results and do not duplicate work.
+An unreachable VM is not proof of job termination. Require verified cleanup
+or fence the affected runtime; no availability claim during host suspension.
+Exercise platform-specific durable file publication and restore on supported
+local filesystems. Qualify profiles independently; host unit tests or a
+Linux-only runtime test cannot establish macOS isolation or sustained autonomy.
+
+See upstream [Podman Machine documentation](https://docs.podman.io/en/latest/markdown/podman-machine.1.html)
+and [machine initialization options](https://docs.podman.io/en/latest/markdown/podman-machine-init.1.html).
+Pin and test the selected versions and effective configuration before admission.
 
 ### Microsoft Agent Framework, Durable Task, and Symphony
 
@@ -959,7 +1016,8 @@ Verification workers use network-disabled containers, read-only prepopulated
 dependency caches and no model credentials. Coding workers have no direct
 external egress or host networking; expose only the job gateway endpoint
 through an enforceable boundary. Before real F1 coding work, demonstrate
-CLI/runtime compatibility on actual Linux: structured output, cancellation,
+CLI/runtime compatibility on actual Linux workers in each claimed host
+profile (including the macOS VM transport): structured output, cancellation,
 endpoint authentication, subprocess exposure, direct network denial,
 unauthorized route/model rejection, conservative request accounting and
 unknown usage. If unsupported, stop and revise adapter/transport; never
@@ -978,9 +1036,10 @@ commands; validate paths and extracted artifacts against traversal and symlinks.
 Prompt-injection resistance comes from capability boundaries as well as clear
 instructions. A model review alone does not enforce security.
 
-The initial container profile shares a host kernel and is not advertised as
-hostile multi-tenant isolation. Use dedicated compute and upgrade to disposable
-VMs before accepting that threat model. Do not execute arbitrary public PR code
+The initial container profiles share the Linux worker kernel (the VM kernel
+on macOS) and are not advertised as hostile multi-tenant isolation. Use
+dedicated compute for sustained service and upgrade to appropriately isolated
+disposable VMs before accepting that threat model. Do not execute arbitrary public PR code
 on a persistent privileged runner. Candidate publication is an execution
 boundary, even for an unchanged workflow or a checked PR that will not merge.
 Before any triggering write, enforce the registered [downstream effect profile](docs/project-contract.md#publication-and-downstream-effect-profile),

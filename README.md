@@ -69,7 +69,8 @@ and [how to measure it](docs/implementation-plan.md#observe-and-test-compounding
 
 The first useful release handles one registered GitHub repository, one ready task
 at a time, one Codex adapter, and a separate review invocation. It runs on a
-single Linux installation with SQLite and disposable isolated workers. A small
+single macOS or Linux installation with SQLite and disposable Linux workers
+(Podman Machine on macOS, rootless Podman on Linux). A small
 deterministic controller owns task state and external actions. Agents propose
 changes; independently collected evidence controls acceptance.
 
