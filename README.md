@@ -90,6 +90,20 @@ qualification after controlled upgrades. These are evidence windows, not a
 forecast or claims of existing reliability. Safe recovery and useful accepted
 work, not uptime alone, are required.
 
+## What makes sustained autonomy credible
+
+The [project constitution](DESIGN.md#project-constitution-and-delegated-decisions)
+separates protected outcomes from delegated architectural and roadmap choices.
+Independent [verification assurance](DESIGN.md#verification-assurance) tests
+whether the checkers detect wrong implementations, not just whether they run.
+A small [organizational evaluation laboratory](docs/implementation-plan.md#8-organizational-evaluation-laboratory)
+exercises misleading plans, architectural dead ends, correlated review
+failures, stale knowledge, resource pressure and operational disruption.
+The factory can compare and improve role/model configurations through
+qualified evidence, while budgets, root authority and protected requirements
+remain outside its discretion. These are staged design requirements, not
+implemented capabilities.
+
 ## License
 
 [Apache License 2.0](LICENSE).
