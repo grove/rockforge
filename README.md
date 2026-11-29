@@ -9,12 +9,13 @@ testing, independent review, integration, and qualification. Rockstream 2 is the
 first intended integration project. Rockforge should eventually build and
 qualify its own successor using the same project interface.
 
-**Status: F0 conditional after third independent review.** Three targeted
-corrections await acceptance. F1.1 bootstrap/test infrastructure may proceed;
-final record contracts require the two local contract dispositions accepted. See the
-[independent review record](docs/f0-review.md). There is no working controller,
-configured agent service, or unattended deployment yet. The commands and
-configuration described here are implementation contracts, not available tools.
+**Status: F0 closed at design level; F1.1 is next.** The three outstanding
+third-review dispositions have been accepted in a scoped technical follow-up,
+and the owner directed closure. See the [review and closure record](docs/f0-review.md)
+for the reviewed revision, review scope and remaining implementation evidence.
+There is no working controller, configured agent service, or unattended
+deployment yet. The commands and configuration described here are implementation
+contracts, not available tools.
 
 ## What “fully automated” means
 

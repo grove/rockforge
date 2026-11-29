@@ -1,11 +1,11 @@
 # F0 independent review and closure record
 
-Current status: **CONDITIONAL PASS — three targeted third-review
-corrections pending acceptance.** The earlier independent PASS on the PR #4
-revision remains historical design qualification. The third review accepted
-four second-review dispositions and partially accepted two. F1.1 bootstrap
-and test infrastructure may begin; finalize its contracts after acceptance
-of R3-M1/R3-M2, and accept R3-H1 before remote publication.
+Current status: **F0 CLOSED — design-level closure of the recorded review
+findings.** The three targeted third-review corrections and the residual
+R2-M1/R2-M2 dispositions are accepted in the scoped follow-up below. The
+owner directed closure on the current design baseline. F1.1 may proceed.
+Earlier independent verdicts remain historical evidence at their exact
+revisions; this is not a new independent audit of the entire current design.
 No runtime or autonomy qualification is claimed.
 
 ## Review provenance
@@ -168,17 +168,76 @@ accounting after worker stop, merge dispatch invalidation race, dependent
 work invalidation and protected successor/broker evaluation), plus tests
 for the three findings.
 
-### Remaining F0 closure checklist
+### Third-review closure checklist (historical)
 
-- Accept or reopen R3-H1, R3-M1 and R3-M2 against the exact corrected revision.
-- Record acceptance of the residual R2-M1/R2-M2 dispositions with the
-  corresponding third-review corrections.
-- Verify the normative contract and conformance cases; preserve exact
-  reviewed revision and independent verdict.
+The third review required acceptance of R3-H1, R3-M1 and R3-M2 against
+the corrected revision, closure of the residual R2-M1/R2-M2 dispositions,
+and verification of the normative contracts and conformance cases. At that
+point F1.1 bootstrap could proceed but the final schema and remote
+publication contract dispositions remained pending.
 
-Bootstrap/test infrastructure can proceed immediately. Accept R3-M1/R3-M2
-before final F1.1 record/schema contracts, R3-H1 before enabling remote
-publication, and all three before unconditional F0 closure. This record
-does not self-certify the proposed dispositions. Runtime tests and longer
-autonomy qualification remain implementation-gate evidence. Prefer
-executable conformance over further speculative architectural expansion.
+## Scoped follow-up and F0 closure
+
+Date: 2026-11-29. Reviewed baseline:
+[`a98fe051dee08bad9bc0d246ecc839f99ee5e0ab`](https://github.com/grove/rockforge/commit/a98fe051dee08bad9bc0d246ecc839f99ee5e0ab),
+the merge of [PR #11](https://github.com/grove/rockforge/pull/11), which
+includes the third-review corrections from [PR #7](https://github.com/grove/rockforge/pull/7).
+The owner requested F0 closure after approving the revised technology
+direction. This follow-up was performed by ChatGPT, reviewing the outstanding
+third-review dispositions against the current normative documents and checking
+their associated implementation-gate tests. ChatGPT also authored the
+macOS and technology-stack changes in PRs #10/#11 in this conversation;
+the assessment of those changes is a consistency check, not independent
+approval of its own work. Do not represent this follow-up as a fresh,
+independent whole-design review. The earlier independent reports remain the
+provenance of the findings and accepted architecture.
+
+**Scoped verdict: all three third-review design corrections accepted.**
+No unresolved design disposition remains from the recorded reviews. The
+owner-directed design gate is closed; runtime qualification remains separate.
+
+| Finding | Follow-up assessment | Implementation evidence still required |
+| --- | --- | --- |
+| R3-H1 | Accepted. The [publication profile](project-contract.md#publication-and-downstream-effect-profile) requires a frozen, action-specific, installation-approved downstream-effect profile including recursive triggers, destinations, credentials, runners, caches and billable exposure. Unknown or excessive authority blocks even PR-only publication. The [integration pipeline](../DESIGN.md#6-integration-and-evidence) preflights every relevant triggering write and the merge, journals intent and preserves exact authorization. Unauthorized release/deployment is refused. | F2.1–F2.3: disposable repository, real effective rules and action-specific preflight; negative controls for unchanged privileged workflows, candidate CI credentials and unauthorized merge-triggered deployment. |
+| R3-M1 (residual R2-M1) | Accepted. The [incremental acceptance contract](project-contract.md#incremental-acceptance-and-dependency-contracts) separates task acceptance, named capability prerequisites and full requirement all-of qualification; freezes incremental mappings, preserves mandatory coverage and established regressions, rejects stale evidence and forbids opportunistic deferral. The two-task A/B fixture explicitly demonstrates progress while the full requirement remains incomplete. | F1.1 pure predicate/registration tests; F1.2 persistence and invalidation; F3.1 approved decomposition and F3.3 dependent-work recovery. |
+| R3-M2 (residual R2-M2) | Accepted. The [approved claim mapping](project-contract.md#minimal-controller-owned-f1-records), incremental acceptance section and [current evidence contract](project-contract.md#current-evidence-and-contradictory-observations) freeze claim/evidence/producer/trust identities and approval rationale, explicitly distinguish approval from semantic proof, preserve contradictory observations and require independent resolution rather than allowing a later pass to erase a failure. Protected verification enforces the registered assurance boundary. | F1.1 deterministic mapping/current-evidence tests; F1.2 atomic evidence invalidation; F1.4 protected real producer and negative controls, including forged success and pass/fail/pass. |
+
+### Evidence and limits
+
+- Inspected the current normative design, project contract and backlog for
+  the three dispositions, and the existing five follow-up conformance
+  cases. No weakening of the acceptance floor was found in the scoped
+  review. The normative contracts are unchanged by this closure record.
+- Checked 53 relative Markdown links/anchors across all seven Markdown
+  files at the reviewed baseline; no missing targets or unbalanced fenced
+  code blocks. The example TOML parsed using Python `tomllib.loads` after
+  verifying its Git blob hash
+  `b1d97d57fef3d60664eae95e67b1976a4592ce56` from the exact UTF-8 bytes.
+  These checks establish document consistency and syntax, not correctness
+  of an implementation.
+- The current stack retains the domain-owned SQLite ledger and deterministic
+  policy, narrow bounded Codex adapter, protected evidence and isolated
+  Linux workers. DBOS is a candidate only: the comparative spike still
+  requires independent review before adoption, including recovery,
+  reservations, replay, fencing and cross-platform conformance. Pydantic
+  AI reasoning roles remain staged at F3. macOS/Podman boundaries require
+  actual per-profile evidence. These are planned tests, not verified
+  interoperability, security or performance claims.
+- No controller, gateway, real provider call, worker isolation, live
+  GitHub rule enforcement, Rockstream qualification or autonomy trial was
+  executed. No repository rules or authority grants were changed.
+
+### Closure checklist
+
+- [x] Accept R3-H1, R3-M1 and R3-M2 at design level against the recorded
+  exact baseline.
+- [x] Accept residual R2-M1/R2-M2 with the corresponding dispositions.
+- [x] Verify normative contracts and planned conformance cases; retain
+  review provenance, scope, verdict and implementation evidence obligations.
+- [x] Record owner-directed closure and advance to F1.1 without relaxing
+  implementation gates.
+
+Start F1.1. Prefer executable conformance over further speculative
+architecture expansion. Material changes to binding contracts still require
+the applicable review; the scoped closure does not substitute for independent
+review of changes authored by the follow-up reviewer or for runtime evidence.
