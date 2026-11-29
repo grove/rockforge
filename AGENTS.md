@@ -14,6 +14,15 @@ Justify extra machinery by a current obligation or demonstrated limitation,
 including lifetime cost. Remove unrelated changes; stop when sufficient.
 Never weaken correctness, security, independent checks or mandatory guarantees.
 
+**Stage mechanisms, not guarantees.** Implement the smallest solution that
+satisfies the current increment's full acceptance criteria. Do not introduce
+later-gate behavior, states, schemas or extension points solely for future use.
+F3–F5 implementation mechanisms are provisional; preserve their objectives and
+binding architectural boundaries, but defer refinement until operational
+evidence justifies it. When a simpler equivalent mechanism is demonstrated,
+update the affected contracts and conformance tests in the same focused PR;
+do not weaken guarantees or reopen F0 for speculative refinement.
+
 - Follow the next runnable increment. F1 uses one qualified direct Codex
   integration, a small deterministic controller and SQLite; let Codex own
   its inner loop. Use the plan's F1.0 comparison; no Symphony dependency
@@ -31,6 +40,12 @@ Never weaken correctness, security, independent checks or mandatory guarantees.
 - Use an isolated branch and focused PR; respect protections and independent
   review. Reject unrelated features and speculative generality; ground bloat
   findings in concrete cases. Do not bypass checks or invent approval.
+- Apply Ponytail (or equivalent scope review) to implemented changes before
+  independent review and at F1/F2 qualification. Ground simplifications in
+  concrete code and behavior; rerun applicable acceptance and negative tests.
+  Prefer executable evidence over line-count or dependency-count targets.
+  Reassess deferred mechanisms after real unattended F2 delivery; avoid
+  standalone speculative design or documentation-cleanup cycles.
 - Test the affected behavior and required negative/recovery cases, including
   real external semantics where mocks cannot establish them. Retain useful
   counterexamples. Report actual commands, versions, results and limitations;
