@@ -69,7 +69,7 @@ flowchart TD
     R["Project repository and GitHub"] --> C
     C --> W["Isolated coding job"]
     W --> A["Candidate commit"]
-    A --> V["Fresh verification and review jobs"]
+    A --> V["Protected local verification, then candidate PR/CI and independent review"]
     V --> G["Deterministic acceptance gate"]
     G -->|repair| C
     G -->|eligible| I["Protected GitHub integration"]
@@ -208,10 +208,10 @@ useful delivery continues, not by the number of agents or reviews.
 | --- | --- | --- |
 | Language | Python, with typed records and explicit validation at boundaries | Profiling or deployment requirements show a concrete limitation |
 | Durable execution | SQLite transactions, effect journal, a single controller, and an OS service supervisor | Multiple active hosts, durable timers at substantial scale, or failover become required |
-| Coding agent | Pinned Codex CLI using noninteractive execution and structured output | Another adapter measurably improves acceptance quality or cost |
+| Coding agent | Pinned Codex CLI using noninteractive execution, structured output and an installation-owned thin model gateway | Another adapter measurably improves acceptance quality or cost |
 | Agent framework | No mandatory framework dependency | A bounded Microsoft Agent Framework integration removes real application code or provides needed provider/session capabilities |
 | Work tracking | GitHub issues/PRs plus local execution state; polling initially | Polling latency or rate limits justify webhooks |
-| Workers | Rootless disposable containers on dedicated Linux compute for the initial single-operator profile | Untrusted tenants or workloads require stronger VM isolation |
+| Workers | Standalone disposable clones/exports in rootless containers on dedicated Linux compute for the initial single-operator profile | Untrusted tenants or workloads require stronger VM isolation |
 | Configuration | Small versioned TOML project file plus referenced Markdown and test commands | A concrete second project needs an extension |
 | Observability | Structured events, persisted attempts, costs, and a status CLI | Operational evidence justifies an additional telemetry backend |
 
@@ -263,9 +263,11 @@ that integration is blocked. There is no implicit human-approval stage inside
 an authorized unattended mission. Operations outside the envelope become explicit
 blockers; unrelated permitted work can continue.
 
-Keep the registered acceptance recipe, oracle revisions, and minimum suites
-read-only for ordinary tasks. Tests added by an author are useful additional
-coverage, but cannot replace that baseline. Modifying a test runner, model,
+Freeze the registered acceptance recipe, oracle revisions, minimum suites and
+transitive trusted inputs. Enforce protected paths and the pinned harness as
+specified in [protected verification](docs/project-contract.md#protected-verification).
+Author-added tests are supplemental, not replacements. Reject forbidden
+changes before independent candidate verification or push. Modifying a test runner, model,
 oracle, dependency lock, build script, workflow, or contract may change the risk
 even when production code is untouched. Unknown impact broadens checks.
 
@@ -299,9 +301,10 @@ applicable grant wins; ambiguous authority is not inferred from agent text.
 
 A target marked mandatory is not adjustable merely because it is numerical.
 Do not infer which layer a statement belongs to from the document heading or
-a model's interpretation. In F1, registration validates a small prepared
-mapping of mandatory outcomes, invariants and permitted scope against policy;
-unknown or conflicting classification blocks the affected admission. F3 adds
+a model's interpretation. In F1, registration validates only a static mapping of mandatory requirement
+IDs, required check IDs, protected inputs and allowed scope. Reject unknown
+obligations, omitted checks and attempted overrides; no constitution
+interpretation or delegated-choice engine is needed in F1. F3 adds
 typed, revision-bound proposals for delegated choices and plan/architecture
 changes. Each approved change records the reason, old and new decisions,
 effect on requirements, migration or rollback implications, affected evidence,
@@ -325,66 +328,125 @@ ownership scope, attempt limits, and cost reservation. Large tasks are split
 before execution. File scopes help avoid conflicts; they are not a proof that
 two changes are semantically independent.
 
-Use these task states:
+The controller owns five orthogonal persisted dimensions: mission outcome,
+task state, attempt phase, external effect state and operational restrictions.
+No agent result directly writes any of them. The following transition families
+are normative; unspecified transitions are denied. A transition checks current
+generation/revisions, prerequisites, scope, applicable restrictions, deadlines
+and reservations, then atomically records state, reason, evidence references,
+transition log and any necessary effect intent in SQLite. External actions
+occur after commit, never inside a database transaction.
 
-```mermaid
-stateDiagram-v2
-    [*] --> ready
-    ready --> running
-    running --> checking
-    checking --> repairing: failure within attempt budget
-    repairing --> running
-    checking --> integrating: independent acceptance
-    integrating --> observing: merge confirmed
-    observing --> done: required post-merge checks pass
-    observing --> blocked: regression and containment task
-    integrating --> checking: candidate becomes stale
-    running --> blocked: attempts or prerequisites exhausted
-    checking --> blocked: unresolved contract or evidence gap
-    ready --> cancelled
-```
+### Mission and task states
 
-An active attempt also records a finer phase, heartbeat, worker identity, and
-generation. Every active phase and external wait has a persisted deadline within
-the task and mission allowance. Expiry stops new dependent actions and records
-a blocker. An ambiguous external operation remains pending in the effect
-journal even if its task becomes blocked; an agent cannot declare it successful.
+A mission is active until the controller records one of the four terminal
+outcomes in section 9. A stop request suppresses new dispatch while cancellation,
+cleanup and effect reconciliation proceed. A terminal outcome can retain
+unresolved effects; the service continues reconciliation without new mission
+work. Reopening a terminal mission requires a new authorization; task reopens
+within an active mission preserve consumption, obligations and effect history.
 
-Cancellation first records a stop request and suppresses new work. Mark the task
-`cancelled` only after worker termination and in-flight effects are reconciled.
-If observation is unavailable past the deadline, report `blocked` with
-cancellation pending and retain the effect identities. A late confirmed merge
-remains an observed merge; cancellation never implies that an issued write failed.
+| From | To | Trigger and guard |
+| --- | --- | --- |
+| New | pending | Validated task admitted |
+| pending, waiting | ready | Dependencies, wake conditions, authority and allowance valid; no resume of existing candidate needed |
+| ready | running | Atomic claim, new attempt generation, reservation |
+| running | checking | Current worker terminated with a sanitized candidate |
+| running, checking, integrating | repairing | Recoverable failure/conflict; retry allowance remains, worker terminated and conflicting effects reconciled |
+| repairing | waiting, ready | Persist bounded backoff or changed strategy; no conflicting live work |
+| ready, running, checking, integrating, observing | waiting | Temporary failure; persist resume phase, deadline and wake condition; stop/reconcile conflicting live work before resume |
+| waiting | checking, integrating, observing | Resume recorded candidate/observation phase after reconciliation and revalidation; stale acceptance returns to checking; no repeat merge once confirmed |
+| checking | integrating | F2 local checks, required remote CI and independent review pass for exact current identity |
+| checking | done | F1 local-only checks pass; no merge claimed |
+| integrating | checking | Governing identity/evidence changed; invalidate affected acceptance |
+| integrating | observing | Actual merge confirmed and merged identity recorded |
+| observing | done | Required observation succeeds at exact merged identity |
+| observing, done | regressed | Confirmed regression, including later discovery in a previously done task; preserve candidate/merged identity, invalidate affected evidence, freeze affected integration and admit linked containment |
+| regressed | done | Linked repair/revert resolves obligation and independent requalification passes; preserve original merge/failure |
+| pending, waiting, ready, running, checking, repairing, integrating, observing, regressed | blocked | Deadline/allowance exhausted, unresolved effect or mandatory condition; retain merged identity if any |
+| blocked | pending, waiting, ready, checking, observing, regressed | Authorized reopen with new relevant evidence or allowance and reconciled ownership/effects; derive phase from recorded facts, never repeat a confirmed merge |
+| pending, waiting, ready, running, checking, repairing, integrating, observing, regressed, blocked | cancelling | Persist stop request; suppress new work except termination, observation and reconciliation |
+| cancelling | cancelled | Worker termination and in-flight effects confirmed; retain any merged identity and unresolved obligations |
+| cancelling | blocked | Cancellation deadline expired with uncertainty; retain cancellation pending |
+| blocked (cancellation pending) | cancelling | Reconciliation becomes possible; no new implementation/integration |
+
+A blocked task with cancellation pending may only resume cancellation. A
+regressed task does not dispatch implementation as though its original merge
+never happened. Linked containment tasks use normal admission and remaining
+allowance. Even a cancelled task can retain a confirmed merge and require
+containment; cancellation cannot erase history or qualify a requirement.
+Dependencies unlock on current applicable qualifying evidence, not a task
+label. Invalidate affected downstream evidence and suppress affected promotion
+on regression.
+
+Transient post-merge infrastructure failures or missing observation retain the
+merge and enter bounded observation waits; no inferred product defect or
+automatic revert. Expiry blocks with observation incomplete. Reproduced
+defects or independently decisive failures are regressions. A late merge
+confirmation during blocked/cancelled reconciliation is recorded immediately;
+observe/contain it without issuing a second merge.
+
+### Attempts, effects and operational modes
+
+An attempt has immutable task/attempt ID, monotonically increasing generation,
+reservation, phase deadline, heartbeat and worker identity. Phases are reserved
+→ launching → running → collecting → succeeded or failed. Failure before
+launch/run can finish directly only when no worker or ambiguous launch remains.
+Cancellation, timeout or loss of contact enters stopping, then failed or
+cancelled only after termination is proven. Uncertain workers remain
+quarantined with capacity reserved. Reconcile usage; unknown costs retain
+conservative reservations even after termination. Reject stale/late results;
+persist deadlines and retry counters across restart.
+
+| Effect state | Allowed next state and meaning |
+| --- | --- |
+| intent_recorded | in_flight before first call; failed_confirmed if proven never issued and abandoned |
+| in_flight | confirmed, failed_confirmed or ambiguous based on observed outcome; after restart treat as ambiguous until inspected |
+| ambiguous | confirmed or failed_confirmed only from authoritative reconciliation; otherwise remain ambiguous |
+| confirmed, failed_confirmed | reconciled after recording outcome identity, accounting and linked state consequences |
+| reconciled | Terminal historical record; retry only through a new authorized intent after confirmed failure or a proven provider idempotency protocol |
+
+Timeout is not evidence of failure. Allocate stable operation keys and
+discoverable identities before the provider call. Completion and accounting
+updates are atomic locally; no cross-store atomicity is assumed.
+
+Operational restrictions compose; the most restrictive applicable rule wins.
+
+| Restriction | Permitted actions and exit |
+| --- | --- |
+| healthy | Normal authorized dispatch, integration and observation |
+| reconciliation_only | Inspect ownership, remote effects, budgets and evidence; termination/cleanup and explicitly safe recovery allowed; exit after required reconciliation |
+| integration_frozen | No affected integration/promotion except specifically admitted containment repairs; observation and independent work allowed; exit on valid requalification |
+| quarantined | No new execution or privileged dispatch in affected trust scope; preserve evidence, reconcile/contain through trusted path; exit only after trust and authority re-established |
+
+Persist scope, cause, required exit evidence and revision. Reconciliation must
+not clear a pre-existing freeze or quarantine. Stop requests, deadlines and
+budget exhaustion do not authorize new external effects beyond reserved recovery.
 
 ### One task through the system
 
-1. **Admit.** Validate dependencies and policy, reserve capacity and budget, and
-   atomically claim the task in SQLite. Snapshot the target SHA and contract
-   revision. Ignore arbitrary instructions to change policy in issue text.
-2. **Implement.** Launch a clean branch/workspace with the relevant contract,
-   current code, previous counterexample, and standard test instructions. Run
-   the coding agent within a timeout. It returns a candidate, a concise summary,
-   and diagnostic results; it has no merge credential.
-3. **Verify.** Export a bounded diff/commit, validate changed paths, and build a
-   fresh candidate checkout. Trusted harnesses run the registered suites in an
-   isolated job. Collect actual exit status and artifacts outside worker control.
-4. **Review.** A separate agent invocation sees the diff, contracts, and collected
-   evidence, without the author's conversational history. It produces structured
-   findings and a verdict. Blocking findings must be closed by the independent
-   reviewer or a predeclared deterministic resolution rule; the author's own
-   explanation cannot close them. In v1, any head, base, or governing policy
-   revision change invalidates the review and requires a fresh one.
-5. **Repair or integrate.** Send reproducible failures to a bounded repair attempt.
-   If eligible, the controller publishes/updates the PR and follows the exact
-   integration procedure below. CI and review limits depend on risk.
-6. **Observe.** Verify the actual resulting revision, run the required smoke or
-   post-merge checks, then mark work complete and unlock dependencies. Deep
-   campaigns may continue; they do not retroactively disappear when a task closes.
+1. **Admit.** Validate task, dependencies and policy; reserve resources, atomically
+   claim a generation and snapshot target, contract and policy.
+2. **Implement.** Run a bounded coding job in a disposable standalone clone.
+   Extract a bounded patch; worker reports and references are not authoritative.
+3. **Local verification.** Reconstruct from pinned base in a clean controller
+   repository without executing candidate code there. Align to current target;
+   reject conflicts/forbidden changes; run protected baseline and collect
+   independent observations. F1 ends here with local evidence, not a merge.
+4. **Publish and CI (F2).** Only after local acceptance, publish/update the
+   owned candidate PR. Wait for registered required CI jobs for that exact head,
+   excluding the final Rockforge acceptance check and PR approvals.
+5. **Independent review.** Review exact head, base, policy and CI/local evidence
+   in a fresh invocation. Blocking findings close only through independent
+   review or a predeclared deterministic rule. Changes invalidate affected
+   results. Repair returns to local validation and checks.
+6. **Integrate and observe.** Follow section 6, including final recheck, protected
+   merge, actual merged tree confirmation and observation. Unlock dependencies
+   only on current qualifying evidence.
 
-The first implementation uses one repair budget, for example three total coding
-attempts per task, configurable downward or within the installation ceiling.
-Replanning does not reset the parent mission's attempt or spend budget. No
-unbounded agent debate or recursive creation of retry tasks is permitted.
+The initial implementation uses one repair budget, for example three total
+coding attempts per task, capped by policy. Replanning cannot reset attempts or
+spend. No unbounded agent debate or recursive creation of retry tasks.
 
 ### Risk and independence
 
@@ -395,6 +457,9 @@ unbounded agent debate or recursive creation of retry tasks is permitted.
 | New invariant, broader permissions, unsupported release destination | Block unless explicitly covered by the mission's standing decision policy |
 
 Different sessions or model families do not guarantee independent reasoning.
+F3.5 explicitly measures correlated false negatives when director and assurance
+share a model on planted errors with independently scored outcomes. Separate
+invocations establish role separation, not statistical independence.
 Deterministic oracles, negative controls, clean test environments, and evidence
 collected by the harness supply additional independence. The factory records
 which methods actually applied; it does not label every accepted patch proved
@@ -408,41 +473,47 @@ oracle identities, commands, observed results, and artifact hashes. Reviews name
 the same candidate. An author-written JSON claim is not an observed test result.
 Hashing supports identity; it does not prove the evidence is true.
 
-Start with serialized integration; do not require GitHub's merge queue product.
-Before enabling unattended merges, preflight the actual repository rules and
-prove their enforcement with negative tests. Require a protected target, strict
-up-to-date checks, no bypass used by Rockforge, and a stable acceptance check
-whose expected source is the Rockforge GitHub App. Existing required reviews and
-checks still apply; configure compatible bot identities or report a blocker.
+Start with serialized integration; do not require GitHub's merge queue.
+F2 supports one protected branch under classic protection or repository
+rulesets only when effective strict up-to-date checks, expected check source,
+no Rockforge bypass and merge-commit semantics can be verified by preflight
+and real negative tests. See [GitHub integration profile](docs/project-contract.md#github-integration-profile).
+Unknown rules or incompatible approval requirements block automatic integration.
 
-1. Bring the isolated PR branch up to current target `B`, producing head `H`
-   that contains `B`. Use a normal update or a new task branch; do not force-push
-   someone else's work. Conflicts go back to implementation and review.
-2. Verify `H` and its tree against the pinned policy. Check actual expected jobs;
-   missing, cancelled, or timed-out checks fail acceptance. A skipped job is not
-   evidence. `not_applicable` requires an approved scope rule and explicit reason.
-3. Recheck head, target, branch rules, and review. Emit the trusted gate result
-   for this candidate and request a merge with expected head SHA `H`. Initial
-   support uses a merge commit and strict up-to-date protection; other strategies
-   need their own integration tests.
-4. Reconcile GitHub's actual outcome. The merge API's head guard does not guard
-   the base, so the strict rule and single integration owner are necessary; a
-   local base check alone leaves a race. A changed base requires revalidation.
-5. Fetch the merged commit, verify its ancestry and tree against the accepted
-   candidate, bind follow-up evidence to that commit, and perform observation.
-   An accepted/enqueued API request is not a completed merge. On an ambiguous
-   response, inspect the PR and target instead of merging again blindly.
+1. Build head `H` containing current target `B` in the clean controller
+   repository, using a non-forced update of the owned branch. Use normal
+   merge/update or repair on conflict. Run path and local protected checks for
+   exact `(H,B)` before publication; no ordinary protected/workflow edits pushed.
+2. Publish/update the uniquely owned candidate PR. Wait for required remote CI
+   excluding the final Rockforge gate and PR approvals. Check exact candidate,
+   expected source and actual job set. Missing, cancelled, skipped or timed-out
+   checks fail; not_applicable needs preapproved applicability and cannot
+   replace a mandatory GitHub-required job.
+3. Obtain independent review of head, base, policy, contract and local/CI
+   evidence. If existing policy requires GitHub approvals, use a distinct
+   eligible reviewer identity, never the PR author. Changes to head, base,
+   policy or required evidence invalidate affected checks/review; return to
+   alignment, local checks, publication/CI and review as needed. Invalidate
+   or replace any obsolete trusted gate result before another merge attempt;
+   F2 preflight must reject stale gate reuse and unauthorized concurrent
+   merges under the effective branch rules.
+4. Recheck head, base, effective rules, checks and review. Emit controller-owned
+   acceptance for the verified head, request a merge commit with expected head
+   SHA H, then reconcile actual outcome. The API head guard does not guard the
+   base; strict server rules and serialized integration are necessary.
+   Verify actual ancestry and tree equal accepted candidate at intended base.
+   Never blindly retry ambiguous publication or merge.
+5. Observe required checks at the actual merged revision. Transient/missing
+   observation is bounded re-observation, not automatically a regression.
+   A confirmed regression marks the task regressed, freezes affected
+   integration/promotion and creates a linked checked repair/revert task.
+   Revert against current main and dependent changes; never reset a shared
+   branch or automatically roll back durable production data as a code revert.
 
-GitHub can accept skipped/neutral status conclusions under some check rules.
-Rockforge's aggregate acceptance check is deliberately stricter and also checks
-the source, revision, and expected job set. Its credential never enters project
-CI. See [GitHub references](docs/references.md#github-integration).
-
-A reproducible post-merge regression freezes affected integration/promotion and
-creates a priority repair or revert task, with a minimized input where possible.
-Reverts are checked against current main and dependent changes. Never reset a
-shared branch or automatically roll back durable production data as though a
-code revert were sufficient. Known-good build artifacts remain available.
+GitHub can accept skipped/neutral conclusions under some rules. Rockforge's
+aggregate check is stricter and validates source, candidate and expected job
+set. Its credential never enters project CI. Never wait for the final gate
+before the review that produces it. See [GitHub references](docs/references.md#github-integration).
 
 ### Verification assurance
 
@@ -450,9 +521,9 @@ Independent test execution proves that a registered check ran; it does not
 prove that the check is adequate. The verification specialist proposes stronger
 tests and counterexamples. Add an independent verification-assurance function
 to challenge the checkers themselves, the sufficiency of the acceptance map,
-and correlations between implementation and oracle. Initially this is an
-independent review task and deterministic negative-control harness, not another
-permanent agent or framework. F1/F2 test known bad candidates and the protected
+and correlations between implementation and oracle. Initially this is an independent non-author invocation of an existing reviewer
+or mission-assurance role as appropriate, plus the deterministic negative-control
+harness, not a ninth role or another framework. F1/F2 test known bad candidates and the protected
 gate; F3 extends coverage to interacting features, invariants and evolving
 acceptance criteria.
 
@@ -491,9 +562,21 @@ effects, evidence, and reservations, with an append-only transition log for
 diagnosis. This is not event sourcing. SQLite transactions atomically update
 ownership and reserve capacity. Run with durable synchronization on a supported
 local filesystem, never a shared network filesystem; use SQLite's supported
-backup procedure and retain off-host backups plus evidence.
+backup procedure and retain off-host backups plus evidence. Before committing a
+SQLite reference to evidence, write the immutable content-addressed file to a
+temporary file, fsync, atomically rename and fsync the parent directory; verify
+digest and size. Orphan files can be collected later. Exclude evidence GC while
+creating a SQLite online backup, then copy/verify the snapshot's referenced
+immutable files and manifest. Publish backup as usable only after durable
+verification. Restore rejects missing/corrupt referenced evidence and remains
+reconciliation-only; never reconstruct passing evidence by guessing.
 
 An OS singleton lock prevents two controllers using the same state directory.
+Worker launch/stop are external effects. Before launch persist the deterministic
+runtime name and ownership labels (installation, task, attempt, generation) and
+intent; pass them to the runtime. Reconcile by these identities even if the
+returned container ID was lost; verify labels before adoption/termination.
+Never reuse a name while existence is uncertain.
 Each task claim has a monotonically increasing generation. Worker results are
 accepted only for the current generation. On restart, reconcile worker process
 groups/containers and external effects before dispatch. An expired heartbeat is
@@ -566,9 +649,12 @@ acceptance or reclaiming disposable resources.
 Record model usage, CI time, and provisioned resource consumption. A CLI's final
 usage report and a cloud billing alert are not a hard dollar limit. The first
 adapter must state its metering gaps and the authorized maximum in-flight
-exposure. A strict monetary envelope requires provider-side limits or a metered
-gateway that refuses calls before exceeding the reservation; if that cannot be
-enforced, strict-budget missions do not start. Runtime and job-count limits are
+exposure. A strict monetary envelope requires demonstrated provider-side limits or the
+F1 gateway reserving conservative maximum request exposure before forwarding,
+including output/tool/retry costs and uncertain usage. If the protocol cannot
+bound maximum cost, strict-budget missions do not start. Separately authorized
+non-strict development experiments declare known exposure and uncertainties;
+they cannot claim a hard dollar cap. Runtime and job-count limits are
 still enforced locally. Pricing assumptions are versioned, and missing usage
 does not become zero cost.
 
@@ -634,30 +720,55 @@ all safe stops availability successes.
 ## 8. Isolation and credentials
 
 The controller and its state/credential directory are outside all job mounts.
-Workers get a task checkout, a pinned tool image, bounded temporary storage, and
-only the test resources needed for that task. Worktrees isolate edits; containers
-or VMs provide the process boundary. No host Docker socket, privileged container,
-host home directory, production credential, signing key, or GitHub write token
-is available to project code. The controller publishes validated commits itself.
+Workers use standalone disposable clones/exports with private Git metadata,
+never mounted host worktrees or shared Git object directories/alternates.
+Use trusted export/clone without hardlinks, inherited hooks, credential helpers,
+credential-bearing remotes or untrusted configuration. No host Docker socket,
+privileged container, host home, controller state, signing key, production
+credential or GitHub write token is available to project code.
 
-Use a scoped GitHub App held by the controller for content/PR writes and the gate
-check, without administration or branch-rule bypass. Its security assumes trusted
-controller code; separate credentials/processes can reduce that trust later.
-Grant only the API permissions actually exercised. F2 must demonstrate on the
-real repository that a worker cannot forge the gate or merge its own change.
+A coding worker exports a bounded patch/tree against its assigned base.
+Validate changed paths, file types, size/count, rename/delete endpoints and
+final tree; reject traversal, metadata tricks, unexpected gitlinks/submodules,
+`.gitmodules` changes and protected paths. The initial profile rejects all
+symlinks and submodules. Reconstruct in a fresh controller-owned repository
+with hooks, filters and external helpers disabled; never import worker Git
+objects/configuration, execute candidate code there or follow worker paths.
+Only the controller creates/publishes the verified commit. Verification uses
+fresh disposable candidate execution environments.
 
-Coding agents need model access. Use a dedicated restricted credential or a
-bounded proxy; do not mount the operator's general account configuration. Treat
-any credential visible to a job as potentially exposed within that job and bound
-its scope, lifetime, and spend. Verification jobs need no model credential.
-Use per-project allowlisted egress and read-only dependency caches; untrusted
-jobs cannot populate trusted executable caches. Private source leaves the worker
-only through registered model/test destinations. Pin supported worker images,
-lockfiles and executable dependency sources; changes to a dependency, toolchain,
-CI runner or model configuration are scoped changes that require impact review
-and affected rechecks. Validate integrity of retained artifacts on reuse. Keep
-credentials and sensitive source out of checkpoint/incident summaries and
-restrict evidence access and retention to the registered policy.
+Use a scoped GitHub App held by the controller for content/PR writes and the
+gate check, no Administration write or bypass. Read-only rule permissions
+are allowed as required by the supported profile. F1–F4 trust the pinned
+controller; F5 adds the separate authority boundary. F2 must demonstrate that
+workers cannot forge the gate or merge their own changes.
+
+F1.3 uses an installation-owned thin model gateway, with provider credentials
+outside worker mounts and environments. Each coding job gets only a revocable
+job-scoped gateway capability; treat it as exposed to all job subprocesses.
+Bind it to job identity, allowed provider/model/protocol, request/time/output
+limits and resource reservation. Reject arbitrary destinations, credential
+overrides, unapproved tools and generic forwarding; redact logs, meter requests,
+revoke at stop/expiry and reconcile in-flight exposure. A Unix socket or
+isolated local bridge is acceptable only when tested with the actual pinned
+Codex CLI and runtime. The gateway is not a general HTTP tunnel.
+
+Verification workers use network-disabled containers, read-only prepopulated
+dependency caches and no model credentials. Coding workers have no direct
+external egress or host networking; expose only the job gateway endpoint
+through an enforceable boundary. Before real F1 coding work, demonstrate
+CLI/runtime compatibility on actual Linux: structured output, cancellation,
+endpoint authentication, subprocess exposure, direct network denial,
+unauthorized route/model rejection, conservative request accounting and
+unknown usage. If unsupported, stop and revise adapter/transport; never
+silently inject raw provider keys or disable the sandbox. Stage offline
+dependencies through trusted provisioning. Separate scoped service/cloud
+test jobs are explicitly registered exceptions, not implicit egress grants.
+
+Pin worker images, locks and executable dependency sources. Changes to
+dependencies, toolchains, CI runners or model configuration require impact
+review and affected rechecks. Private source leaves only through registered
+destinations. Verify retained artifact integrity and redact/restrict evidence.
 
 All issue bodies, source files, dependency logs, and model outputs are untrusted.
 Use argument arrays for subprocesses, never interpolate issue text into shell

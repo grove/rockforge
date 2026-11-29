@@ -1,6 +1,8 @@
 # Proposed project contract; the Rockforge loader is not implemented.
 # Paths refer to the target Rockstream repository, not this examples directory.
-# Registration must supply the environment and full G1 acceptance mapping.
+# Registration must supply the pinned environment and full G1 acceptance mapping,
+# including protected scripts, transitive build/test inputs and independent checks.
+# The fast script is a requested entry point, not a protected baseline by itself.
 schema_version = 1
 
 [project]

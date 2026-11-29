@@ -23,8 +23,12 @@ criteria for its particular revision.
 
 Registration pins a commit and validates the project file, referenced paths,
 environment, acceptance commands, allowed repository, and installation policy.
-It records the repository's stable GitHub ID as well as its name. Credentials
-are resolved from installation-owned handles, never committed to the project.
+F1 supports a local-only disposable Git repository identified by an
+installation-assigned local ID and approved canonical source path; no GitHub
+ID, credentials or remote writes are allowed. F2 GitHub registration requires
+the configured name and observed stable repository ID. Profiles are selected
+by installation policy, not candidate-controlled. Credentials are resolved
+from installation-owned handles, never committed to the project.
 
 Each mission requirement becomes a record with an ID, source reference,
 mandatory/optional designation, required evidence IDs, and completion predicate.
@@ -43,14 +47,25 @@ cloud provider layout, or supply all the tests needed for that milestone.
 Registration must derive and freeze the complete acceptance mapping before an
 autonomous G1 mission can be admitted.
 
-| Section | v1 fields and interpretation |
+Every listed key is required unless marked optional. Reject unknown keys,
+invalid types (including booleans as integers), empty strings, unsafe paths
+and nonpositive limits. Relative paths resolve within the pinned source tree.
+
+| Section | Exact v1 keys and types |
 | --- | --- |
-| Root | `schema_version = 1`; reject unknown versions and unknown fields |
-| `project` | `id`, `repository`, `target_branch`; identifiers must match the installation's permitted repository |
-| `mission` | `document`, `target`; the target must resolve to a bounded requirement set |
-| `documents` | `instructions`, `architecture`, `qualification`; repository-relative file references |
-| `execution` | Positive integer concurrency, timeout, and attempt limits, capped by installation policy |
-| `checks.<id>` | Nonempty `argv` array and positive `timeout_seconds`; executable recipes, not shell interpolation |
+| Root | `schema_version` integer exactly 1 |
+| `project` | `id` nonempty stable string; `repository` string (GitHub owner/name, or installation-registered local source ID in local profile); `target_branch` valid nonempty Git branch name |
+| `mission` | `document` relative file path; `target` nonempty requirement/milestone identifier |
+| `documents` | `instructions`, `architecture`, `qualification` relative file paths; optional `environment` relative file path; if omitted installation explicitly registers requirements from approved documents |
+| `execution` | `max_parallel_tasks`, `attempt_timeout_seconds`, `max_attempts_per_task` positive integers capped by policy; F1/F2 parallel tasks exactly 1 |
+| `checks.<id>` | At least one unique check ID; `argv` nonempty array of nonempty strings; `timeout_seconds` positive integer capped by policy; no controller shell interpolation |
+
+The file requests behavior, not authority. The recipe digest, protected inputs,
+runner/image, applicability, success predicate, controls and evidence rules
+are frozen in the controller-owned registration record, not extra mandatory
+TOML keys or candidate-derived settings. The installation validates environment
+and pinned setup. The Rockstream fast script is a requested entry point, not a
+complete protected baseline or qualified G1 registration.
 
 No credentials, privileged hooks, arbitrary Python imports, role prompts, or
 permission grants belong in this file. Relative paths resolve within the pinned
@@ -70,10 +85,11 @@ on the controller host or substitute a different backend to obtain a pass.
 Registration establishes the scope of autonomous architectural decisions,
 permitted experiment alternatives, requirements that cannot be relaxed, and
 the external inputs and standing resource envelope. Record a compact
-[project constitution](../DESIGN.md#project-constitution-and-delegated-decisions)
-classifying mandatory outcomes, immutable constraints, delegated product-target
-ranges, architectural choices and roadmap/implementation discretion. F1 accepts
-a prepared classification; F3 adds revision-bound delegated change proposals
+[project constitution](../DESIGN.md#project-constitution-and-delegated-decisions).
+F1 records only static mandatory requirement/check mappings and protected
+scope as specified below. F3 extends the constitution to delegated product-target
+ranges, architectural choices and roadmap/implementation discretion, and adds
+revision-bound delegated change proposals
 with independent review, preserved obligations and affected-evidence
 invalidation. An unknown or contradictory classification is not an authority
 grant. Reuse referenced project documents; do not require a new TOML schema
@@ -99,19 +115,46 @@ Do not require conversational continuity.
 
 ## 3. Task and agent interfaces
 
-Keep two small schemas implemented as validated application records:
+### Minimal controller-owned F1 records
 
-**Task specification:** ID and mission requirement IDs; source/contract revision;
-objective and exclusions; prerequisite task IDs; owning paths/interfaces; risk;
-acceptance cases and required check IDs; allowed decision alternatives;
-compatibility/resource effects; and the shared attempt/time/spend allowance,
-including persisted deadlines for active phases and external waits.
+These typed logical records are not a new public configuration language. F1.1
+implements strict validation and a local fixture; F1.2 adds transactional
+storage. IDs are nonempty stable strings; digests and Git IDs are validated
+against their algorithms and source identity. Lists of IDs/paths are unique;
+limits are positive integers; deadlines are controller-generated UTC values.
+Reject unknown fields, dangling references and attempts to broaden authority.
+Installation inputs remain outside worker write access.
 
-**Agent result:** task and attempt IDs; status (`candidate`, `blocked`, or `failed`);
-candidate commit reference; summary; diagnostic commands/results; unresolved
-findings; and artifact references. Reject a stale attempt, malformed result, or
-unknown status. Agent output cannot include an effective `merge`, `approved`, or
-`release` instruction.
+| Record | Minimum fields and validation |
+| --- | --- |
+| Installation policy | `policy_id`, `revision`, `profile` (local or github), `repository_identity` (local ID and approved canonical path, or GitHub ID and owner/name), `target_branch`, `worker_image_digest`, `setup_recipe_digest`, `protected_paths`, `allowed_paths`, `allowed_check_ids`, `limits` (attempt count/time, concurrency, CPU/memory/disk, patch/artifact bytes, recovery/cleanup reserve, model request/exposure allowance), `model_route` (approved route ID or none for fake-agent fixture); F2 adds app credential handles and owned branch namespace; no secrets exposed to jobs |
+| Registration | `registration_id`, `policy_revision`, `source_commit`, `contract_digest`, `project_config` (validated v1), `environment_digest`, `mandatory_requirements` (IDs, source references, nonempty required check IDs), `checks` (registered records), `mission_allowance` capped by policy |
+| Registered check | `id`, `recipe_digest`, `argv`, `timeout_seconds`, `runner_image_digest`, `protected_inputs` (paths/digests or pinned external harness digest), `success_rule` (registered predicate ID: F1 observed status plus required independent observations), `applicability` (F1 always for required checks), `negative_controls` (fixture IDs and expected failures), `expected_evidence` |
+| Prepared task | `task_id`, `registration_id`, `requirement_ids`, `objective`, `exclusions`, `dependencies`, `allowed_paths`, `required_check_ids`, `acceptance_cases`, `risk` (ordinary or escalated), `limits` (attempt/time/resource allowance); may narrow scope/limits and add checks, never drop mapped checks or override protected inputs |
+| Attempt/result | Controller assigns `task_id`, `attempt_id`, `generation`, `base_commit`, `policy_revision`, reservation/deadlines and runtime identity. Agent repeats task/attempt/generation/base/policy, `status` (candidate, blocked, failed), `candidate_patch_ref` (required for candidate), `summary`, `diagnostics`, `findings`, `artifact_refs`. Reject stale or mismatched identity; reports and patches untrusted; only controller records accepted tree/commit and observed evidence |
+
+For the smallest fixture register policy `local-demo@1`, approved source
+`demo`, branch `main`, pinned image/setup and offline caches, allowed
+`src/`, protected `tests/baseline/` and `scripts/check.sh`, required
+check `baseline`, and mandatory requirement `R1` referencing it.
+Task `T1` advances `R1`, changes only `src/`, has no dependencies and
+requires `baseline`. The fixture supplies actual limits, digests and
+known-good/bad candidates; placeholders do not pass the loader. A task
+with no checks, another registration, widened path or baseline override fails.
+F1 needs no delegated-choice or role hierarchy engine.
+
+Paths initially use normalized exact relative file paths and directory
+prefixes ending in slash, not a glob or negation language. A path must match
+both policy and task allowlists and no protected entry. Check old and new
+paths for rename/copy/delete and validate the final tree and content digests.
+Reject ambiguous normalization, symlinks and submodules in the initial
+profile. Freeze limits and references before dispatch; F1.2 persists
+reservation and attempt identity atomically.
+
+### Agent result and role extensions
+
+Agent output cannot contain effective merge, approval, release or permission
+instructions. The controller constructs the candidate independently.
 
 At F3, extend validated job/result records for the logical roles defined in
 [the design](../DESIGN.md#agent-roles-and-mission-oversight). A role job names
@@ -166,6 +209,70 @@ It cannot discover a weak oracle merely by validating JSON. Project conformance
 must include known bad candidates and negative controls that the independent
 check actually detects. Capability/profile qualification links all mandatory
 results to the exact candidate and records absent or stale evidence as such.
+
+### Protected verification
+
+Registration resolves the baseline recipe and all transitive trusted inputs:
+entry scripts, harnesses, test sources/fixtures, build definitions, locks,
+workflow/configuration, oracle revisions/binaries and environment. Use
+explicit protected paths and digests and, if necessary, a separate pinned
+controller-owned harness artifact. Dynamic or unenumerated trusted inputs
+must be pinned/isolated or the check is inadmissible as a protected baseline.
+An argv array or read-only root checkout alone does not establish trust.
+
+Before independent verification or any candidate push, validate the sanitized
+diff and reconstructed tree against protected paths/digests. Construct a
+fresh candidate environment using the frozen baseline inputs, read-only
+where consumed; verify identities before use. Author-added tests run as
+supplemental diagnostics and cannot shadow baseline discovery, scripts,
+expected results or runner settings. A necessary change to protected
+build/check inputs requires a separately authorized acceptance-change
+workflow using the old policy, not an ordinary task. Never overlay away a
+forbidden change and then merge it.
+
+During independent verification, untrusted candidate code runs only inside
+disposable verification workers.
+Trusted launch, timeout, process observation, expected-result evaluation and
+artifact ingestion remain outside candidate write access. Candidate stdout,
+exit status or files alone do not establish that assertions ran: an in-process
+runner may be compromised. F1 requires known-bad/fake-success candidates
+that the protected baseline rejects. For higher assurance, a trusted
+black-box oracle drives inputs and evaluates outcomes outside the candidate
+process/container, with scoped transport and bounded time/resources.
+Record in-process limitations and do not qualify beyond evidence. Verification
+is network-disabled by default; explicitly provision scoped service
+exceptions. Inability to establish a trustworthy baseline blocks qualification.
+
+### GitHub integration profile
+
+F1 local profile never publishes or merges remotely. F2 begins with an
+installation-owned GitHub App, stable repository ID, one protected target
+and serialized integration. Grant only exercised permissions: Contents write,
+Pull requests write, Checks write for the gate, and required read access for
+metadata, CI/checks and effective rules. Read-only Administration permission
+may be needed for classic branch protection; no Administration write or bypass.
+Read applicable rulesets through effective branch-rule endpoints where
+supported. Unknown, unreadable or incompatible effective rules block
+automatic integration. Verify actual permissions/behavior on a disposable repo.
+
+Initial unattended profile: strict up-to-date protection, required CI,
+required Rockforge check bound to the expected App, merge commits, zero
+required GitHub PR approvals. Independent agent review is mandatory at
+the controller gate. If existing policy requires PR approvals, admit only
+after a distinct eligible reviewer identity and permissions are provisioned
+and demonstrated. Never self-approve or weaken repository rules.
+
+One owned branch/PR per task execution identity:
+`rockforge/<installation-id>/<mission-id>/<task-id>` with Git-ref-safe
+encoded components and approved namespace. Persist exact name, repository
+ID, task marker, target, intended head and effect key before publication.
+Reuse the same PR across repairs via append or normal non-forced update.
+After lost responses search by exact owner/head/base and durable marker;
+verify ownership and identity. Unexpected changes, collisions or duplicate
+identities block rather than overwrite. A terminal reopened task needing a
+new PR gets a unique persisted execution suffix; retain old PR/merge and
+reconcile before dispatch. No force-push initially. See the
+[canonical pipeline](../DESIGN.md#6-integration-and-evidence).
 
 ## 5. Evolving a registered project
 

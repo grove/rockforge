@@ -60,6 +60,7 @@ tradeoffs.
 | [Project contract](docs/project-contract.md) | The small interface a target repository supplies, with an illustrative configuration |
 | [Implementation plan](docs/implementation-plan.md) | Runnable increments, acceptance tests, adoption decisions, and the first Rockstream integration |
 | [References](docs/references.md) | Primary sources and the limits of the conclusions drawn from them |
+| [F0 review record](docs/f0-review.md) | Conditional review, proposed dispositions and closure criteria |
 | [Contributor guidance](AGENTS.md) | How to implement this design without expanding it into a platform prematurely |
 
 The design is the initial architectural decision record. The implementation plan
@@ -71,10 +72,11 @@ or implement domain-specific correctness oracles.
 
 1. Reconcile persisted work and external effects.
 2. Select a ready task within the registered mission and resource envelope.
-3. Run a bounded coding attempt in an isolated workspace.
-4. Verify the candidate independently and obtain a separate agent review.
-5. Integrate the checked candidate through protected GitHub rules.
-6. Recheck the resulting revision and unlock eligible dependent work.
+3. Run a bounded coding attempt in an isolated standalone clone.
+4. Reconstruct and independently verify the candidate against the protected baseline.
+5. Publish/update the owned candidate PR and collect required CI (excluding the final gate).
+6. Obtain independent review, emit the trusted gate check and integrate through protected GitHub rules.
+7. Recheck the resulting revision and unlock eligible dependent work.
 
 Later increments add autonomous planning and recovery, evidence-based
 architectural decisions, persistent project knowledge, optional nonblocking
