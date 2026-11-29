@@ -517,10 +517,15 @@ requirements block automatic integration. A GitHub check conclusion alone
 cannot enforce Rockforge's full merge authorization. Only the controller's
 current, unconsumed authorization for the exact PR, head, base, policy,
 contract, evidence and authority epoch permits a merge request. The controller
-journals that authorization and consumes it with the merge intent before
-issuing the request. Serialize cancellation, policy/contract changes, evidence
-invalidation and merge dispatch at this boundary; if an invalidation wins
-before dispatch, issue no merge and reconcile/revoke obsolete gate publication.
+journals that authorization and consumes it in the same transaction that marks
+its merge intent in flight. This durable transition is the dispatch boundary;
+keep the integration fence through the external call, not a SQLite transaction.
+Serialize cancellation, policy/contract changes and evidence invalidation
+against that boundary. If invalidation wins before dispatch, issue no merge and
+reconcile/revoke obsolete gate publication. If a crash or stop occurs after the
+boundary, do not initiate a fresh call from the old intent on restart; reconcile
+it as potentially issued, and require a new current authorization before any
+permitted retry.
 If dispatch wins, cancellation cannot retract the request: hold the integration
 fence, reconcile its actual outcome and observe/contain it as needed. Never
 infer revocation from a timeout or from replacing a check.
@@ -993,19 +998,17 @@ steering never manufactures missing evidence or retroactively qualifies work.
 Mission outcomes and current qualification follow these rules:
 
 - `completed` requires a quiescent, reconciled boundary, not just passing
-  requirement evidence. Stop new mission dispatch and reconcile every effect
-  that could change the qualified state, including optional work, outstanding
-  merges and deferred external actions. Confirm that relevant workers have
-  terminated, their authority is revoked, no such effect is unresolved, no
+  requirement evidence. Stop new mission dispatch and reconcile all outstanding mission effects,
+  including optional work, merges, deferred external actions and cleanup. Confirm that relevant workers have
+  terminated, their authority is revoked, no mission effect is unresolved, no
   required observation or regression/containment obligation remains open, and
   all mandatory completion predicates pass against the current applicable
   revision. Retire unused optional work without concealing its effects. Under
   the supported single integration authority, record the revision, evidence
   snapshot and terminal completion atomically with the checked local guards;
-  if external state or authority is uncertain, withhold completion. A merely
-  informational or separately accounted cleanup effect may remain only if
-  proven incapable of affecting qualification or the resource/authority
-  boundary; otherwise reconcile it first.
+  if external state or authority is uncertain, withhold completion. The initial
+  profile deliberately requires all outstanding mission effects reconciled,
+  rather than classifying some unresolved effects as harmless.
 - Keep the historical outcome at its revision separate from current
   qualification (valid, invalidated or unknown, with reason and evidence).
   Later changes or discovered defects can invalidate a legitimately completed
