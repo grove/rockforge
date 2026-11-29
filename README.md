@@ -46,6 +46,25 @@ inputs. Public releases and deployments require an explicit standing grant for
 their destination and qualification rules; an implementation mission alone does
 not grant that authority.
 
+## Improve engineering as we deliver
+
+Sustained unattended delivery remains the primary objective. A complementary
+objective is to develop capabilities that make later authorized work easier,
+cheaper or more reliable. Keep useful tests, reproducible failures, tools and
+verified knowledge; investigate recurring bottlenecks and remove unnecessary
+work before automating it. An improvement is compounding when it demonstrably
+helps develop a distinct later capability, not merely when it is reused.
+
+From F3, investigation and delivery reinforce one another within the existing
+project loop, authority and budget. Rockforge can improve its own engineering
+methods through qualified changes and simplify target implementations within
+their prepared design and explicit adjustment grants. Findings that require
+different product requirements, binding architecture or authority are proposals
+for the project owner, not permission to execute a redesign.
+
+See [engineering improvement in the design](DESIGN.md#engineering-improvement-and-compounding)
+and [how to measure it](docs/implementation-plan.md#observe-and-test-compounding).
+
 ## Start small
 
 The first useful release handles one registered GitHub repository, one ready task

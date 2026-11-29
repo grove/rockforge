@@ -38,6 +38,13 @@ an incomplete design is not delegation. A mission names mandatory outcomes
 separately from optional improvements; the planner cannot quietly omit
 mandatory work to report completion.
 
+A complementary objective is to increase the ability to deliver subsequent
+authorized work. Accumulate useful engineering assets, turn them into
+independently usable capabilities, and test whether those capabilities reduce
+the cost or improve the quality of developing another capability. This serves
+sustained useful delivery; it is not a separate mission, new authority, or
+reason to delay the first runnable increments.
+
 ### Operating envelope
 
 Start with one operator, one Linux installation, one active project, one coding
@@ -828,6 +835,57 @@ spending grant. If useful work is no longer feasible within the envelope,
 stop honestly rather than generate low-value tasks to maintain apparent
 activity.
 
+### Engineering improvement and compounding
+
+Apply the distinction between investigation (the software farm) and delivery
+(the software factory) from
+[Compounding Engineering](https://grove.github.io/compounding-engineering/foundations.html)
+inside the existing project feedback loop. The factory delivers prepared work;
+investigation starts with a consequential question exposed by delivery or
+qualification. Both use the same bounded jobs, durable records, task admission
+and authority model. Do not introduce another scheduler, permanent agent role,
+service or knowledge platform for this purpose.
+
+At F1/F2, retain the existing observations and reproducible failures so later
+work can use them. At F3, the director may propose a small investigation when
+evidence identifies a recurring problem, wait, costly handoff, or other
+constraint on useful delivery. Investigate the cause rather than treating
+every exception as a reason for more retries, agents or review. Compare using
+an existing capability, eliminating unnecessary work, simplifying, redesigning
+a permitted workflow or implementation boundary, automating, accelerating,
+and doing nothing. A quicker local step is not a benefit if the end-to-end
+outcome does not improve.
+
+The prepared design remains binding. Improvements to a target project must
+conform to its approved requirements, architecture, interfaces, technology
+constraints and qualification criteria. Material adjustments require the
+existing explicit delegation and independent review. An out-of-bounds design
+alternative may be reported with evidence for external preparation or steering,
+but cannot be implemented or admitted as discretionary work. Improving the
+factory's own methods does not grant authority to change its active policy,
+protected verifier or live controller; section 10 governs activation.
+
+Use the existing decision/experiment and task records for material investments.
+State the outcome and suspected constraint, alternatives, baseline and
+prediction, quality bar, delegated scope, cost and displaced work, stop/review
+condition, and who or what will use and maintain the result. Include build,
+adaptation, investigation, operation, verification and upkeep. Name a possible
+follow-on capability and what it could inherit, if there is one. Independent
+mission assurance challenges the proposal and evidence under the existing
+risk policy. Use the existing allocation and reserves; do not mandate a fixed
+investment percentage or introduce routine external approvals. A finding that
+supports no change is a valid outcome.
+
+Distinguish a retained asset (such as a fixture), a recurring saving from
+using it, a qualified capability that combines assets, and a compounding
+effect: earlier assets measurably reduce the cost or improve the quality of
+developing a distinct subsequent capability after adaptation and upkeep.
+Reinvesting savings can be valuable but is not itself evidence of that effect.
+Record observed outcomes and alternative explanations, including failed
+investments. Revisit, simplify or retire obsolete optional assets within
+authority; protected acceptance evidence and mandatory controls keep their
+existing retention, invalidation and change rules.
+
 ### Operational continuity and incidents
 
 Provision an explicit recovery envelope before unattended execution: supported
@@ -1015,6 +1073,18 @@ compact views, not the underlying evidence. If material claims cannot be
 reconstructed, refresh or block the affected decision. Keep records bounded,
 searchable and reproducible from retained source and evidence. No vector
 database or new knowledge platform is required.
+
+For a useful engineering capability, retain a concise evidence-linked record
+in the existing handoff or decision records: what a fresh authorized worker can
+reliably accomplish, its prerequisites and limits, source revisions, costs,
+qualification evidence, and potential later uses. Distinguish proposed from
+demonstrated capabilities. Test transfer to an unfamiliar case using fresh
+sessions and independently evaluated predictions or results; retrieving a
+summary is not proof of understanding. Record when the capability is
+inapplicable or needs requalification. Share across registered projects only
+where installation policy permits; project-specific knowledge and domain
+oracles remain with their project. This does not require a separate catalogue
+or new mandatory project contract fields.
 
 Run bounded cross-task architecture, integration and independent mission-assurance
 reviews at selected

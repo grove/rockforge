@@ -32,6 +32,14 @@ factory. Do not report planned functionality or unexecuted checks as working.
   primary objective. Design for bounded diagnosis, recovery and replanning,
   retaining verified project knowledge across disposable agent sessions. An
   optional external checkpoint must never be a routine approval gate.
+- Improve engineering while delivering: retain reusable counterexamples,
+  evidence, tools and verified knowledge. Investigate measured bottlenecks;
+  consider eliminating or simplifying unnecessary work before automating it.
+  Keep improvements bounded by the prepared design, mission allowance and
+  existing acceptance rules. Do not introduce a separate improvement platform
+  or delay F1/F2 to build one. Measure reuse and transfer; claim compounding
+  only when earlier assets demonstrably help develop a distinct later capability,
+  including adaptation and upkeep costs.
 - Treat the project director, planner, architect and independent mission
   assurance as logical bounded roles, not privileged agents or additional
   schedulers. Test whether oversight detects and corrects project drift;
