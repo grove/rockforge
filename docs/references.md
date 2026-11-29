@@ -5,7 +5,7 @@ Rockforge has implemented or qualified any capability. Pin exact dependencies
 and recheck their contracts during implementation. Product release labels do not
 establish that every language integration has the same guarantees.
 
-## Preferred durable execution and reasoning
+## Conditional durable execution and preferred reasoning
 
 - [DBOS Python programming guide](https://docs.dbos.dev/python/programming-guide)
   documents embedded workflows, step checkpoints and local SQLite configuration.
@@ -46,16 +46,30 @@ establish that every language integration has the same guarantees.
 
 - [Codex platform integration guidance](https://developers.openai.com/blog/codex-as-a-platform)
   distinguishes bounded noninteractive CLI jobs from SDK and app-server
-  integrations. The initial adapter uses the simplest suitable entry point.
+  integrations. F1.0 uses direct CLI as the simple baseline/fallback and
+  qualifies App Server as the preferred integration candidate.
 - [Codex noninteractive mode](https://developers.openai.com/codex/noninteractive)
   documents structured events and results. Final agent output is a report to
   validate, not acceptance evidence by itself. Installed CLI help was also
   inspected while preparing this proposal; the implementation must pin and test
   its own supported version.
-- [Symphony specification](https://github.com/openai/symphony/blob/main/SPEC.md)
-  is a useful reference for issue dispatch, isolated workspaces, and coding-agent
-  lifecycle management. Rockforge does not claim that this supplies its mission
-  qualification or protected integration policy.
+- [Using Goals in Codex](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex)
+  describes thread-scoped persistent objectives and continuation. Goals are a
+  baseline candidate; they do not independently establish project-level
+  acceptance, hard total spending bounds or crash-safe external effects.
+- [Codex app-server](https://developers.openai.com/codex/app-server/)
+  is the preferred direct integration candidate for structured lifecycle/session
+  control. Inspect and pin the actual supported protocol and test the required
+  behaviors; use the CLI if it is the simpler qualifying alternative.
+- [OpenAI's Symphony announcement (2026-04-27)](https://openai.com/index/open-source-codex-orchestration-symphony/)
+  explicitly says Symphony is a reference implementation and is not intended
+  to be maintained as a standalone product. The
+  [Symphony specification](https://github.com/openai/symphony/blob/main/SPEC.md)
+  provides useful design patterns for dispatch, workspaces and reconciliation.
+  It is reference material only: no Symphony dependency, fork, vendoring,
+  running instance or integration spike. Rockforge qualifies the direct Codex
+  integration and retains mission authority, durable domain state,
+  independent acceptance and external-effect reconciliation.
 
 ## GitHub integration
 

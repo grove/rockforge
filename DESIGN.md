@@ -80,6 +80,23 @@ Use a Python application with a few modules, not a collection of microservices.
 The controller is ordinary code. It never executes project code in its own
 process or imports Python modules from a candidate checkout.
 
+Rockforge is a factory around an autonomous coding harness, not a replacement
+for one. Delegate codebase exploration, local implementation planning, editing,
+test execution, debugging, context management and iterative repair within a
+bounded attempt to Codex. Do not create a model loop, prompt-per-command
+dispatcher, context compactor, tool executor or separate agent hierarchy to
+duplicate those functions. A harness may pursue a persistent goal across
+turns when supported and qualified. The controller observes and governs the
+attempt at its boundary, not each ordinary engineering decision.
+
+Own the project-level responsibilities that the harness cannot establish
+independently: registered authority and budget, mandatory requirement
+coverage, dependency and regression state, admission and recovery of effects
+across attempts, protected evidence, and integration/qualification. A harness
+report or goal completion is a proposal for acceptance, never acceptance
+itself. Reuse available mechanisms for the remaining operational guarantees
+where demonstrated, and implement only the gaps identified by F1.0.
+
 ```mermaid
 flowchart TD
     P["Registered mission and operating policy"] --> C["Controller and SQLite state"]
@@ -225,13 +242,13 @@ useful delivery continues, not by the number of agents or reviews.
 | Decision | Initial choice and reason | Revisit when |
 | --- | --- | --- |
 | Language | Python, uv dependency lock, Pydantic boundary models and ordinary typed domain logic | Profiling or deployment requirements show a concrete limitation |
-| Durable execution | Prefer embedded open-source DBOS with local SQLite only after the comparative qualification spike; retain the original SQLite controller/effect journal as fallback and an OS supervisor in either case | Failed qualification or a demonstrated distributed recovery requirement |
-| Coding agent | Pinned Codex CLI using noninteractive execution, structured output and an installation-owned thin model gateway | Another adapter measurably improves acceptance quality or cost |
+| Durable execution | Harness-native lifecycle and recovery where qualified, minimal SQLite domain ledger/effect journal and OS supervision; DBOS only for a demonstrated residual gap and passing comparison | F1.0 capability evidence or a measured recovery/maintenance problem |
+| Coding agent | Direct pinned Codex App Server is the preferred integration candidate; noninteractive CLI is the simple baseline and fallback; reuse native Goals and sessions where supported and qualified; installation-owned metered gateway boundary | F1.0 shows that the CLI suffices or another surface measurably improves acceptance quality, recovery or cost |
 | Reasoning framework | Pydantic AI for bounded planning, direction, diagnosis and independent mission assurance; initially one pinned model configuration, introduced when the role is needed | Measured quality, cost or lifecycle limitations |
 | Knowledge and evidence | Standard SQLite with explicit knowledge revisions and provenance; Git for code, designs and reusable assets; immutable local artifacts | Demonstrated retrieval, collaboration or storage bottleneck |
 | Evaluation | pytest, focused fault injection and property-based tests (Hypothesis where useful); protected executable oracles | A measured evaluation need |
 | Work tracking | GitHub issues/PRs plus local execution state; polling initially | Polling latency or rate limits justify webhooks |
-| Workers | Standalone disposable Linux clones/exports in rootless Podman; Podman Machine on macOS, native Podman on Linux | Untrusted tenants or workloads require stronger VM isolation |
+| Workers | Reuse qualified workspace/runtime/launcher mechanisms; standalone disposable Linux clones/exports in rootless Podman, Podman Machine on macOS; harness sandboxing complements the outer boundary | A qualified simpler mechanism meets the same profile, or workloads require stronger isolation |
 | Host portability | Native macOS (Apple Silicon first) and Linux controller; foreground CLI, optional launchd on macOS, systemd for Linux server | Additional operating systems or architectures require conformance evidence |
 | Configuration | Small versioned TOML project file plus referenced Markdown and test commands | A concrete second project needs an extension |
 | Observability | Structured events, persisted attempts, costs, and a status CLI | Operational evidence justifies an additional telemetry backend |
@@ -298,15 +315,32 @@ installation, authority, state, dependency pins and release lifecycles. Preserve
 the prepared-project handoff. Reuse proven patterns and conformance fixtures,
 not a shared framework, live database or runtime dependency.
 
-DBOS is the preferred embedded durable-execution candidate. Run the bounded
-comparative spike in the implementation plan before finalizing F1.2 runtime
-selection. If selected, DBOS owns workflow/step checkpoints and delivery/recovery
+F1.0 starts with a pinned direct Codex CLI baseline (including native Goals
+where the selected surface supports them), then evaluates direct App Server
+as the preferred application integration. Map observed capabilities to the
+required F1 contracts. Prefer App Server for its structured lifecycle, thread
+and turn events, interruption and resumption when the pinned version and
+qualified transport support the required behavior. Select the CLI instead
+if it provides the necessary guarantees with less complexity or the App
+Server route cannot be qualified. Reuse native session continuation,
+interruption and recovery rather than reconstructing harness internals.
+Keep one selected integration in F1; a fallback is an alternative design
+choice, not automatic failover to an unqualified transport. A persistent thread is not authoritative project state; its
+completion or usage report cannot certify the candidate, guarantee a hard
+installation spending limit or reconcile arbitrary external effects.
+A workspace is not by itself an isolation boundary.
+
+Start with harness-native execution, the smallest qualifying SQLite
+controller/effect journal and OS supervision. Only if F1.0 identifies a
+residual workflow/recovery gap for which DBOS could reduce net complexity,
+perform the bounded comparative spike before final F1.2 runtime selection.
+If selected, DBOS owns workflow/step checkpoints and delivery/recovery
 mechanics, not task readiness, authorization, resource reservations, evidence
-validity, merge eligibility or mission outcome. The domain-owned SQLite ledger
-remains authoritative; DBOS-managed tables (or a separate system database)
-are execution checkpoints, not a second task ledger. Keep one dispatcher and
-one owner of domain transitions. Do not run a parallel custom scheduler over
-DBOS-managed work.
+validity, merge eligibility or mission outcome. The domain-owned SQLite
+ledger remains authoritative; DBOS-managed tables (or a separate system
+database) are execution checkpoints, not a second task ledger. Keep one
+dispatcher and one owner of domain transitions. No permanent parallel
+runtime is required.
 
 Use deterministic workflow control, stable identities and replay-safe steps.
 Persist domain intent before external effects and reconcile unknown outcomes
@@ -322,9 +356,9 @@ or weaken policy. See [primary references](docs/references.md).
 
 Pydantic AI is the preferred reasoning adapter, not the factory controller.
 Use it for bounded structured planning, diagnosis and independent mission
-assurance as those roles enter F3. F1/F2 retain the pinned direct Codex coding
-adapter and separate review invocation; do not delay the initial engineering
-loop for an additional reasoning framework or provider. Typed agent tools
+assurance as those roles enter F3. F1/F2 retain one pinned Codex coding
+adapter and a separate review invocation at F2; do not delay the initial
+engineering loop for an additional reasoning framework or provider. Typed agent tools
 may query approved knowledge or propose tasks and changes. Actual dispatch,
 resource reservation, GitHub writes and evidence acceptance remain mediated by
 trusted controller code. Pin model configuration, approved tools, allowance and
@@ -345,8 +379,15 @@ budget rules. Neither reasoning agents nor coding harnesses may certify
 their own output. Add a second harness only for a demonstrated benefit, with
 independent conformance; ACP and MCP are deferred interoperability options.
 
-Use [Symphony](docs/references.md#coding-agent-orchestration) as an orchestration
-reference, not a second scheduler. Defer Microsoft Agent Framework, Temporal,
+Use [Symphony's specification](docs/references.md#coding-agent-orchestration)
+as reference material only for dispatch, workspaces and reconciliation
+patterns. OpenAI explicitly positions Symphony as a reference implementation,
+not a maintained standalone product. Do not depend on, fork, vendor or run
+Symphony as part of F1.0 or the factory; no Symphony integration spike is
+required. Build the thin controller around direct Codex, not an additional
+orchestrator. No second authoritative scheduler, autonomous retries that
+bypass reservations, or unregistered tracker/remote writes.
+Defer Microsoft Agent Framework, Temporal,
 Durable Task, ACP, MCP, Dolt/DoltLite, PostgreSQL, vector search, dashboards and
 OpenTelemetry until an observed problem justifies them. Retain explicit knowledge
 revisions, provenance, counterevidence and invalidation in standard SQLite;
@@ -1038,15 +1079,17 @@ are allowed as required by the supported profile. F1–F4 trust the pinned
 controller; F5 adds the separate authority boundary. F2 must demonstrate that
 workers cannot forge the gate or merge their own changes.
 
-F1.3 uses an installation-owned thin model gateway, with provider credentials
-outside worker mounts and environments. Each coding job gets only a revocable
+F1.3 qualifies the smallest installation-owned metered model gateway
+implementation or reusable component that meets the following contract;
+provider credentials remain outside worker mounts and environments. Each coding job gets only a revocable
 job-scoped gateway capability; treat it as exposed to all job subprocesses.
 Bind it to job identity, allowed provider/model/protocol, request/time/output
 limits and resource reservation. Reject arbitrary destinations, credential
 overrides, unapproved tools and generic forwarding; redact logs, meter requests,
 revoke at stop/expiry and reconcile in-flight exposure. A Unix socket or
-isolated local bridge is acceptable only when tested with the actual pinned
-Codex CLI and runtime. The gateway is not a general HTTP tunnel.
+isolated local bridge is acceptable only when tested with the selected pinned
+Codex integration (App Server or CLI) and runtime. The gateway is not a
+general HTTP tunnel.
 
 Verification workers use network-disabled containers, read-only prepopulated
 dependency caches and no model credentials. Coding workers have no direct
