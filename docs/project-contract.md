@@ -65,6 +65,30 @@ constraints as other jobs. A recipe requiring extra services or credentials is
 an explicit registration dependency. Do not let an agent silently install tools
 on the controller host or substitute a different backend to obtain a pass.
 
+### Autonomous mission boundaries
+
+Registration establishes the scope of autonomous architectural decisions,
+permitted experiment alternatives, requirements that cannot be relaxed, and
+the external inputs and standing resource envelope. Initial F1/F2 missions
+may use a prepared task set. F3 admits planner-generated tasks, recovery and
+replanning through the same validated admission path; the authority boundary
+does not expand with autonomy.
+
+At F3 a mission also has a predeclared progress/recovery policy and optional
+checkpoint cadence or milestone triggers. These are versioned registration
+records, not new mandatory v1 TOML fields. A checkpoint report is a projection
+of durable evidence, not an approval request. No response means continue under
+the incumbent mandate. Only authenticated steering under installation policy
+may revise authorized scope or priorities. Revisions must name the base
+mission/policy, preserve history and consumption, and invalidate affected
+evidence. No task, agent or external issue comment can change those permissions.
+
+The handoff for a replacement agent references the current requirement
+frontier, source/contract revisions, decisions, failed attempts and
+counterexamples, accepted evidence, and unresolved findings. Distinguish
+observations from hypotheses; retain provenance and invalidate obsolete claims.
+Do not require conversational continuity.
+
 ## 3. Task and agent interfaces
 
 Keep two small schemas implemented as validated application records:
@@ -119,7 +143,10 @@ results to the exact candidate and records absent or stale evidence as such.
 
 ## 5. Evolving a registered project
 
-Ordinary patches may update implementation docs and add tests. A changed mission,
+Ordinary patches may update implementation docs and add tests. Autonomous
+recovery and replanning retain all mandatory obligations and the original
+resource consumption; a stalled task is not permission to weaken the project
+contract. A changed mission,
 required suite, protected oracle, workflow, or recipe creates a proposed contract
 revision. It cannot retroactively qualify the patch that changed it. Use the
 separate acceptance-change workflow in [the design](../DESIGN.md#4-project-contract-and-authority),

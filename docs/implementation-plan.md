@@ -3,7 +3,10 @@
 Status: proposed. F0 is this design package; F1 onward is unimplemented. Gate
 names describe evidence to obtain, not configured capabilities or a delivery
 forecast. Start with the next runnable behavior, and keep each implementation PR
-focused on one behavior and its meaningful failure cases.
+focused on one behavior and its meaningful failure cases. Sustained unattended
+project delivery is the primary objective; F1/F2 are enabling milestones. The
+separate A-gates in section 7 qualify autonomy over time, without delaying
+use of the first useful release or implying that any gate already passes.
 
 ## 1. Delivery order
 
@@ -12,13 +15,15 @@ focused on one behavior and its meaningful failure cases.
 | **F0 — Contract** | A coherent mission, controller design, project contract, and bounded backlog | Consistent authority, state ownership, acceptance, and failure rules; parseable example; independent design review |
 | **F1 — Bounded worker** | One prepared task produces a candidate and independently executed checks in a disposable repository | Clean bootstrap, pinned Codex adapter, resource limits, durable attempt state, cancellation, controller restart, stale-result rejection, and worker isolation; no GitHub integration yet |
 | **F2 — Unattended integration** | One registered ready issue reaches a checked merge and post-merge observation without human intervention | Separate agent review, protected baseline, real GitHub rule preflight, head/base races, missing/forged checks, ambiguous writes, bounded repairs and spending, and restore/reconciliation tests |
-| **F3 — Bounded mission** | A small dependency graph is planned, implemented, and evaluated against its requirements | Coverage review; no duplicate dispatch; acceptance changes follow the old policy; bounded decisions and repairs; missing evidence blocks qualification; dependency tasks unlock only on valid evidence |
-| **F4 — Reuse and sustained operation** | Rockstream and a second, unrelated project complete bounded missions using the same core | Project isolation, recovery from service outages, consistent backups, declared unattended trial, no domain-specific branches in the controller, and measured throughput/cost; limited concurrency only if it helps |
+| **F3 — Autonomous project loop** | A bounded mission is planned, implemented, recovered/replanned, and qualified without routine intervention; optional checkpoints do not interrupt work | Coverage review; bounded recovery escalation and architecture experiments; durable handoffs and cumulative review; authenticated steering with silent-checkpoint continuation; missing evidence blocks qualification; dependency tasks unlock only on valid evidence |
+| **F4 — Reuse and sustained operation** | Rockstream and a second, unrelated project complete bounded missions using the same core; sustained real delivery is qualified through A4 | Project isolation, autonomous recovery from routine operational and project failures, consistent backups, no domain-specific branches in the controller, and measured delivery quality/throughput/cost; limited concurrency only if it helps |
 | **F5 — Controlled self-hosting** | Rockforge builds, qualifies, and activates a successor through a protected supervisor | Privileged credentials/enforcement outside the successor; frozen conformance/negative fixtures, canary evidence, single-owner handoff, compatible state migration, rollback, and rejection of unauthorized privileged requests |
 
 F2 is the first useful release. Use it for real eligible tasks before building
-the broader planner. Rockforge can develop its own source through F2 PRs; F5 is
-the later authority to activate a successor. Public artifact publication and
+the broader planner, but do not confuse checked merges with sustained autonomy.
+Rockforge can develop its own source through F2 PRs; F5 is the later authority
+to activate a successor and is essential to the full self-improving factory
+objective. Public artifact publication and
 production deployment are additional scoped capabilities, not implied by these
 development gates.
 
@@ -42,6 +47,28 @@ not deferred until after agents have write authority. F1 can use a fake agent fo
 fast failure tests, but its adapter acceptance also requires a real bounded
 invocation. F2's integration behavior requires a disposable GitHub repository
 with the actual intended rules; a mocked API alone cannot establish it.
+
+### F3–F5 work packages
+
+Implement these in the order of their dependencies, splitting them into small
+issues when the preceding loop is proven. Do not introduce a second workflow
+engine or a permanent organization of agents.
+
+| ID | Scope | Dependencies | Concrete acceptance |
+| --- | --- | --- | --- |
+| F3.1 | Requirement frontier and bounded autonomous plan/decision records | F2 | Recover a deliberately stalled dependency graph; preserve coverage on task splits and alternative plans; a missing mandatory result still blocks completion |
+| F3.2 | Project recovery and progress watchdog | F3.1 | Diagnose a recurrent failure, choose a distinct strategy or decompose, and resume useful work without approval; prove exhausted allowances stop escalation and independent work continues |
+| F3.3 | Durable handoff, evidence validity and cumulative architecture review | F3.1 | Replace all agent sessions mid-mission; recover obligations, counterexamples and decisions; detect an injected cross-task regression and stale or contradicted claim |
+| F3.4 | Optional checkpoint projection and authorized steering | F3.1, F3.3 | Ignore a checkpoint with no response and continue eligible work; authenticated changes take effect at a safe boundary; stale/unauthorized changes cannot expand authority; affected evidence is invalidated |
+| F3.5 | Autonomous mission qualification | F3.2–F3.4 | Real bounded project run qualifies A2 and A3, including recovery from injected failures and at least one evidence-based architectural decision |
+| F4.1 | Sustained operation, restore/recovery and portability | F3.5 | Two real projects use unchanged core; service failures and credential/resource deadlines have bounded outcomes; off-host backup recovery is exercised |
+| F4.2 | Long-horizon qualification | F4.1 | A4 passes on a real project workload with predeclared evidence and progress thresholds |
+| F5.1 | Protected upgrade authority and compatible state handoff | F4.2 | Successor cannot bypass supervisor; conformance, negative fixtures, canary, single-owner fencing, failed activation and rollback pass |
+| F5.2 | Evidence-driven self-improvement and ongoing qualification | F5.1 | Factory identifies a measured weakness, proposes and qualifies its own improvement; safe activation and rollback exercised; A5 maintained |
+
+Operational reliability is a cross-cutting requirement beginning in F1; only
+project-level diagnosis/replanning and automated upgrade activation wait for
+their respective gates.
 
 ## 3. Bootstrap and deployment
 
@@ -130,14 +157,84 @@ backlog, and total cost per accepted task. Count failed and abandoned attempts.
 Freeze task definitions during a trial so splitting tasks cannot inflate apparent
 throughput. Include independent acceptance quality in every performance result.
 
-Use a bounded unattended trial after F2, for example seven days or the earlier
-budget limit, with fault cases and success criteria fixed in advance. Seven days
-is an observation window, not a promise to finish the factory or Rockstream.
-Forecast later work only from actual accepted throughput and remaining dependency
-risks.
+Start autonomy qualification after F2 with the A1 trial, then increase duration
+and project responsibility as the relevant F-gates become runnable. Forecast
+later work only from actual accepted throughput and remaining dependency risks.
+Use interactive development on comparable prepared tasks as a baseline where
+practical; compare cost, correctness, and elapsed time, not lines or issue count.
 
 Adopt MAF only after the comparison in the design demonstrates a benefit. Add
 Durable Task/Temporal for a real orchestration/deployment requirement; add a
 second model adapter for measured quality, availability, or cost needs; increase
 concurrency when review and CI keep up. Persisted waiting states alone do not
 justify a distributed scheduler. No gate requires adopting those technologies.
+
+## 7. Sustained autonomy qualification
+
+The A-gates below are minimum observation windows and evidence requirements,
+not implementation estimates or availability promises. Qualify actual deployed
+controller revisions against real eligible work with controlled fault injection.
+A longer trial can supply evidence for shorter gates if their scenarios and
+criteria were independently specified and observed. A terminal mission completed
+early does not by itself qualify a longer continuous-delivery claim; provide
+enough preauthorized real work for the observation window or report incomplete
+evidence. Trials may run while doing useful project work.
+
+| Gate | Earliest eligible implementation | Required demonstration |
+| --- | --- | --- |
+| A1 — 24 hours | F2 | Useful checked merges from prepared tasks; recover controller/worker interruption, stale results and ambiguous integration without required intervention |
+| A2 — 7 days | F3.1–F3.4 | Continue delivery through repeated task failures, service outages, bounded repair and dependency replanning; a missed checkpoint never stalls work |
+| A3 — 30 days | A2 and F3.1–F3.4 | Sustained autonomous mission execution, including evidence-based architectural decisions, cumulative reviews, fresh-session handoffs, qualification and a real recovery from a stalled frontier |
+| A4 — 90 days | A3 and F4.1 | Sustained useful delivery across multiple milestones of a real project; stable or justified delivery/quality trends, restore/reconciliation and resource continuity without required intervention |
+| A5 — ongoing | A4 and F5.1 | Maintain rolling autonomy evidence across controller revisions; demonstrate an independently qualified self-improvement, safe activation and rejected/failed upgrade recovery or rollback; repeat affected conformance and duration evidence for material changes |
+
+### Trial contract and verdict
+
+Before each trial freeze the mission, eligibility and evidence mapping, workload
+and expected useful outcomes, policy and resource allowance, fault schedule,
+time window, and numerical progress/quality/recovery limits. The 24-hour,
+7-day, 30-day and 90-day durations are proposed initial minimums; set
+project-specific throughput, recovery deadlines, and cost thresholds from
+observed baselines rather than inventing universal rates. Reserve recovery and
+cleanup resources and state external input availability explicitly.
+
+Record every operator action, automated action, failure, intervention, outcome,
+and policy/mission revision. Read-only external assessment is not intervention.
+Any human action required to resume or correct normal execution (including
+manual debugging, retrying, approving, replenishing unexpectedly exhausted
+resources or restoring state) fails the zero-intervention criterion. Voluntary
+authorized strategic steering is allowed in normal operation; in a qualification
+trial, preserve the pre-steering result and start a new scoped window for affected
+evidence rather than masking the original failure or altering success criteria.
+Planned fault injection through a separate harness is not an intervention;
+manual assistance to recover from that fault is.
+
+Required pass conditions:
+
+- Zero required human interventions, unauthorized external actions, and falsely
+  qualified capabilities in the observed trial. Negative controls must detect
+  deliberately introduced failures; zero detected escapes is not proof of
+  absence of undiscovered defects.
+- Predeclared nonzero useful progress and quality thresholds met on the actual
+  accepted requirements/capabilities. An idle, repeatedly blocked, or endlessly
+  retrying factory is not a delivery pass.
+- Predeclared recoverable faults recovered autonomously within their bounds;
+  report recovery rate with the entire injected/observed recoverable-fault
+  denominator, time to recovery, time stalled with eligible work, and unresolved
+  failure signatures. Deliberately impossible external dependencies may have
+  correct terminal outcomes, but do not count as useful progress or recovery.
+- Report all model/CI/infrastructure costs, cost per accepted capability,
+  repair/revert and escaped-defect observations, coverage changes, architectural
+  findings and debt, checkpoint delivery, and state/evidence restoration results.
+- Evidence binds to the exact controller and policy revisions, project/workload
+  and fault corpus; relevant changes invalidate affected results. A5 maintains
+  a rolling 90-day observation history, marks unqualified revisions explicitly,
+  and repeats material-change trials appropriate to affected claims rather than
+  inheriting qualification from a predecessor.
+
+Use `pass`, `fail`, or `incomplete` verdicts with supporting records and
+unmet criteria. A genuine blocker or safe budget exhaustion can demonstrate
+correct safety behavior, but cannot by itself pass sustained-delivery
+qualification. A trial with insufficient real work, missing telemetry, or
+missing external inputs is incomplete unless an observed failure already
+establishes a failing criterion. No claimed autonomy level exceeds the evidence.

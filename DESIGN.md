@@ -5,17 +5,24 @@ authorizes no deployment, repository rule change, cloud spend, or public release
 
 ## 1. Mission and scope
 
-Build a reusable system that can carry a sufficiently specified software project
-through development without a person operating its normal feedback loop. Given
-a registered repository, a finite mission, acceptance criteria, credentials, and
-resource limits, Rockforge selects work, invokes agents, checks results, integrates
-changes, repairs regressions, and evaluates completion.
+Build a reusable software engineering factory whose primary objective is
+sustained useful project delivery without a person operating any normal
+engineering feedback loop. Given a registered repository, a finite mission,
+acceptance criteria, credentials, and resource limits, Rockforge selects and
+replans work, makes architectural decisions within the mandate, invokes agents,
+checks and integrates changes, repairs regressions, and evaluates completion.
+The target is zero required human interventions over long-running missions.
+Optional external assessment and steering are strategic inputs, never routine
+approvals or prerequisites for continued authorized execution.
 
 The first useful product is **one existing, well-scoped task taken to an
 independently checked merge without human intervention**. This is an intermediate
 delivery, not a claim that autonomous project planning is solved. The subsequent
-goal is the same loop over a dependency graph, including bounded investigation
-of decisions and qualification of a named product profile.
+goal is a sustained autonomous project loop over a dependency graph, including
+bounded investigation of decisions, recovery from stalled progress, qualification
+of a named product profile, and eventually controlled improvement of the factory
+itself. F1/F2 prove the inner engineering loop; they do not establish the full
+autonomy target.
 
 Preparation establishes goals, non-negotiable contracts, and decision procedures.
 It need not settle choices whose answers require experiments. A mission names
@@ -32,8 +39,12 @@ made while the host, GitHub, model service, or required test service is down.
 
 Completion is conditional on available evidence. A failed safety check, missing
 partner workload, contradictory requirement, or exhausted budget can stop the
-affected mission. An unattended system must be able to finish with an honest
-blocked result; it cannot guarantee that arbitrary requirements are satisfiable.
+affected mission. First exhaust reasonable authorized alternatives within the
+remaining allowance and continue independent work. An unattended system must
+be able to finish with an honest blocked result; it cannot guarantee that
+arbitrary requirements are satisfiable. A stopped mission does not imply a
+failed factory: the service remains able to observe, report, and admit a newly
+authorized mission. No new spending or mission may be invented to avoid stopping.
 
 ### Explicit non-goals for the first release
 
@@ -85,6 +96,26 @@ is authoritative for its PR and merge outcomes. Issues are a readable work queue
 and progress projection, not a lock manager; labels and comments cannot grant
 authority. Evidence lives in controller-owned files referenced by digest. This
 separation prevents competing sources of task ownership.
+
+### Nested feedback loops
+
+Use one authoritative controller and durable state, not four schedulers or
+permanent agent identities. The following logical loops operate at different
+timescales:
+
+| Loop | Trigger and responsibility |
+| --- | --- |
+| Operational | Continuously reconcile jobs, deadlines, budgets and external effects; supervise and recover the service |
+| Engineering | Advance eligible tasks through implementation, independent checks, repair, review, integration and observation |
+| Project | On verified progress, regressions or a stall, update the dependency frontier, investigate decisions, reconsider implementation strategies and qualify outcomes |
+| Strategic | Publish periodic/milestone checkpoint evidence; apply only authenticated, authorized steering changes at a safe revision boundary |
+
+The project and strategic loops are added at F3. Operational recovery starts
+at F1 and is exercised in every later gate. The absence of external checkpoint
+feedback is never a reason to leave eligible work undispatched. Every wait must
+have a reason, deadline and reconciliation or terminal action. Agents are
+disposable bounded jobs; durable project state, not a continuously running
+conversation, carries continuity.
 
 ## 3. Technology decisions
 
@@ -328,6 +359,40 @@ failures require a new candidate or a diagnosed harness repair. Preserve all
 attempts. Agent approval prompts or unsupported tools terminate the attempt as
 a capability blocker; unattended mode never means disabling the sandbox.
 
+### Progress detection and autonomous recovery
+
+Safety and liveness are separate obligations. Detect stalls from persisted
+observations: expired phases, repeated equivalent failures, tasks repeatedly
+reopened without new evidence, and lack of useful accepted progress while work
+is eligible. A heartbeat or agent activity is not progress. An external
+supervisor detects controller failure or a wedged controller and restarts the
+pinned service; reconciliation precedes renewed dispatch.
+
+F1/F2 implement bounded restart, diagnosis, repair and honest blocked outcomes.
+F3 extends this to project-level recovery. Record the failed obligation,
+observed evidence, failure class, attempted remedies, remaining allowance and
+next eligible recovery action. Use a bounded escalation ladder, skipping
+inapplicable steps with a reason:
+
+1. Reconcile external state, distinguish infrastructure from semantic failure,
+   and reproduce/minimize the counterexample.
+2. Try a targeted repair with the counterexample and prior attempts.
+3. Try a materially different implementation or a permitted tool/approach.
+4. Decompose the task or replan its dependency frontier while preserving all
+   mandatory requirements and historical evidence.
+5. Investigate a permitted architectural alternative using frozen experiment
+   criteria; if the scope or authority would have to change, record a blocker.
+
+Do not repeatedly retry the same failure signature without new evidence or a
+justified change in strategy. A recovery reservation comes from the original
+mission envelope; escalation and replanning cannot reset task or mission
+limits. Keep cleanup and verification capacity available. Temporary external
+unavailability may enter a persisted, deadline-bounded wait with backoff and
+reconciliation on relevant observations. Independent work continues. If no
+authorized action or bounded wait can advance a mandatory obligation, finish
+with an explicit terminal outcome rather than loop indefinitely or demand a
+human decision. A newly authorized mission can use the retained history.
+
 ### Capacity and cost
 
 Reserve CPU/memory/time and model-call allowance before starting work. Cap
@@ -420,6 +485,56 @@ destination, exact-candidate criteria, and a protected publisher. Mission succes
 is evaluated by the controller over mandatory requirements and evidence, not by
 an agent declaring the project finished.
 
+### Durable engineering knowledge and cumulative review
+
+The project repository remains authoritative for requirements, architecture,
+decision records and code. The controller stores versioned execution records
+and evidence references, not a competing specification or an agent transcript
+as the source of truth. At F3, add a small structured handoff assembled from
+these authorities: requirement/evidence coverage, accepted and rejected
+decisions, current invariants, known counterexamples, unresolved findings,
+technical debt, and recovery history. Each material claim names its source
+revision/evidence, status (observed, hypothesis, contradicted or superseded),
+and applicability; invalidate stale claims on relevant changes. Agent summaries
+are proposals, not facts or authority. Keep the records bounded, searchable
+and reproducible from retained source and evidence. No vector database or new
+knowledge platform is required.
+
+Run bounded cross-task architecture and integration reviews at selected
+milestones, on relevant invariant changes, and when progress or verification
+trends indicate deterioration. Check combined public paths, protected
+invariants, coupling, accumulated technical debt, regression history and
+coverage gaps, not merely per-PR correctness. Record findings with evidence;
+admit corrective work using the normal task policy and preserve mandatory
+requirements. Review cannot authorize weaker acceptance or evade an unresolved
+blocking finding. A fresh agent must be able to resume meaningful work from
+the durable handoff without the previous agent's conversation.
+
+### Optional external checkpoints and steering
+
+At a predeclared cadence or milestone, publish an immutable checkpoint report
+bound to the current mission, policy, and source/evidence revisions. It includes
+requirement progress, a demonstrable candidate/profile where available,
+qualification and missing evidence, architectural decisions and alternatives,
+recovery history, risks/technical debt, expenditure, useful throughput and the
+next plan. Reports are projections of observed state; failures to publish or
+receive feedback do not block unrelated work. A checkpoint is not a state
+transition requiring approval. Without feedback, continue under the incumbent
+mandate; if the mission is already terminal, remain available for new authority.
+
+External parties (including AI-assisted reviewers) may inspect a checkpoint or
+submit steering through an authenticated operator-controlled interface. A
+steering proposal names its base mission/policy revision, desired priority,
+scope or constraint changes, rationale and authorization. Ordinary comments,
+agent output and checkpoint reports cannot grant authority. Apply an authorized
+change at a reconciled boundary, recording the previous revision, new revision,
+affected work, evidence invalidation and remaining resources. Reject stale or
+unauthorized changes; pause/cancel only on an explicit valid instruction or
+existing safety rule, not silence. Changes to immutable requirements, spending
+ceilings or external permissions require a separate installation-authorized
+revision; already-spent resources and evidence history remain. External
+steering never manufactures missing evidence or retroactively qualifies work.
+
 Mission outcomes follow four rules:
 
 - `completed` requires valid evidence for every mandatory requirement.
@@ -439,7 +554,12 @@ inform development without substituting for those obligations.
 ## 10. Self-hosting and operational handoff
 
 Rockforge may use its normal task loop to develop Rockforge as soon as it can
-produce checked PRs. That is self-hosted development, not permission for a running
+produce checked PRs. Sustained autonomy requires the ability to improve its own
+planning, verification, context handoff, recovery and execution based on
+observed failures and delivery metrics. Propose bounded improvement tasks with
+predeclared baselines, negative controls and outcome measures; qualify them
+through the same evidence rules rather than rewarding code volume or allowing
+self-assessment to authorize activation. That is self-hosted development, not permission for a running
 agent to overwrite the live controller, its rules, or its database.
 
 Controlled activation comes later. Before enabling it, move privileged
@@ -471,4 +591,9 @@ compute, credentials, or the ability to call a model.
 The [implementation plan](docs/implementation-plan.md) defines when each promise
 must be demonstrated. Evaluate the factory by accepted useful behavior, escaped
 defects, recovery, time waiting for verification, and cost per accepted task.
-Only increase automation complexity when those observations justify it.
+Only increase automation complexity when those observations justify it. The
+[autonomy qualification ladder](docs/implementation-plan.md#7-sustained-autonomy-qualification)
+is part of delivery, not a retrospective availability test. Long-running claims
+require evidence of useful progress, recovery, zero required interventions,
+and intact acceptance and authority boundaries under injected and actual
+failures.
