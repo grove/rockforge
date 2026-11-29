@@ -1,0 +1,65 @@
+# Primary references
+
+Checked 2026-11-29. These sources inform the design; they are not evidence that
+Rockforge has implemented or qualified any capability. Pin exact dependencies
+and recheck their contracts during implementation. Product release labels do not
+establish that every language integration has the same guarantees.
+
+## Microsoft Agent Framework and durable execution
+
+- [Microsoft Agent Framework overview](https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview)
+  describes its agent and workflow building blocks. MAF is a credible integration
+  option; the initial decision to defer it is about reducing duplicate machinery.
+- [Workflow checkpoints](https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints)
+  describe snapshots at workflow boundaries. Saving framework state does not
+  preserve an arbitrary running subprocess or certify its Git changes.
+- [Durable Extension](https://learn.microsoft.com/en-us/agent-framework/hosting/durable-extension)
+  describes durable hosting options and integration constraints. Verify the
+  published package, language, and backend actually selected before depending on
+  a documented feature.
+- [Durable Task programming model](https://learn.microsoft.com/en-us/azure/durable-task/common/programming-model-overview)
+  explains replay and the need for idempotent activity effects. External writes
+  still require application-level reconciliation.
+- [Durable Task Scheduler](https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler)
+  distinguishes the managed service from the local emulator. The emulator is
+  not a persistent production backend.
+
+## Coding-agent orchestration
+
+- [Codex platform integration guidance](https://developers.openai.com/blog/codex-as-a-platform)
+  distinguishes bounded noninteractive CLI jobs from SDK and app-server
+  integrations. The initial adapter uses the simplest suitable entry point.
+- [Codex noninteractive mode](https://developers.openai.com/codex/noninteractive)
+  documents structured events and results. Final agent output is a report to
+  validate, not acceptance evidence by itself. Installed CLI help was also
+  inspected while preparing this proposal; the implementation must pin and test
+  its own supported version.
+- [Symphony specification](https://github.com/openai/symphony/blob/main/SPEC.md)
+  is a useful reference for issue dispatch, isolated workspaces, and coding-agent
+  lifecycle management. Rockforge does not claim that this supplies its mission
+  qualification or protected integration policy.
+
+## GitHub integration
+
+- [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+  covers up-to-date checks, review rules, and expected status-check sources.
+- [Pull request API](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request)
+  defines the expected head SHA and merge outcomes. It does not provide a
+  cross-system transaction with Rockforge's state store.
+- [Troubleshooting required checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)
+  explains revision/source handling and skipped/neutral conclusions. Rockforge
+  requires independently observed success for mandatory work.
+- [Secure use of GitHub Actions](https://docs.github.com/en/actions/reference/security/secure-use)
+  motivates unprivileged candidate jobs, narrow credentials, and protecting
+  privileged workflows from untrusted code.
+
+## State and the first project
+
+- [Appropriate uses for SQLite](https://www.sqlite.org/whentouse.html) and
+  [SQLite online backup](https://www.sqlite.org/backup.html) support a single-host
+  state store with consistent backups. This choice does not promise multi-host
+  failover or safe concurrent access over a network filesystem.
+- [Rockstream implementation plan](https://github.com/trickle-labs/rockstream2/blob/main/docs/planning/implementation-plan.md)
+  and [qualification contract](https://github.com/trickle-labs/rockstream2/blob/main/docs/planning/qualification.md)
+  remain authoritative for that project. Rockforge supplies orchestration,
+  never a substitute for its domain evidence.
