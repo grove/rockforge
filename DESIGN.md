@@ -162,16 +162,15 @@ persistent agent processes, human positions, or independent workflow engines.
 One model can serve multiple roles in separate invocations; independence
 requirements apply to the work being judged, not the number of providers.
 
-| Role | Responsibility and scope | Durable output |
-| --- | --- | --- |
-| Project director | Deliver the prepared mission; assess whole-project progress, prioritize execution within the registered roadmap, request replanning, investigation or containment; no product-design authority | Evidence-linked direction, priority proposals, risk and progress assessment |
-| Architect | Assure conformance to prepared architecture and decisions; preserve cross-cutting invariants, interfaces and technical quality; evaluate explicitly delegated adjustments and identify design conflicts | Conformance findings, bounded adjustment proposals, design-conflict evidence |
-| Planner | Decompose the prepared roadmap into a small execution frontier; protect requirement coverage, binding dependencies and critical-path delivery | Versioned task graph and rationale |
-| Implementer | Produce a candidate for a bounded task; report limitations and diagnostic evidence | Candidate commit and attempt result |
-| Verification specialist | Seek independent counterexamples, strengthen qualification coverage and propose checks; cannot certify its own candidate or replace the protected baseline | Test/experiment proposals, reproducible counterexamples, coverage findings |
-| Code reviewer | Independently assess a candidate against contracts and collected evidence | Candidate-bound findings and verdict |
-| Mission assurance | Independently challenge execution direction, plans, cumulative architectural conformance and capability claims against the prepared mission/design and observed evidence | Mission-level findings, coverage verdict, recommended corrections or bounded containment |
-| Recovery specialist | Investigate recurring failures or stalls; propose an in-bound recovery strategy or experiment, or document a design conflict | Root-cause hypotheses, counterexamples and bounded recovery proposals |
+Start with the actual invocation types, not a separate implementation for
+every responsibility. F1 uses an implementer; F2 adds independent code review.
+At F3 a director/planner proposes priorities, task decomposition, decisions and
+recovery, with separate mission assurance challenging mission coverage,
+architectural conformance and qualification. Request architect, verification
+or recovery expertise only when needed for an adjustment, counterexample,
+conformance issue or stall. These are responsibilities of bounded invocations,
+not new services or permanent roles. Record candidate, plan, decision, evidence
+or finding using the existing records.
 
 The controller and protected verification harness are trusted deterministic
 components, not agent roles. The director can steer work within the authorized
@@ -184,15 +183,10 @@ they cannot override a binding decision or expand delegation. The
 verification specialist can propose new tests, but the harness independently
 executes protected checks and records observed results.
 
-F1 uses an implementer and independent test execution; F2 adds independent
-code review. At F3 start with a director/planner invocation, an architect or
-recovery invocation when justified, and a separate mission-assurance
-invocation. Separate the remaining roles when the workload or a measured
-failure justifies it. Combine compatible proposal responsibilities only;
-an agent cannot independently assure the plan, decision, or candidate it
-authored. Role instructions are controller-owned, pinned and versioned;
-the controller assigns each job the minimum tools and evidence access needed.
-No new model provider or framework is a prerequisite.
+Separate proposal responsibilities further only for a measured limitation.
+Authors cannot independently assure their own work. Pin role instructions,
+limit tools and evidence access, and use the existing adapter. No extra model
+provider or framework is required.
 
 #### Steering and independent challenge
 
@@ -650,18 +644,10 @@ The initial implementation uses one repair budget, for example three total
 coding attempts per task, capped by policy. Replanning cannot reset attempts or
 spend. No unbounded agent debate or recursive creation of retry tasks.
 
-Keep correction local to the failing task or affected capability. A correction
-brief assembled from existing attempt, task and evidence records identifies the
-failed obligation, verdict and failure class, reproducible evidence, candidate
-and base, permitted repair scope, prior remedies and remaining allowance. Do
-not redispatch unaffected accepted work merely because another task failed.
-Preserve its source changes and history; revalidate or invalidate its evidence
-when dependencies, governing identity or shared invariants change. If a repair
-requires a wider scope, reject the out-of-scope candidate and use the existing
-bounded recovery/replanning path; scope changes require normal admission and
-cannot broaden mission authority. Retry exhaustion is a diagnostic input, not
-proof that the plan is wrong. Codex retains the inner repair loop; this is the
-contract for correction across factory attempt boundaries.
+Repair the failing task within its original scope and budget using its
+recorded obligation, counterexample, identity and attempt history. Preserve
+unaffected accepted work; invalidate affected evidence, not whole batches.
+Wider scope requires normal recovery/admission within the existing authority.
 
 ### Risk and independence
 
@@ -671,17 +657,10 @@ contract for correction across factory attempt boundaries.
 | Persistence, concurrency, auth, formats, or acceptance infrastructure | Contract-specific failure/negative-control tests and an additional domain review when boundaries cross |
 | New invariant, broader permissions, unsupported release destination | Block unless explicitly covered by the mission's standing decision policy |
 
-Use the existing risk classification and effect policy conservatively: consider
-blast radius (affected capabilities and consumers), reversibility of actual
-consequences, strength and independence of evidence, downstream external
-effects and relevant regression/recovery history. A code revert may not undo
-a migration or deployment. Unknown impact escalates checks or blocks an effect
-whose consequences cannot be bounded under the current grant. Use these
-considerations in task decomposition, admission, verification and recovery;
-no model confidence score substitutes for evidence or permits a prohibited
-effect. Hard-to-reverse effects need the existing explicit standing authority
-and applicable qualification and containment rules, not routine human approval.
-No new risk scoring engine is required.
+Classify risk by actual impact, reversibility, external effects, evidence and
+regression history, not model confidence. Unknown impact escalates checks or
+blocks unbounded effects. A code revert may not undo a migration; hard-to-reverse
+effects require standing authority, qualification and containment.
 
 Different sessions or model families do not guarantee independent reasoning.
 F3.5 explicitly measures correlated false negatives when director and assurance
@@ -1172,17 +1151,10 @@ capability test. Replan on new evidence, not on a timer that repeatedly
 rewrites the roadmap. Prioritize regressions, finishing work, and unblocking the
 critical path before creating more parallel work.
 
-At F3, justify each proposed prerequisite by naming the capability or evidence
-that the dependent task needs and the invariant, interface or obligation it
-protects. Independent planning review challenges unnecessary sequencing,
-missing dependencies and decomposition that splits inseparable obligations.
-Distinguish semantic dependencies from execution restrictions such as conflicting
-ownership, resource capacity, protected integration serialization and effect
-ordering. A lack of a data dependency does not establish safe concurrency;
-apply existing controller restrictions independently of the semantic graph.
-A serial executor can still advance independent eligible work while a true
-prerequisite is blocked. Exploit concurrency only at the existing measured F4
-boundary; no additional graph engine or scheduler is needed.
+At F3 justify dependencies by the needed capability/evidence; challenge missing
+or unnecessary edges and split obligations. Enforce safety, ownership and
+resource restrictions separately, including serialized integration. Continue
+independent eligible work; concurrency remains conditional at F4.
 
 Execution plans and candidates must conform to the prepared architecture and
 binding decisions. Ordinary implementation choices need no separate design
@@ -1249,28 +1221,12 @@ reconstructed, refresh or block the affected decision. Keep records bounded,
 searchable and reproducible from retained source and evidence. No vector
 database or new knowledge platform is required.
 
-Separate correction of the present task from learning that changes a later
-plan. At F3, derive candidate planning constraints from independently accepted
-outcomes, reproduced failures and diagnosed causes, not merely from model
-summaries. Reuse the existing knowledge and decision records: state the
-observation, supporting evidence and applicable revisions, the proposed
-planning consequence (for example, group coupled obligations or avoid a
-redundant dependency), scope, limitations and revisit/invalidation condition.
-A supported finding is an input to the planner's handoff, not a new source of
-product requirements, binding architecture, authority or protected acceptance
-rules. Independent assurance checks material consequences, applicability and
-provenance. Record how a later plan applied the relevant finding, why it was
-inapplicable, or what evidence justified a different in-bound choice. A stale,
-contradicted or unresolved finding cannot silently become a binding rule.
-
-Exercise this learning path in F3.3/F3.5: after a diagnosed decomposition or
-sequencing problem, use a fresh planner on a different comparable case and
-independently assess whether the retained finding changes planning decisions
-and improves useful delivery without losing required coverage or weakening
-checks. Compare to a baseline without that finding; count rework, retries,
-time, cost and knowledge maintenance. A null or negative result is admissible
-and must not be reported as improvement. Retain useful F1/F2 evidence through
-existing records; do not implement a new learning subsystem in those gates.
+Feed supported lessons from accepted outcomes and diagnosed failures into later
+planning through the same handoff: evidence, applicability, planning consequence
+and invalidation. Challenge material consequences and record application or
+justified nonuse. Findings are revisable, not authority or permanent rules.
+Test fresh-session transfer in F3.3/F3.5 under the existing evaluation plan;
+F1/F2 only retain evidence. No separate learning machinery.
 
 For a useful engineering capability, retain a concise evidence-linked record
 in the existing handoff or decision records: what a fresh authorized worker can
