@@ -444,6 +444,20 @@ budget exhaustion do not authorize new external effects beyond reserved recovery
    merge, actual merged tree confirmation and observation. Unlock dependencies
    only on current qualifying evidence.
 
+Within F2's top-level `checking` state, persist explicit sub-phases for
+local protected verification, owned PR publication/reconciliation, required
+remote CI, and independent review. Record each stage's deadline, effect
+identity where applicable, completed evidence references and candidate/base,
+contract and policy identity. Commit validated stage completion and next
+stage together. On restart or resume from `waiting`, reconcile in-flight
+effects first and revalidate prerequisites and retained evidence. Resume
+from the earliest incomplete or invalidated stage; skip only a stage whose
+recorded evidence is still valid. In particular, publication must never
+proceed without current local verification, and review must never proceed
+without current required CI. Do not reset budgets/deadlines or blindly
+repeat a completed external effect. F2.1/F2.2 test crashes and resumes at
+these boundaries; no additional top-level task states are needed.
+
 The initial implementation uses one repair budget, for example three total
 coding attempts per task, capped by policy. Replanning cannot reset attempts or
 spend. No unbounded agent debate or recursive creation of retry tasks.

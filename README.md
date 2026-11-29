@@ -9,8 +9,9 @@ testing, independent review, integration, and qualification. Rockstream 2 is the
 first intended integration project. Rockforge should eventually build and
 qualify its own successor using the same project interface.
 
-**Status: proposed design. There is no working controller, configured agent
-service, or unattended deployment in this repository yet.** The commands and
+**Status: F0 design qualification passed; F1.1 is next.** See the
+[independent review record](docs/f0-review.md). There is no working controller,
+configured agent service, or unattended deployment yet. The commands and
 configuration described here are implementation contracts, not available tools.
 
 ## What “fully automated” means

@@ -1,14 +1,16 @@
 # Implementation plan
 
-Status: proposed. F0 has a conditional independent review; proposed corrective
-changes and dispositions are recorded in [the F0 review record](f0-review.md).
-F0 closure requires independent follow-up; F1 onward is unimplemented. Gate
+Status: F0 passed independent follow-up and is closed; all eleven findings
+were accepted on corrected revision `3e735cba5b8ebf5d49b9723e45829c0449cdeec9`.
+See [the F0 review record](f0-review.md) for provenance and dispositions.
+F1.1 is next; F1 onward is unimplemented. Gate
 names describe evidence to obtain, not configured capabilities or a delivery
 forecast. Start with the next runnable behavior, and keep each implementation PR
 focused on one behavior and its meaningful failure cases. Sustained unattended
 project delivery is the primary objective; F1/F2 are enabling milestones. The
 separate A-gates in section 7 qualify autonomy over time, without delaying
-use of the first useful release or implying that any gate already passes.
+use of the first useful release or implying that any implementation or autonomy
+gate already passes.
 
 ## 1. Delivery order
 
@@ -39,8 +41,8 @@ These are work packages to turn into small issues, not a fixed staffing plan.
 | F1.2 | SQLite mission/task/attempt/effect states, operational restrictions, evidence ordering and reconciliation | F1.1 | Transition conformance, atomic claims/reservations, cancellation and late effects, retry/wait/reopen, pre-launch identity, restart/stale-result rejection; no external call in transaction; backup rejects missing evidence |
 | F1.3 | Standalone disposable clone launcher, sanitized patch extraction, thin model gateway and pinned Codex adapter | F1.2 | Prove gateway/CLI/runtime compatibility, deny direct egress and unauthorized routes, verify credential isolation and accounting; reject unsafe patches, handle malformed output/timeouts/cancellation/orphans; real bounded invocation or explicit blocker |
 | F1.4 | Protected baseline execution, trusted observations, negative controls and retained evidence | F1.3 | Reject protected/transitive input edits before verification/push; known-good passes, known-bad and fake-success/weak-checker candidates fail; independent evidence binds exact tree; record in-process limits |
-| F2.1 | Owned candidate branch/PR publication and effect reconciliation | F1.4 | Local path/baseline gate before push; deterministic identity reused across repairs; lost response/restart finds exact owned PR; collisions and unexpected remote state block |
-| F2.2 | Required CI then separate review and repair loop | F2.1 | Collect exact candidate CI excluding final gate/approvals; review binds head/base/policy and local/CI evidence; invalidate on relevant change; repair within original allowance |
+| F2.1 | Owned candidate branch/PR publication and effect reconciliation | F1.4 | Persist local-verification and publication sub-phases/checkpoints; enforce local path/baseline gate before every push including after restart; deterministic identity reused across repairs; lost response finds exact owned PR; collisions and unexpected remote state block |
+| F2.2 | Required CI then separate review and repair loop | F2.1 | Persist CI and review sub-phases/checkpoints; restart/resume from waiting revalidates exact identity/evidence and skips only still-valid completed stages; collect CI excluding final gate/approvals before review; invalidate on relevant change; repair within original allowance |
 | F2.3 | Protected integration and post-merge observation | F2.2 | Verify effective rules, permissions and approval profile; reject stale head/base, missing/skipped/wrong-source checks; confirm actual merge/tree; distinguish transient observation waits from confirmed regression and contain without duplicate merge |
 | F2.4 | Operational qualification of the first release | F2.3 | Restore an older backup with the old installation fenced; reconstruct later effects/usage or block; metering, isolation, supported credential expiry/renewal, disk pressure and exhausted-budget behavior verified; run one real eligible project task unattended |
 
