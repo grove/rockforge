@@ -18,9 +18,14 @@ configuration described here are implementation contracts, not available tools.
 
 ## What “fully automated” means
 
-After initial provisioning, Rockforge owns the entire normal engineering
-feedback loop: planning, architecture within the mandate, implementation,
-verification, review, integration, qualification, diagnosis, and recovery.
+**Design upfront. Execute autonomously. Adapt within registered boundaries.**
+Project preparation establishes product requirements, system architecture,
+architectural decisions, interfaces, technology constraints, roadmap and
+qualification criteria before mission admission. Rockforge owns execution
+planning, architectural conformance, implementation, verification, review,
+integration, qualification, diagnosis and recovery. It makes local engineering
+choices and evidence-backed adjustments only within prepared boundaries;
+it does not own product design or reconsider settled architecture.
 The target is **zero required human interventions during sustained operation**,
 not merely unattended execution of individual tasks. External parties may
 optionally assess progress and steer the mission at checkpoints; silence means
@@ -81,8 +86,9 @@ or implement domain-specific correctness oracles.
 6. Obtain independent review, emit the trusted gate check and integrate through protected GitHub rules.
 7. Recheck the resulting revision and unlock eligible dependent work.
 
-Later increments add autonomous planning and recovery, evidence-based
-architectural decisions, persistent project knowledge, optional nonblocking
+Later increments add autonomous execution planning and recovery, evidence-based
+adjustments within prepared architectural boundaries, persistent project
+knowledge, optional nonblocking
 checkpoints, and controlled upgrades. Distinct [agent roles](DESIGN.md#agent-roles-and-mission-oversight)
 include a project director that steers the mission and independent mission
 assurance that challenges drift; both remain inside deterministic policy. Each addition must improve real project
@@ -98,7 +104,9 @@ work, not uptime alone, are required.
 ## What makes sustained autonomy credible
 
 The [project constitution](DESIGN.md#project-constitution-and-delegated-decisions)
-separates protected outcomes from delegated architectural and roadmap choices.
+separates prepared requirements and binding design decisions from delegated
+implementation choices, bounded adjustments and execution sequencing. Unresolved
+design conflicts are reported with evidence; independent authorized work continues.
 Independent [verification assurance](DESIGN.md#verification-assurance) tests
 whether the checkers detect wrong implementations, not just whether they run.
 A small [organizational evaluation laboratory](docs/implementation-plan.md#8-organizational-evaluation-laboratory)

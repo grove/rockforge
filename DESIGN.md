@@ -9,7 +9,7 @@ Build a reusable software engineering factory whose primary objective is
 sustained useful project delivery without a person operating any normal
 engineering feedback loop. Given a registered repository, a finite mission,
 acceptance criteria, credentials, and resource limits, Rockforge selects and
-replans work, makes architectural decisions within the mandate, invokes agents,
+replans execution within the prepared design, invokes agents,
 checks and integrates changes, repairs regressions, and evaluates completion.
 The target is zero required human interventions over long-running missions.
 Optional external assessment and steering are strategic inputs, never routine
@@ -19,15 +19,24 @@ The first useful product is **one existing, well-scoped task taken to an
 independently checked merge without human intervention**. This is an intermediate
 delivery, not a claim that autonomous project planning is solved. The subsequent
 goal is a sustained autonomous project loop over a dependency graph, including
-bounded investigation of decisions, recovery from stalled progress, qualification
+bounded investigation of delegated adjustments, recovery from stalled progress,
+qualification
 of a named product profile, and eventually controlled improvement of the factory
 itself. F1/F2 prove the inner engineering loop; they do not establish the full
 autonomy target.
 
-Preparation establishes goals, non-negotiable contracts, and decision procedures.
-It need not settle choices whose answers require experiments. A mission names
-mandatory outcomes separately from optional improvements; the planner cannot
-quietly omit mandatory work to report completion.
+Preparation is a prerequisite, not a factory role. The project owner (with
+whatever design assistance they choose) establishes product requirements,
+system architecture, architectural decisions and rationale (ADRs or equivalent),
+component boundaries, interfaces, technology constraints, roadmap and
+qualification criteria before admission. Rockforge executes that design; it
+has no authority to originate a replacement product design or architecture.
+Uncertainty may remain about implementation details or explicitly delegated
+adjustments, provided the permitted alternatives or ranges, constraints,
+selection criteria and evidence requirements are prepared upfront. Silence or
+an incomplete design is not delegation. A mission names mandatory outcomes
+separately from optional improvements; the planner cannot quietly omit
+mandatory work to report completion.
 
 ### Operating envelope
 
@@ -108,7 +117,7 @@ timescales:
 | --- | --- |
 | Operational | Continuously reconcile jobs, deadlines, budgets and external effects; supervise and recover the service |
 | Engineering | Advance eligible tasks through implementation, independent checks, repair, review, integration and observation |
-| Project | On verified progress, regressions or a stall, update the dependency frontier, investigate decisions, reconsider implementation strategies and qualify outcomes |
+| Project | On verified progress, regressions or a stall, update the execution frontier, investigate permitted adjustments, reconsider implementation strategies within the prepared design and qualify outcomes |
 | Strategic | Publish periodic/milestone checkpoint evidence; apply only authenticated, authorized steering changes at a safe revision boundary |
 
 The project and strategic loops are added at F3. Operational recovery starts
@@ -130,14 +139,14 @@ requirements apply to the work being judged, not the number of providers.
 
 | Role | Responsibility and scope | Durable output |
 | --- | --- | --- |
-| Project director | Steward the registered mission; assess whole-project progress, prioritize outcomes and tradeoffs within the mandate, request replanning, investigation or containment | Evidence-linked direction, priority proposals, risk and progress assessment |
-| Architect | Preserve cross-cutting invariants, interface coherence and long-term technical quality; evaluate permitted architectural alternatives | Decision and experiment proposals, invariant/impact findings |
-| Planner | Translate direction into a small dependency frontier; protect requirement coverage and critical-path delivery | Versioned task graph and rationale |
+| Project director | Deliver the prepared mission; assess whole-project progress, prioritize execution within the registered roadmap, request replanning, investigation or containment; no product-design authority | Evidence-linked direction, priority proposals, risk and progress assessment |
+| Architect | Assure conformance to prepared architecture and decisions; preserve cross-cutting invariants, interfaces and technical quality; evaluate explicitly delegated adjustments and identify design conflicts | Conformance findings, bounded adjustment proposals, design-conflict evidence |
+| Planner | Decompose the prepared roadmap into a small execution frontier; protect requirement coverage, binding dependencies and critical-path delivery | Versioned task graph and rationale |
 | Implementer | Produce a candidate for a bounded task; report limitations and diagnostic evidence | Candidate commit and attempt result |
 | Verification specialist | Seek independent counterexamples, strengthen qualification coverage and propose checks; cannot certify its own candidate or replace the protected baseline | Test/experiment proposals, reproducible counterexamples, coverage findings |
 | Code reviewer | Independently assess a candidate against contracts and collected evidence | Candidate-bound findings and verdict |
-| Mission assurance | Independently challenge the director's direction, plan, cumulative design and capability claims against the original mission and observed evidence | Mission-level findings, coverage verdict, recommended corrections or bounded containment |
-| Recovery specialist | Investigate recurring failures or stalls; propose a distinct recovery strategy or experiment | Root-cause hypotheses, counterexamples and bounded recovery proposals |
+| Mission assurance | Independently challenge execution direction, plans, cumulative architectural conformance and capability claims against the prepared mission/design and observed evidence | Mission-level findings, coverage verdict, recommended corrections or bounded containment |
+| Recovery specialist | Investigate recurring failures or stalls; propose an in-bound recovery strategy or experiment, or document a design conflict | Root-cause hypotheses, counterexamples and bounded recovery proposals |
 
 The controller and protected verification harness are trusted deterministic
 components, not agent roles. The director can steer work within the authorized
@@ -145,7 +154,8 @@ mission, but neither seniority nor an agent's verdict grants merge permission,
 additional resources, changed requirements or release authority. Every task,
 decision, priority change, and containment action is validated against the
 current policy and persisted by the controller. The architect and planner
-can propose alternatives; they cannot override a binding invariant. The
+can propose implementation alternatives or explicitly delegated adjustments;
+they cannot override a binding decision or expand delegation. The
 verification specialist can propose new tests, but the harness independently
 executes protected checks and records observed results.
 
@@ -166,7 +176,7 @@ events, and on a persisted bounded cadence if no progress event arrives.
 Use a shared requirement/evidence map, accepted capabilities, architectural
 decisions, costs, unresolved findings and critical path, not counts of open or
 closed issues. Trigger independent mission assurance before adopting a new
-mission plan or material architectural decision, at milestone/qualification
+execution plan or material bounded adjustment, at milestone/qualification
 boundaries, on relevant regression or stall signals, and at a bounded
 periodic interval. Reserve capacity for oversight and recovery so continuous
 implementation cannot starve them. Reviews have deadlines and budgets; they
@@ -294,31 +304,40 @@ applicable grant wins; ambiguous authority is not inferred from agent text.
 | Mission and mandatory outcomes | External mission owner under installation policy; agents cannot redefine success or omit an outcome |
 | Non-negotiable guarantees and acceptance floor | Frozen project contract and protected evidence; any authorized evolution preserves the original guarantees and old-policy checks |
 | Operating constraints | Installation-controlled security, resource, destination and tool permissions; agents cannot broaden these |
-| Delegated product targets | Director may choose within explicitly registered ranges/tradeoffs and decision criteria; changes preserve mandatory outcomes and requalify affected claims |
-| Architecture | Architect/director may choose or replace implementation strategies within delegated decision scope, after independent evidence and review |
-| Roadmap and resource allocation | Director/planner may reorder, decompose or retire optional work within the approved envelope; obligations and spend history persist |
+| Product design and targets | Prepared by the external mission owner; agents cannot redefine them. Prepared parameter ranges and selection rules may delegate tuning, not product intent. |
+| Binding architecture and decisions | Prepared system structure, component boundaries, interfaces, technology choices and ADRs (or equivalent); agents must conform. Changes outside explicit adjustment bounds require an authorized external revision. |
+| Bounded adjustments | Architect/director may propose implementation-level or expressly delegated architectural adjustments within prepared alternatives/ranges, constraints and criteria; material adjustments require independent conformance review and evidence. |
+| Execution roadmap and resource allocation | Director/planner may sequence and decompose work and retire already-designated optional work when permitted; binding milestones/dependencies, mandatory obligations and spend history persist. |
 | Implementation | Workers propose bounded changes subject to the registered contracts and acceptance gate |
 
 A target marked mandatory is not adjustable merely because it is numerical.
-Do not infer which layer a statement belongs to from the document heading or
-a model's interpretation. In F1, registration validates only a static approved mapping of mandatory
-requirements, incremental task/capability predicates, claims to evidence,
-protected inputs and allowed scope. Reject uncovered obligations, omitted
-mapped checks and attempted overrides; no constitution
-interpretation or delegated-choice engine is needed in F1. F3 adds
-typed, revision-bound proposals for delegated choices and plan/architecture
-changes. Each approved change records the reason, old and new decisions,
-effect on requirements, migration or rollback implications, affected evidence,
-and the independent check required by its risk. No retroactive reclassification
-of failed criteria, relaxation of a non-negotiable guarantee, or authority
-increase is permitted through this route.
+Do not infer which layer a statement belongs to from its heading or a model's
+interpretation. Registration pins approved design and decision references;
+unspecified, ambiguous or contradictory authority grants no adjustment.
+F1 validates a static approved mapping of mandatory requirements, incremental
+task/capability predicates, claims to evidence, protected inputs and allowed
+scope, including protected binding design records and task conformance
+obligations. Reject uncovered obligations, omitted checks and attempted
+overrides; no constitution interpretation or delegated-choice engine is needed
+in F1. F3 adds typed, revision-bound proposals for execution replanning and
+bounded adjustments. A material adjustment names its exact prepared grant,
+allowed range or alternative, constraints, rationale, old and new implementation
+choices, migration/rollback implications, affected evidence and independent
+conformance verdict. The controller checks grant and evidence identity;
+semantic conformance requires independent assessment, not merely path or
+schema validation. No retroactive reclassification, change to binding design,
+relaxation of a guarantee or authority increase is permitted through this route.
 
-The goal is autonomy to abandon a failed approach, including substantial sunk
-work, rather than autonomy to change the rules when an approach fails.
-If all authorized alternatives fail, retain the evidence and report the real
-constraint conflict; an optional external checkpoint may surface it but does
-not become a routine approval step. Only an authorized external revision may
-alter the protected mission or operating envelope.
+The goal is autonomy to abandon a failed implementation approach, including
+substantial sunk work, rather than autonomy to change the prepared design when
+an approach fails. If all reasonable authorized alternatives fail, record the
+conflicting design decision and requirement, reproducible evidence, alternatives
+tried, affected dependencies and possible externally reviewable remedies.
+Block affected work, continue independent eligible work and finish with an
+honest blocked mission if no authorized progress remains. An optional external
+checkpoint may surface the conflict but is not a routine approval step. Only
+an authorized external revision may alter protected design, mission or operating
+envelope; a proposed remedy is not permission to implement it.
 
 ## 5. Task records and lifecycle
 
@@ -732,8 +751,9 @@ inapplicable steps with a reason:
 3. Try a materially different implementation or a permitted tool/approach.
 4. Decompose the task or replan its dependency frontier while preserving all
    mandatory requirements and historical evidence.
-5. Investigate a permitted architectural alternative using frozen experiment
-   criteria; if the scope or authority would have to change, record a blocker.
+5. Investigate an explicitly preauthorized adjustment using frozen experiment
+   criteria. If the prepared design or authority would have to change, document
+   the design conflict and block affected work; continue independent work.
 
 Do not repeatedly retry the same failure signature without new evidence or a
 justified change in strategy. A recovery reservation comes from the original
@@ -931,25 +951,29 @@ capability test. Replan on new evidence, not on a timer that repeatedly
 rewrites the roadmap. Prioritize regressions, finishing work, and unblocking the
 critical path before creating more parallel work.
 
-Architectural decisions use a bounded experiment record: question, invariant
-constraints, permitted alternatives, frozen criteria, resource limit, independent
-observations, verdict, and chosen consequence. If no alternative qualifies, block
-the affected dependency or use an explicitly authorized fallback. Agents may
-choose implementation details and preauthorized alternatives. They cannot
-relax a product promise, invent a business result, or raise their authority.
+Execution plans and candidates must conform to the prepared architecture and
+binding decisions. Ordinary implementation choices need no separate design
+approval. Material adjustments require a bounded experiment record referencing
+the exact prepared delegation: question, constraints, permitted alternatives or
+range, frozen criteria, resource limit, independent observations, conformance
+verdict and chosen consequence. If no alternative qualifies, block the affected
+dependency or use an explicitly authorized fallback. Agents cannot relax a
+product promise, reopen a settled architectural decision, invent a business
+result or raise their authority. Out-of-bounds alternatives may be reported
+as externally reviewable remedies, not executed as mission work.
 
-For material uncertainty, prefer competing hypotheses and small disposable
-experiments to open-ended architecture debate. Register common criteria,
-invariants, baseline, maximum cost/duration and a stop/selection rule before
-running alternatives. Separate proponents and independent evaluation where
+For material implementation uncertainty within a prepared delegation, prefer
+competing hypotheses and small disposable experiments to open-ended design
+debate. Use prepared criteria and constraints; record the baseline, maximum
+cost/duration and stop/selection rule before running alternatives. Separate proponents and independent evaluation where
 the risk warrants it; they may run serially on the same infrastructure.
 Use comparable workloads, resource accounting and negative controls. Include
-the incumbent, a simpler option or doing nothing when meaningful. Compare
+the incumbent, a permitted simpler option or doing nothing when meaningful. Compare
 correctness first, then lifetime implementation, operation and verification
 cost, and predeclared product targets. An inconclusive result is not a pass;
 choose only a qualifying option or an explicitly permitted fallback. Record
 why alternatives were rejected and what new evidence would justify revisiting
-them. Merge only the selected implementation through normal qualification;
+a delegated choice (not a binding design decision). Merge only the selected implementation through normal qualification;
 do not leave abandoned experimental paths in production by default.
 
 Bound research by the value of the decision to the mission. Do not require
@@ -967,7 +991,8 @@ Merging, qualification, publication, and deployment are different transitions.
 F2 only integrates source. Later publication needs a standing grant for the named
 destination, exact-candidate criteria, and a protected publisher. Mission success
 is evaluated by the controller over mandatory requirements and evidence, not by
-an agent declaring the project finished.
+an agent declaring the project finished. Required architectural conformance
+evidence is part of qualification against the prepared design.
 
 ### Durable engineering knowledge and cumulative review
 
@@ -1007,7 +1032,8 @@ the durable handoff without the previous agent's conversation.
 At a predeclared cadence or milestone, publish an immutable checkpoint report
 bound to the current mission, policy, and source/evidence revisions. It includes
 requirement progress, a demonstrable candidate/profile where available,
-qualification and missing evidence, architectural decisions and alternatives,
+qualification and missing evidence, architectural conformance, bounded
+adjustments and unresolved design conflicts,
 recovery history, risks/technical debt, expenditure, useful throughput and the
 next plan. Reports are projections of observed state; failures to publish or
 receive feedback do not block unrelated work. A checkpoint is not a state
@@ -1017,13 +1043,14 @@ mandate; if the mission is already terminal, remain available for new authority.
 External parties (including AI-assisted reviewers) may inspect a checkpoint or
 submit steering through an authenticated operator-controlled interface. A
 steering proposal names its base mission/policy revision, desired priority,
-scope or constraint changes, rationale and authorization. Ordinary comments,
+scope, design or constraint changes, rationale and authorization. Ordinary comments,
 agent output and checkpoint reports cannot grant authority. Apply an authorized
 change at a reconciled boundary, recording the previous revision, new revision,
 affected work, evidence invalidation and remaining resources. Reject stale or
 unauthorized changes; pause/cancel only on an explicit valid instruction or
-existing safety rule, not silence. Changes to immutable requirements, spending
-ceilings or external permissions require a separate installation-authorized
+existing safety rule, not silence. Changes to protected requirements, binding
+design or its delegation bounds, spending ceilings or external permissions
+require a separate installation-authorized
 revision; already-spent resources and evidence history remain. External
 steering never manufactures missing evidence or retroactively qualifies work.
 
