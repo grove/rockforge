@@ -69,7 +69,15 @@ on the controller host or substitute a different backend to obtain a pass.
 
 Registration establishes the scope of autonomous architectural decisions,
 permitted experiment alternatives, requirements that cannot be relaxed, and
-the external inputs and standing resource envelope. Initial F1/F2 missions
+the external inputs and standing resource envelope. Record a compact
+[project constitution](../DESIGN.md#project-constitution-and-delegated-decisions)
+classifying mandatory outcomes, immutable constraints, delegated product-target
+ranges, architectural choices and roadmap/implementation discretion. F1 accepts
+a prepared classification; F3 adds revision-bound delegated change proposals
+with independent review, preserved obligations and affected-evidence
+invalidation. An unknown or contradictory classification is not an authority
+grant. Reuse referenced project documents; do not require a new TOML schema
+or duplicate their requirements. Initial F1/F2 missions
 may use a prepared task set. F3 admits planner-generated tasks, recovery and
 replanning through the same validated admission path; the authority boundary
 does not expand with autonomy.
@@ -148,6 +156,12 @@ a file with a favorable verdict is insufficient; use the registered independent
 checker and the actual observed run.
 
 The controller evaluates the completeness and consistency of the required set.
+Check records also identify negative controls and any protected qualification
+fixtures/seeds, with independent assurance of their adequacy as risk requires.
+Fixture inputs, expected results and access boundaries belong to the trusted
+registration/harness; ordinary candidates cannot redefine them. Retain
+revealed counterexamples as regressions and track uncovered obligations.
+See [verification assurance](../DESIGN.md#verification-assurance).
 It cannot discover a weak oracle merely by validating JSON. Project conformance
 must include known bad candidates and negative controls that the independent
 check actually detects. Capability/profile qualification links all mandatory

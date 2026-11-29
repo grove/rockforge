@@ -277,6 +277,45 @@ A higher-risk classifier can escalate checks; an agent cannot exempt its own
 change. Initial mission-wide policy remains frozen until the bounded policy
 update path is implemented and qualified.
 
+### Project constitution and delegated decisions
+
+Treat the constitution as a compact, versioned registration record that
+classifies the project's existing authoritative requirements and decisions,
+not another independently maintained roadmap. A mandate must distinguish what
+the factory must achieve from what it is free to change to achieve it. Every
+material objective, constraint and decision has a source, revision, authority,
+and evidence/decision procedure. In the event of conflict, the most restrictive
+applicable grant wins; ambiguous authority is not inferred from agent text.
+
+| Layer | Authority and permitted evolution |
+| --- | --- |
+| Mission and mandatory outcomes | External mission owner under installation policy; agents cannot redefine success or omit an outcome |
+| Non-negotiable guarantees and acceptance floor | Frozen project contract and protected evidence; any authorized evolution preserves the original guarantees and old-policy checks |
+| Operating constraints | Installation-controlled security, resource, destination and tool permissions; agents cannot broaden these |
+| Delegated product targets | Director may choose within explicitly registered ranges/tradeoffs and decision criteria; changes preserve mandatory outcomes and requalify affected claims |
+| Architecture | Architect/director may choose or replace implementation strategies within delegated decision scope, after independent evidence and review |
+| Roadmap and resource allocation | Director/planner may reorder, decompose or retire optional work within the approved envelope; obligations and spend history persist |
+| Implementation | Workers propose bounded changes subject to the registered contracts and acceptance gate |
+
+A target marked mandatory is not adjustable merely because it is numerical.
+Do not infer which layer a statement belongs to from the document heading or
+a model's interpretation. In F1, registration validates a small prepared
+mapping of mandatory outcomes, invariants and permitted scope against policy;
+unknown or conflicting classification blocks the affected admission. F3 adds
+typed, revision-bound proposals for delegated choices and plan/architecture
+changes. Each approved change records the reason, old and new decisions,
+effect on requirements, migration or rollback implications, affected evidence,
+and the independent check required by its risk. No retroactive reclassification
+of failed criteria, relaxation of a non-negotiable guarantee, or authority
+increase is permitted through this route.
+
+The goal is autonomy to abandon a failed approach, including substantial sunk
+work, rather than autonomy to change the rules when an approach fails.
+If all authorized alternatives fail, retain the evidence and report the real
+constraint conflict; an optional external checkpoint may surface it but does
+not become a routine approval step. Only an authorized external revision may
+alter the protected mission or operating envelope.
+
 ## 5. Task records and lifecycle
 
 A task is a small behavior change or experiment linked to a mission requirement.
@@ -405,6 +444,44 @@ Reverts are checked against current main and dependent changes. Never reset a
 shared branch or automatically roll back durable production data as though a
 code revert were sufficient. Known-good build artifacts remain available.
 
+### Verification assurance
+
+Independent test execution proves that a registered check ran; it does not
+prove that the check is adequate. The verification specialist proposes stronger
+tests and counterexamples. Add an independent verification-assurance function
+to challenge the checkers themselves, the sufficiency of the acceptance map,
+and correlations between implementation and oracle. Initially this is an
+independent review task and deterministic negative-control harness, not another
+permanent agent or framework. F1/F2 test known bad candidates and the protected
+gate; F3 extends coverage to interacting features, invariants and evolving
+acceptance criteria.
+
+For high-risk capabilities, use complementary methods as applicable:
+independent reference oracles, property/differential tests, targeted
+mutation/negative controls, failure injection, and combined public-path checks.
+Define expected detection and admissible applicability before evaluation.
+Record escapes, false alarms and limitations; do not use raw coverage or
+mutation score as a substitute for semantic correctness.
+
+Where justified, a trusted harness keeps additional qualification fixtures,
+seeds and expected outcomes outside the candidate and author-readable
+workspace until evaluation. Bind their identities and runner to the evidence;
+do not give workers authority to select, delete or rewrite them. A failed
+case must provide enough reproducible diagnostic evidence for repair. Promote
+revealed counterexamples into retained regression fixtures and keep fresh
+independent challenge cases for later qualification. No secret or hidden test
+is the sole specification of a mandatory behavior: the public contract and
+acceptance rules remain known. Do not rely on obscurity as the security
+boundary, or claim a case remains held out after exposing it.
+
+Review new or changed checkers against known-good and known-bad candidates
+using the old protected acceptance process. An oracle author cannot be its
+sole assurance reviewer; failing required controls prevent affected promotion.
+If an accepted change is later found to violate an obligation, preserve the
+failure evidence, invalidate affected qualifications, contain the affected
+integration/promotion path, and admit repair or revert work. Verification
+assurance cannot grant permission to weaken requirements or certify itself.
+
 ## 7. Recovery, scheduling, and budgets
 
 ### Durable state without a workflow platform
@@ -500,6 +577,60 @@ reserved allowance. It never deletes authoritative user data or the only copy
 of evidence to save money. Persistent infrastructure, credential expiry, and
 provider outages have explicit blocked or degraded states.
 
+### Adaptive resource allocation
+
+F1/F2 use simple admission limits and explicit verification, cleanup and
+recovery reserves. At F3, the director proposes a bounded allocation across
+delivery, verification/assurance, research, technical debt and recovery.
+The controller enforces mission-wide ceilings, remaining commitments,
+protected minimum reserves, and per-attempt limits independently of that
+proposal. No fixed percentage split is required. Reallocate on observed
+critical-path risk, cost per accepted outcome, uncertainty reduced by an
+experiment, regression debt, and diminishing returns; do not maximize token
+use, issue closures, or short-term PR throughput. A plan records opportunity
+cost, the expected improvement and when to reconsider. Track factory work
+separately from product delivery; stop discretionary work before starving
+mandatory verification or recovery.
+
+Revisit unsuccessful research or optimizations against the same decision
+criteria and remaining budget. A promising hypothesis is not an unlimited
+spending grant. If useful work is no longer feasible within the envelope,
+stop honestly rather than generate low-value tasks to maintain apparent
+activity.
+
+### Operational continuity and incidents
+
+Provision an explicit recovery envelope before unattended execution: supported
+credential lifetimes and renewal path, disk/artifact/backup capacity, pinned
+tool/dependency availability, health deadlines, provider retry and fallback
+rules, and resources for reconciliation and cleanup. F1/F2 exercise bounded
+local health checks, storage-pressure refusal, expiry, and restart; use
+short-lived GitHub App credentials renewed outside workers and provider
+credentials renewed only through an authorized mechanism. Verify effective
+scope after renewal. Never let a worker obtain the renewal root or invent a
+credential when rotation fails.
+
+A trusted supervisor or controller health path observes stalled jobs, failed
+backups, disk/resource pressure, unavailable services, suspect credentials
+and integrity violations. Apply bounded retries or authorized fallback,
+quarantine affected workers/artifacts, stop affected privileged dispatch,
+reconcile unknown effects, preserve evidence and emit a redacted incident
+record. Re-admit work only after the affected trust boundary is re-established
+and necessary checks rerun. Do not automatically erase evidence, broaden
+permissions or expose secrets to diagnose an incident. A suspected compromise
+of the root authority must fail closed and requires an independently trusted
+recovery path; it is not a normal autonomous code repair.
+
+By F4, exercise replacement-host restore, fencing of the old installation,
+backup/evidence integrity and reconstruction of post-snapshot effects and
+spend, plus dependency/toolchain availability and supported credential renewal.
+Automatic replacement requires independently provisioned compute and recovery
+authority; F4 does not require distributed scheduling or automatic failover.
+Losing every authorized provider, credential, or recovery resource is a real
+external boundary. Record whether a failure was autonomously recovered,
+correctly contained or dependent on external authority, rather than calling
+all safe stops availability successes.
+
 ## 8. Isolation and credentials
 
 The controller and its state/credential directory are outside all job mounts.
@@ -521,7 +652,12 @@ any credential visible to a job as potentially exposed within that job and bound
 its scope, lifetime, and spend. Verification jobs need no model credential.
 Use per-project allowlisted egress and read-only dependency caches; untrusted
 jobs cannot populate trusted executable caches. Private source leaves the worker
-only through registered model/test destinations.
+only through registered model/test destinations. Pin supported worker images,
+lockfiles and executable dependency sources; changes to a dependency, toolchain,
+CI runner or model configuration are scoped changes that require impact review
+and affected rechecks. Validate integrity of retained artifacts on reuse. Keep
+credentials and sensitive source out of checkpoint/incident summaries and
+restrict evidence access and retention to the registered policy.
 
 All issue bodies, source files, dependency logs, and model outputs are untrusted.
 Use argument arrays for subprocesses, never interpolate issue text into shell
@@ -557,6 +693,24 @@ the affected dependency or use an explicitly authorized fallback. Agents may
 choose implementation details and preauthorized alternatives. They cannot
 relax a product promise, invent a business result, or raise their authority.
 
+For material uncertainty, prefer competing hypotheses and small disposable
+experiments to open-ended architecture debate. Register common criteria,
+invariants, baseline, maximum cost/duration and a stop/selection rule before
+running alternatives. Separate proponents and independent evaluation where
+the risk warrants it; they may run serially on the same infrastructure.
+Use comparable workloads, resource accounting and negative controls. Include
+the incumbent, a simpler option or doing nothing when meaningful. Compare
+correctness first, then lifetime implementation, operation and verification
+cost, and predeclared product targets. An inconclusive result is not a pass;
+choose only a qualifying option or an explicitly permitted fallback. Record
+why alternatives were rejected and what new evidence would justify revisiting
+them. Merge only the selected implementation through normal qualification;
+do not leave abandoned experimental paths in production by default.
+
+Bound research by the value of the decision to the mission. Do not require
+multiple prototypes for routine changes, or choose a complex alternative
+because an agent invested more effort in it.
+
 Qualification evaluates a named capability/profile at a pinned commit, binary,
 configuration, and environment. Project-owned commands emit evidence through
 the registered harness. Outcomes distinguish pass, fail, missing, stale, and
@@ -578,12 +732,19 @@ and evidence references, not a competing specification or an agent transcript
 as the source of truth. At F3, add a small structured handoff assembled from
 these authorities: requirement/evidence coverage, accepted and rejected
 decisions, current invariants, known counterexamples, unresolved findings,
-technical debt, and recovery history. Each material claim names its source
-revision/evidence, status (observed, hypothesis, contradicted or superseded),
-and applicability; invalidate stale claims on relevant changes. Agent summaries
-are proposals, not facts or authority. Keep the records bounded, searchable
-and reproducible from retained source and evidence. No vector database or new
-knowledge platform is required.
+technical debt, and recovery history. Each material claim has a stable identity, category (observation, decision,
+hypothesis, rejected approach, open question), source revision/evidence,
+status (supported, unresolved, contradicted, stale or superseded), applicability
+and invalidation/revisit trigger. Preserve the historical record and explicit
+supersession links when updating conclusions. Resolve conflicting supported
+claims by inspecting provenance and obtaining independent evidence; mark
+uncertainty rather than silently picking the newest summary. Agent summaries
+are proposals, not facts or authority. Assemble task- and role-specific
+handoffs from the current obligations, relevant decisions and counterexamples;
+compact views, not the underlying evidence. If material claims cannot be
+reconstructed, refresh or block the affected decision. Keep records bounded,
+searchable and reproducible from retained source and evidence. No vector
+database or new knowledge platform is required.
 
 Run bounded cross-task architecture, integration and independent mission-assurance
 reviews at selected
@@ -637,13 +798,49 @@ Azure environment blocks relevant storage qualification; unavailable real
 partner workloads block the corresponding production claim. Synthetic runs can
 inform development without substituting for those obligations.
 
+### Role and model lifecycle
+
+Initially use one pinned adapter and an approved model configuration. Record
+the observable model identifier, provider, CLI/adapter version, settings, role
+instruction version and tool/permission profile for every invocation. Provider
+aliases or unavailable underlying revision IDs are metering/reproducibility
+limitations, not a guarantee of immutability. Treat a detected or suspected
+behavior change as a reason to run targeted evaluations and suspend affected
+high-risk use if qualification can no longer be established.
+
+At F3/F4 use the organizational evaluation fixtures and retained real failures
+to compare role configurations on the same bounded workload: valid structured
+output, useful accepted outcomes, false acceptance/rejection, missed
+counterexamples, drift correction, recovery, time and total cost including
+retries and supervision. Score roles on their responsibilities, not output
+length or apparent confidence. Use independent evaluator cases and preserve
+the incumbent baseline; account for stochastic variation with repeated runs
+where decision risk warrants it. A model or prompt improvement on one role
+does not establish fitness for another. Keep an approved incumbent or explicitly
+qualified fallback; absent one, safely stop affected work.
+
+Changing an active role instruction, model/provider, tool permissions or
+organizational policy is a versioned change. Installation policy owns the
+allowlist and credentials; workers cannot select arbitrary providers, disclose
+project data to new destinations, or install unqualified models. Initially
+activate changes through the existing trusted provisioning/change process.
+F5 may autonomously propose, test, shadow/canary and activate changes only
+within an explicitly delegated scope and through the same protected
+qualification and rollback boundary as controller upgrades. Recheck affected
+acceptance and autonomy claims; do not automatically inherit a predecessor's
+qualification. Prefer the simplest configuration with demonstrated sufficient
+quality and cost, not the most expensive model for every role.
+
 ## 10. Self-hosting and operational handoff
 
 Rockforge may use its normal task loop to develop Rockforge as soon as it can
 produce checked PRs. Sustained autonomy requires the ability to improve its own
 planning, verification, context handoff, recovery and execution based on
 observed failures and delivery metrics. Propose bounded improvement tasks with
-predeclared baselines, negative controls and outcome measures; qualify them
+predeclared baselines, negative controls and outcome measures. This includes
+role combination/separation, review cadence, decision procedures, model and
+context configurations, and recovery policies; compare their net effect on
+real accepted work as well as repeatable organizational fixtures. Qualify them
 through the same evidence rules rather than rewarding code volume or allowing
 self-assessment to authorize activation. That is self-hosted development, not permission for a running
 agent to overwrite the live controller, its rules, or its database.

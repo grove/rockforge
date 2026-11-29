@@ -40,6 +40,13 @@ factory. Do not report planned functionality or unexecuted checks as working.
   Exhaust reasonable authorized recovery alternatives within the existing
   allowance, record genuine blockers and continue independent authorized work.
   This file does not provision credentials or authorize a running deployment.
+- Respect the project constitution: preserve protected requirements, but
+  allow independently qualified choices inside explicitly delegated ranges.
+  Do not confuse a roadmap or failed architectural hypothesis with an invariant.
+- Treat verification assurance and organizational fixtures as part of the
+  relevant gate. Retain counterexamples, use independent evidence, and never
+  allow candidates to edit their own scoring or qualification rules. Measure
+  role/model/process changes against useful delivery and actual cost.
 - Distinguish implemented F-gates from measured autonomy A-gates. Record
   observation windows, fault outcomes, actual useful progress and interventions;
   uptime alone is not evidence of sustained autonomous delivery.
