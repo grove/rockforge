@@ -78,7 +78,9 @@ or implement domain-specific correctness oracles.
 
 Later increments add autonomous planning and recovery, evidence-based
 architectural decisions, persistent project knowledge, optional nonblocking
-checkpoints, and controlled upgrades. Each addition must improve real project
+checkpoints, and controlled upgrades. Distinct [agent roles](DESIGN.md#agent-roles-and-mission-oversight)
+include a project director that steers the mission and independent mission
+assurance that challenges drift; both remain inside deterministic policy. Each addition must improve real project
 delivery. Running more agents, generating more code, or closing more issues is
 not itself progress.
 

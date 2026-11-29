@@ -15,7 +15,7 @@ use of the first useful release or implying that any gate already passes.
 | **F0 — Contract** | A coherent mission, controller design, project contract, and bounded backlog | Consistent authority, state ownership, acceptance, and failure rules; parseable example; independent design review |
 | **F1 — Bounded worker** | One prepared task produces a candidate and independently executed checks in a disposable repository | Clean bootstrap, pinned Codex adapter, resource limits, durable attempt state, cancellation, controller restart, stale-result rejection, and worker isolation; no GitHub integration yet |
 | **F2 — Unattended integration** | One registered ready issue reaches a checked merge and post-merge observation without human intervention | Separate agent review, protected baseline, real GitHub rule preflight, head/base races, missing/forged checks, ambiguous writes, bounded repairs and spending, and restore/reconciliation tests |
-| **F3 — Autonomous project loop** | A bounded mission is planned, implemented, recovered/replanned, and qualified without routine intervention; optional checkpoints do not interrupt work | Coverage review; bounded recovery escalation and architecture experiments; durable handoffs and cumulative review; authenticated steering with silent-checkpoint continuation; missing evidence blocks qualification; dependency tasks unlock only on valid evidence |
+| **F3 — Autonomous project loop** | A bounded mission is planned, implemented, recovered/replanned, and qualified without routine intervention; optional checkpoints do not interrupt work | Director/planner and separate mission assurance detect and correct project drift; bounded recovery escalation and architecture experiments; durable handoffs and cumulative review; authenticated steering with silent-checkpoint continuation; missing evidence blocks qualification; dependency tasks unlock only on valid evidence |
 | **F4 — Reuse and sustained operation** | Rockstream and a second, unrelated project complete bounded missions using the same core; sustained real delivery is qualified through A4 | Project isolation, autonomous recovery from routine operational and project failures, consistent backups, no domain-specific branches in the controller, and measured delivery quality/throughput/cost; limited concurrency only if it helps |
 | **F5 — Controlled self-hosting** | Rockforge builds, qualifies, and activates a successor through a protected supervisor | Privileged credentials/enforcement outside the successor; frozen conformance/negative fixtures, canary evidence, single-owner handoff, compatible state migration, rollback, and rejection of unauthorized privileged requests |
 
@@ -52,15 +52,16 @@ with the actual intended rules; a mocked API alone cannot establish it.
 
 Implement these in the order of their dependencies, splitting them into small
 issues when the preceding loop is proven. Do not introduce a second workflow
-engine or a permanent organization of agents.
+engine or a permanent organization of agents. Use separate bounded role
+invocations through the existing adapter.
 
 | ID | Scope | Dependencies | Concrete acceptance |
 | --- | --- | --- | --- |
-| F3.1 | Requirement frontier and bounded autonomous plan/decision records | F2 | Recover a deliberately stalled dependency graph; preserve coverage on task splits and alternative plans; a missing mandatory result still blocks completion |
-| F3.2 | Project recovery and progress watchdog | F3.1 | Diagnose a recurrent failure, choose a distinct strategy or decompose, and resume useful work without approval; prove exhausted allowances stop escalation and independent work continues |
-| F3.3 | Durable handoff, evidence validity and cumulative architecture review | F3.1 | Replace all agent sessions mid-mission; recover obligations, counterexamples and decisions; detect an injected cross-task regression and stale or contradicted claim |
+| F3.1 | Role-bound director/planner, independent mission assurance, requirement frontier and bounded plan/decision records | F2 | Independent assurance detects an attractive but off-mission plan; director replans within the mandate; preserve coverage on task splits and alternatives; reject stale/unauthorized role outputs and self-approval; missing mandatory results still block completion |
+| F3.2 | Project recovery, bounded oversight cadence and progress watchdog | F3.1 | Diagnose a recurrent failure, choose a distinct strategy or decompose, and resume useful work without approval; detect oversight starvation, repeated low-value work and missed critical-path progress; prove exhausted allowances stop escalation and independent work continues |
+| F3.3 | Durable handoff, evidence validity, independent architecture/verification and cumulative mission review | F3.1 | Replace all agent sessions mid-mission; recover obligations, counterexamples and decisions; detect injected cross-task regression, architecture drift and stale or contradicted claims; settle conflicting findings using bounded independent evidence rather than managerial override |
 | F3.4 | Optional checkpoint projection and authorized steering | F3.1, F3.3 | Ignore a checkpoint with no response and continue eligible work; authenticated changes take effect at a safe boundary; stale/unauthorized changes cannot expand authority; affected evidence is invalidated |
-| F3.5 | Autonomous mission qualification | F3.2–F3.4 | Real bounded project run qualifies A2 and A3, including recovery from injected failures and at least one evidence-based architectural decision |
+| F3.5 | Autonomous mission qualification | F3.2–F3.4 | Real bounded project run qualifies A2 and A3, including recovery from injected failures, correction of an injected project-direction error by mission assurance and at least one evidence-based architectural decision |
 | F4.1 | Sustained operation, restore/recovery and portability | F3.5 | Two real projects use unchanged core; service failures and credential/resource deadlines have bounded outcomes; off-host backup recovery is exercised |
 | F4.2 | Long-horizon qualification | F4.1 | A4 passes on a real project workload with predeclared evidence and progress thresholds |
 | F5.1 | Protected upgrade authority and compatible state handoff | F4.2 | Successor cannot bypass supervisor; conformance, negative fixtures, canary, single-owner fencing, failed activation and rollback pass |
@@ -184,7 +185,7 @@ evidence. Trials may run while doing useful project work.
 | --- | --- | --- |
 | A1 — 24 hours | F2 | Useful checked merges from prepared tasks; recover controller/worker interruption, stale results and ambiguous integration without required intervention |
 | A2 — 7 days | F3.1–F3.4 | Continue delivery through repeated task failures, service outages, bounded repair and dependency replanning; a missed checkpoint never stalls work |
-| A3 — 30 days | A2 and F3.1–F3.4 | Sustained autonomous mission execution, including evidence-based architectural decisions, cumulative reviews, fresh-session handoffs, qualification and a real recovery from a stalled frontier |
+| A3 — 30 days | A2 and F3.1–F3.4 | Sustained autonomous mission execution, including evidence-based architectural decisions, independent mission assurance correcting a direction error, cumulative reviews, fresh-session handoffs, qualification and a real recovery from a stalled frontier |
 | A4 — 90 days | A3 and F4.1 | Sustained useful delivery across multiple milestones of a real project; stable or justified delivery/quality trends, restore/reconciliation and resource continuity without required intervention |
 | A5 — ongoing | A4 and F5.1 | Maintain rolling autonomy evidence across controller revisions; demonstrate an independently qualified self-improvement, safe activation and rejected/failed upgrade recovery or rollback; repeat affected conformance and duration evidence for material changes |
 
@@ -223,6 +224,11 @@ Required pass conditions:
   denominator, time to recovery, time stalled with eligible work, and unresolved
   failure signatures. Deliberately impossible external dependencies may have
   correct terminal outcomes, but do not count as useful progress or recovery.
+- Exercise mission assurance with locally green but off-mission work, a
+  misleading director summary, and a disagreement over a material invariant.
+  Record detected/corrected drift, false alarms, oversight cost, time to restore
+  useful direction and unresolved findings. A3 and later require an observed
+  correction without external intervention, not just a warning.
 - Report all model/CI/infrastructure costs, cost per accepted capability,
   repair/revert and escaped-defect observations, coverage changes, architectural
   findings and debt, checkpoint delivery, and state/evidence restoration results.

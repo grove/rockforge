@@ -32,6 +32,10 @@ factory. Do not report planned functionality or unexecuted checks as working.
   primary objective. Design for bounded diagnosis, recovery and replanning,
   retaining verified project knowledge across disposable agent sessions. An
   optional external checkpoint must never be a routine approval gate.
+- Treat the project director, planner, architect and independent mission
+  assurance as logical bounded roles, not privileged agents or additional
+  schedulers. Test whether oversight detects and corrects project drift;
+  a director cannot waive evidence or approve its own plan independently.
 - Fully unattended operation applies inside a provisioned mission and policy.
   Exhaust reasonable authorized recovery alternatives within the existing
   allowance, record genuine blockers and continue independent authorized work.

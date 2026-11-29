@@ -105,6 +105,18 @@ findings; and artifact references. Reject a stale attempt, malformed result, or
 unknown status. Agent output cannot include an effective `merge`, `approved`, or
 `release` instruction.
 
+At F3, extend validated job/result records for the logical roles defined in
+[the design](../DESIGN.md#agent-roles-and-mission-oversight). A role job names
+its role/invocation, pinned role instruction version, mission/plan/policy and
+source/evidence snapshot, scope and allowance. A result proposes a typed
+plan, decision, test, finding, recovery action or priority/containment change
+with supporting references; it is not an executable permission grant. The
+controller validates freshness, role scope, independence, and authority before
+applying any transition. Director and mission-assurance results must remain
+separately attributable. The registered risk/decision policy sets bounded
+review triggers, finding disposition and resolution rules; roles cannot change
+those rules. No new required v1 TOML fields are introduced.
+
 The Codex adapter starts a bounded `codex exec` invocation in the assigned
 checkout, requests structured output, and retains its event stream, session ID,
 stderr, exit status, and result. Pin the CLI/model configuration and validate

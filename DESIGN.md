@@ -50,7 +50,8 @@ authorized mission. No new spending or mission may be invented to avoid stopping
 
 - A general workflow language, marketplace, or plugin discovery system.
 - Multi-tenant hosting, distributed controllers, Kubernetes, or a web dashboard.
-- A permanent organization of chatting agents or an LLM acting as scheduler.
+- A permanent organization of chatting agents or an LLM acting as scheduler;
+  explicit bounded engineering and oversight roles are introduced incrementally.
 - Building a new coding harness, model training, or replacing project CI.
 - Arbitrary cloud provisioning, production migrations, automatic public releases,
   or self-upgrading the running controller.
@@ -116,6 +117,90 @@ feedback is never a reason to leave eligible work undispatched. Every wait must
 have a reason, deadline and reconciliation or terminal action. Agents are
 disposable bounded jobs; durable project state, not a continuously running
 conversation, carries continuity.
+
+### Agent roles and mission oversight
+
+The project loop is not just a planner issuing implementation tasks. Give
+agents distinct responsibilities, perspectives and decision scopes so that
+locally successful work cannot silently derail the overall mission. These are
+logical roles invoked as bounded jobs using the existing adapter, not
+persistent agent processes, human positions, or independent workflow engines.
+One model can serve multiple roles in separate invocations; independence
+requirements apply to the work being judged, not the number of providers.
+
+| Role | Responsibility and scope | Durable output |
+| --- | --- | --- |
+| Project director | Steward the registered mission; assess whole-project progress, prioritize outcomes and tradeoffs within the mandate, request replanning, investigation or containment | Evidence-linked direction, priority proposals, risk and progress assessment |
+| Architect | Preserve cross-cutting invariants, interface coherence and long-term technical quality; evaluate permitted architectural alternatives | Decision and experiment proposals, invariant/impact findings |
+| Planner | Translate direction into a small dependency frontier; protect requirement coverage and critical-path delivery | Versioned task graph and rationale |
+| Implementer | Produce a candidate for a bounded task; report limitations and diagnostic evidence | Candidate commit and attempt result |
+| Verification specialist | Seek independent counterexamples, strengthen qualification coverage and propose checks; cannot certify its own candidate or replace the protected baseline | Test/experiment proposals, reproducible counterexamples, coverage findings |
+| Code reviewer | Independently assess a candidate against contracts and collected evidence | Candidate-bound findings and verdict |
+| Mission assurance | Independently challenge the director's direction, plan, cumulative design and capability claims against the original mission and observed evidence | Mission-level findings, coverage verdict, recommended corrections or bounded containment |
+| Recovery specialist | Investigate recurring failures or stalls; propose a distinct recovery strategy or experiment | Root-cause hypotheses, counterexamples and bounded recovery proposals |
+
+The controller and protected verification harness are trusted deterministic
+components, not agent roles. The director can steer work within the authorized
+mission, but neither seniority nor an agent's verdict grants merge permission,
+additional resources, changed requirements or release authority. Every task,
+decision, priority change, and containment action is validated against the
+current policy and persisted by the controller. The architect and planner
+can propose alternatives; they cannot override a binding invariant. The
+verification specialist can propose new tests, but the harness independently
+executes protected checks and records observed results.
+
+F1 uses an implementer and independent test execution; F2 adds independent
+code review. At F3 start with a director/planner invocation, an architect or
+recovery invocation when justified, and a separate mission-assurance
+invocation. Separate the remaining roles when the workload or a measured
+failure justifies it. Combine compatible proposal responsibilities only;
+an agent cannot independently assure the plan, decision, or candidate it
+authored. Role instructions are controller-owned, pinned and versioned;
+the controller assigns each job the minimum tools and evidence access needed.
+No new model provider or framework is a prerequisite.
+
+#### Steering and independent challenge
+
+A director evaluates the whole mission at admission and meaningful progress
+events, and on a persisted bounded cadence if no progress event arrives.
+Use a shared requirement/evidence map, accepted capabilities, architectural
+decisions, costs, unresolved findings and critical path, not counts of open or
+closed issues. Trigger independent mission assurance before adopting a new
+mission plan or material architectural decision, at milestone/qualification
+boundaries, on relevant regression or stall signals, and at a bounded
+periodic interval. Reserve capacity for oversight and recovery so continuous
+implementation cannot starve them. Reviews have deadlines and budgets; they
+are not a reason to wait for external feedback or stop unrelated work.
+
+Look explicitly for local optimization at the expense of the mission:
+unmapped mandatory outcomes, repeated low-value work while critical
+dependencies stall, growing architectural debt, acceptance gaps, scope creep,
+disproportionate factory work, and apparently green components that fail a
+combined public path. Include alternative explanations and missing evidence.
+Mission assurance reads the original mandate and independently collected
+evidence, not only the director's summary. Findings name the affected
+requirement, supporting evidence, severity, and proposed next action.
+
+Resolve disagreements by a predeclared policy, not unrestricted agent debate
+or managerial override. Ordinary priority alternatives can be ranked by the
+director within the mandate. For evidence or invariant disputes, seek a
+bounded independent check, experiment or adjudication against the binding
+contract. A material supported finding or unresolved required review blocks
+only the affected admission, integration or promotion according to the
+registered risk policy; unrelated eligible work continues. Rejected and
+superseded proposals retain their rationale. Neither an author nor the
+director may waive a required independent finding. Exhausted budgets or
+irreconcilable mandatory constraints lead to a truthful blocker; no fabricated
+consensus or endless escalation.
+
+The director is accountable for a coherent direction, and mission assurance
+is accountable for challenging it. Neither is a trusted authority. The
+controller records role, invocation and snapshot identities, validated
+proposals, findings, outcomes and follow-up work; stale outputs cannot
+steer a revised mission. Cross-role coordination uses these durable records,
+not direct messages as the source of truth. Qualify the arrangement by
+whether independent challenge detects and corrects injected drift while
+useful delivery continues, not by the number of agents or reviews.
 
 ## 3. Technology decisions
 
@@ -500,7 +585,8 @@ are proposals, not facts or authority. Keep the records bounded, searchable
 and reproducible from retained source and evidence. No vector database or new
 knowledge platform is required.
 
-Run bounded cross-task architecture and integration reviews at selected
+Run bounded cross-task architecture, integration and independent mission-assurance
+reviews at selected
 milestones, on relevant invariant changes, and when progress or verification
 trends indicate deterioration. Check combined public paths, protected
 invariants, coupling, accumulated technical debt, regression history and
