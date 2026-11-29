@@ -1,0 +1,27 @@
+# Proposed project contract; the Rockforge loader is not implemented.
+# Paths refer to the target Rockstream repository, not this examples directory.
+# Registration must supply the environment and full G1 acceptance mapping.
+schema_version = 1
+
+[project]
+id = "rockstream2"
+repository = "trickle-labs/rockstream2"
+target_branch = "main"
+
+[mission]
+document = "docs/planning/implementation-plan.md"
+target = "G1"
+
+[documents]
+instructions = "AGENTS.md"
+architecture = "DESIGN.md"
+qualification = "docs/planning/qualification.md"
+
+[execution]
+max_parallel_tasks = 1
+attempt_timeout_seconds = 3600
+max_attempts_per_task = 3
+
+[checks.fast]
+argv = ["bash", "scripts/check-fast.sh"]
+timeout_seconds = 600
