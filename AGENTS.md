@@ -47,6 +47,11 @@ factory. Do not report planned functionality or unexecuted checks as working.
   relevant gate. Retain counterexamples, use independent evidence, and never
   allow candidates to edit their own scoring or qualification rules. Measure
   role/model/process changes against useful delivery and actual cost.
+- Enforce protected baseline paths and trusted verification; use standalone
+  worker clones, sanitized patch extraction and the installation-owned gateway.
+  Do not publish before local checks or review before required CI.
+- Implement documented transition guards and journal worker launch before
+  external calls. Preserve merged identity and unresolved effect history.
 - Distinguish implemented F-gates from measured autonomy A-gates. Record
   observation windows, fault outcomes, actual useful progress and interventions;
   uptime alone is not evidence of sustained autonomous delivery.
