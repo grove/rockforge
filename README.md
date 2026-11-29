@@ -74,11 +74,13 @@ single macOS or Linux installation with SQLite and disposable Linux workers
 deterministic controller owns task state and external actions. Agents propose
 changes; independently collected evidence controls acceptance.
 
-Microsoft Agent Framework is a candidate integration, not a required dependency
-of the first release. Durable Task, Temporal, additional agent providers, and
-distributed scheduling must solve a demonstrated problem before adoption.
-The [design](DESIGN.md#3-technology-decisions) explains this choice and its
-tradeoffs.
+The preferred stack is Python, uv, Pydantic, Codex, SQLite, Git and Podman,
+with Pydantic AI for bounded reasoning and oversight as those roles are
+introduced. Embedded DBOS is the preferred durable-execution candidate,
+subject to a comparative qualification spike; the original SQLite controller
+remains the fallback. Rockforge and Rockwright remain separate repositories
+and independent runtimes. The [design](DESIGN.md#3-technology-decisions)
+explains the choices and deferred dependencies.
 
 ## Read the proposal
 

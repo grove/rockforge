@@ -224,10 +224,12 @@ useful delivery continues, not by the number of agents or reviews.
 
 | Decision | Initial choice and reason | Revisit when |
 | --- | --- | --- |
-| Language | Python, with typed records and explicit validation at boundaries | Profiling or deployment requirements show a concrete limitation |
-| Durable execution | SQLite transactions, effect journal, a single controller, and an OS service supervisor | Multiple active hosts, durable timers at substantial scale, or failover become required |
+| Language | Python, uv dependency lock, Pydantic boundary models and ordinary typed domain logic | Profiling or deployment requirements show a concrete limitation |
+| Durable execution | Prefer embedded open-source DBOS with local SQLite only after the comparative qualification spike; retain the original SQLite controller/effect journal as fallback and an OS supervisor in either case | Failed qualification or a demonstrated distributed recovery requirement |
 | Coding agent | Pinned Codex CLI using noninteractive execution, structured output and an installation-owned thin model gateway | Another adapter measurably improves acceptance quality or cost |
-| Agent framework | No mandatory framework dependency | A bounded Microsoft Agent Framework integration removes real application code or provides needed provider/session capabilities |
+| Reasoning framework | Pydantic AI for bounded planning, direction, diagnosis and independent mission assurance; initially one pinned model configuration, introduced when the role is needed | Measured quality, cost or lifecycle limitations |
+| Knowledge and evidence | Standard SQLite with explicit knowledge revisions and provenance; Git for code, designs and reusable assets; immutable local artifacts | Demonstrated retrieval, collaboration or storage bottleneck |
+| Evaluation | pytest, focused fault injection and property-based tests (Hypothesis where useful); protected executable oracles | A measured evaluation need |
 | Work tracking | GitHub issues/PRs plus local execution state; polling initially | Polling latency or rate limits justify webhooks |
 | Workers | Standalone disposable Linux clones/exports in rootless Podman; Podman Machine on macOS, native Podman on Linux | Untrusted tenants or workloads require stronger VM isolation |
 | Host portability | Native macOS (Apple Silicon first) and Linux controller; foreground CLI, optional launchd on macOS, systemd for Linux server | Additional operating systems or architectures require conformance evidence |
@@ -289,32 +291,66 @@ See upstream [Podman Machine documentation](https://docs.podman.io/en/latest/mar
 and [machine initialization options](https://docs.podman.io/en/latest/markdown/podman-machine-init.1.html).
 Pin and test the selected versions and effective configuration before admission.
 
-### Microsoft Agent Framework, Durable Task, and Symphony
+### Durable execution, reasoning and harness boundaries
 
-Microsoft Agent Framework provides agent and explicit workflow building blocks,
-including checkpointing. It is a valid candidate; however, a second workflow
-engine would not remove the need to define Rockforge's task, evidence, merge,
-budget, and authority contracts. Keep one owner of task state. If adopted, MAF
-initially lives inside the agent adapter for planning/review calls, not around a
-duplicate scheduler. See the [primary references](docs/references.md).
+Keep Rockforge and Rockwright in separate repositories with independent
+installation, authority, state, dependency pins and release lifecycles. Preserve
+the prepared-project handoff. Reuse proven patterns and conformance fixtures,
+not a shared framework, live database or runtime dependency.
 
-Durable Task or Temporal becomes attractive when process distribution and
-durable orchestration are actual requirements. Neither makes GitHub writes or
-cloud operations exactly-once. The first version still needs their reconciliation
-logic, so starting with a single-host journal avoids two persistence systems and
-additional deployment services. Do not use an in-memory emulator as production
-durability.
+DBOS is the preferred embedded durable-execution candidate. Run the bounded
+comparative spike in the implementation plan before finalizing F1.2 runtime
+selection. If selected, DBOS owns workflow/step checkpoints and delivery/recovery
+mechanics, not task readiness, authorization, resource reservations, evidence
+validity, merge eligibility or mission outcome. The domain-owned SQLite ledger
+remains authoritative; DBOS-managed tables (or a separate system database)
+are execution checkpoints, not a second task ledger. Keep one dispatcher and
+one owner of domain transitions. Do not run a parallel custom scheduler over
+DBOS-managed work.
 
-Use [Symphony](docs/references.md#coding-agent-orchestration) as a reference for
-dispatch, bounded concurrency, workspaces, and reconciliation. Do not run both a
-Symphony scheduler and a Rockforge scheduler over the same tasks. No upstream
-framework alone supplies the project-specific definition of done.
+Use deterministic workflow control, stable identities and replay-safe steps.
+Persist domain intent before external effects and reconcile unknown outcomes
+before retrying. GitHub, worker or provider operations may have executed
+before a step checkpoint was saved. Every dispatch, replay, result acceptance
+and cancellation rechecks current generation, authority and reservations;
+a cached result is not current merge or acceptance authority. Back up and
+restore both logical stores and referenced artifacts coherently, fence dispatch
+and reconcile before resuming. No hosted DBOS service, PostgreSQL or distributed
+deployment is an initial requirement. If local SQLite or the integration cannot
+meet the guarantees, select the simpler fallback rather than widen deployment
+or weaken policy. See [primary references](docs/references.md).
 
-Before introducing MAF, compare its adapter with the existing one on the same
-small planning/review workload: structured output validity, cancellation,
-restart behavior, dependency/deployment cost, and required custom code. Record
-the package versions and evidence. A second provider is not needed merely to
-prove that an interface could support one.
+Pydantic AI is the preferred reasoning adapter, not the factory controller.
+Use it for bounded structured planning, diagnosis and independent mission
+assurance as those roles enter F3. F1/F2 retain the pinned direct Codex coding
+adapter and separate review invocation; do not delay the initial engineering
+loop for an additional reasoning framework or provider. Typed agent tools
+may query approved knowledge or propose tasks and changes. Actual dispatch,
+resource reservation, GitHub writes and evidence acceptance remain mediated by
+trusted controller code. Pin model configuration, approved tools, allowance and
+transport. Controller-owned metering applies to all model calls and retries.
+Do not execute agent-generated code or unrestricted tools in the controller.
+
+Pydantic AI documents native DBOS integration for model/MCP calls. Evaluate
+it only with the selected pinned versions (prefer the documented
+`DBOSDurability` capability inside an explicit DBOS workflow where available).
+Custom tool I/O still needs explicit durable/reconciliation boundaries. A bounded
+invocation does not require preserving an internal agent session.
+
+The harness adapter starts a bounded job with a stable identity, observes,
+cancels and collects normalized status, usage, results and artifact references.
+Domain logic does not depend on Codex-specific events. Pydantic AI may propose
+a coding job; the controller dispatches it using the existing isolation and
+budget rules. Neither reasoning agents nor coding harnesses may certify
+their own output. Add a second harness only for a demonstrated benefit, with
+independent conformance; ACP and MCP are deferred interoperability options.
+
+Use [Symphony](docs/references.md#coding-agent-orchestration) as an orchestration
+reference, not a second scheduler. Defer Microsoft Agent Framework, Temporal,
+Durable Task, ACP, MCP, Dolt/DoltLite, PostgreSQL, vector search, dashboards and
+OpenTelemetry until an observed problem justifies them. Retain explicit knowledge
+revisions, provenance, counterevidence and invalidation in standard SQLite;
+do not conflate knowledge rollback with rollback of external effects or spend.
 
 ## 4. Project contract and authority
 

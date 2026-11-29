@@ -41,8 +41,8 @@ These are work packages to turn into small issues, not a fixed staffing plan.
 
 | ID | Scope | Dependencies | Concrete acceptance |
 | --- | --- | --- | --- |
-| F1.1 | Typed minimal local registration, static mandatory requirements, incremental task/dependency mapping, approved claims/evidence, protected paths, task/result records, TOML validation and bootstrap/test entry points | Bootstrap may proceed; final records require R3-M1/R3-M2 acceptance | Complete local fixture without GitHub ID; reject unknown fields, unsafe paths, ambiguous authority, unjustified mapping, unregistered producer, contradictory current evidence, omitted obligations and widened scope; demonstrate two-task incremental acceptance/dependency unlocking while requirement remains incomplete; preserve full all-of and regression floor; reproducible macOS and Linux bootstrap and trusted-fixture tests; no policy engine |
-| F1.2 | SQLite mission/task/attempt/effect states, operational restrictions, evidence ordering and reconciliation | F1.1 | Transition conformance, atomic claims/reservations/current evidence and invalidation, cancellation and late effects, retry/wait/reopen, pre-launch identity, restart/stale-result rejection; quiescent completion; unresolved repository/scope effects and fences survive successor mission admission; no external call in transaction; backup rejects missing evidence; macOS sleep/VM interruption and local filesystem recovery |
+| F1.1 | Pydantic boundary models, uv bootstrap, typed minimal local registration, static mandatory requirements, incremental task/dependency mapping, approved claims/evidence, protected paths, task/result records, TOML validation and bootstrap/test entry points | Bootstrap may proceed; final records require R3-M1/R3-M2 acceptance | Complete local fixture without GitHub ID; reject unknown fields, unsafe paths, ambiguous authority, unjustified mapping, unregistered producer, contradictory current evidence, omitted obligations and widened scope; demonstrate two-task incremental acceptance/dependency unlocking while requirement remains incomplete; preserve full all-of and regression floor; reproducible macOS and Linux bootstrap and trusted-fixture tests; no policy engine |
+| F1.2 | SQLite mission/task/attempt/effect states, operational restrictions, evidence ordering and reconciliation using the selected runtime | F1.1 | Transition conformance, atomic claims/reservations/current evidence and invalidation, cancellation and late effects, retry/wait/reopen, pre-launch identity, restart/stale-result rejection; quiescent completion; unresolved repository/scope effects and fences survive successor mission admission; no external call in transaction; backup rejects missing evidence; macOS sleep/VM interruption and local filesystem recovery |
 | F1.3 | Standalone disposable clone launcher, sanitized patch extraction, thin model gateway and pinned Codex adapter | F1.2 | Prove gateway/CLI/runtime compatibility, deny direct egress and unauthorized routes, verify credential isolation and accounting including in-flight provider request after worker stop; reserve all applicable billable exposure, refuse unbounded strict-budget effects; reject unsafe patches, handle malformed output/timeouts/cancellation/orphans; real bounded invocation on each claimed isolated profile or explicit blocker |
 | F1.4 | Protected baseline execution, trusted observations, negative controls and retained evidence | F1.3 | Reject protected/transitive input edits before verification/push; known-good passes, known-bad and fake-success/weak-checker fail; enforce approved claim/producer and assurance mapping, current evidence and independent observation/resolution; bind exact tree, withhold qualification on unresolved contradictory evidence |
 | F2.1 | Owned candidate branch/PR publication and effect reconciliation | F1.4; R3-H1 accepted | Enforce local gate, approved downstream authority profile and billable-effect admission before every triggering publication/retry; refuse unchanged privileged candidate workflow; prove candidate CI unprivileged; persist sub-phases; preflight exclusive integration; stable identity across repairs, lost response finds exact owned PR; collisions or unexpected remote state block |
@@ -60,12 +60,13 @@ with the actual intended rules; a mocked API alone cannot establish it.
 
 Implement these in the order of their dependencies, splitting them into small
 issues when the preceding loop is proven. Do not introduce a second workflow
-engine or a permanent organization of agents. Use separate bounded role
-invocations through the existing adapter.
+engine or a permanent organization of agents. Use separate bounded Pydantic AI
+reasoning invocations for planning and oversight, and the existing coding
+harness adapter for implementation and code review.
 
 | ID | Scope | Dependencies | Concrete acceptance |
 | --- | --- | --- | --- |
-| F3.1 | Role-bound director/planner, independent mission assurance, delegated decision records and requirement frontier | F2 | Detect off-mission plan; independently approve incremental decomposition and capability dependencies while preserving full coverage and established regression obligations; bounded experiments inside prepared adjustment grants; reject changes to binding architecture even when tests pass, missing or widened grants, mandatory-target reclassification, stale/unauthorized outputs and self-approval |
+| F3.1 | Bounded Pydantic AI director/planner, independent mission assurance, delegated decision records and requirement frontier | F2 | Detect off-mission plan; independently approve incremental decomposition and capability dependencies while preserving full coverage and established regression obligations; bounded experiments inside prepared adjustment grants; reject changes to binding architecture even when tests pass, missing or widened grants, mandatory-target reclassification, stale/unauthorized outputs and self-approval |
 | F3.2 | Project recovery, bounded oversight cadence, progress watchdog and adaptive resource proposals | F3.1 | Diagnose a recurrent failure and resume useful work without approval; detect oversight starvation, low-value work and missed critical-path progress; reallocate within the existing ceiling while retaining verification/recovery reserves; exhausted allowances stop escalation |
 | F3.3 | Durable knowledge lifecycle, verification assurance and cumulative architecture/mission review | F3.1 | Replace agent sessions mid-mission; recover obligations, decisions and counterexamples; reject inadequate checker, detect cross-task regression and invalidate contradicted/stale claims; invalidate established dependency while dependent work runs, reject stale results and re-establish prerequisite; settle disputes with evidence |
 | F3.4 | Optional checkpoint projection and authorized steering | F3.1, F3.3 | Ignore a checkpoint with no response and continue eligible work; authenticated changes take effect at a safe boundary; stale/unauthorized changes cannot expand authority; affected evidence is invalidated |
@@ -115,10 +116,46 @@ These are installation inputs, not conversational approvals for each task.
 Missing inputs produce explicit admission failures. Store no secrets in Git.
 Creating this design PR does not supply or activate any of them.
 
+### Bounded DBOS selection spike (before final F1.2 runtime selection)
+
+Within F1.1/F1.2 bootstrap, compare the original SQLite controller loop with
+embedded DBOS and local SQLite using the same minimal domain transition
+functions and protected synthetic task fixture. Use fake worker, GitHub and
+model endpoints for this spike. Do not build two complete runtimes, provision
+a hosted service or delay unrelated bootstrap work.
+
+- Inject process death before dispatch, after a fake external effect but
+  before checkpoint, after a domain commit but before workflow checkpoint,
+  and after cancellation or generation change. Reconcile by stable identity
+  before retrying; assert no duplicate accepted result or unaccounted effect.
+- Exercise stale cached results, unknown merge/usage outcomes, resource
+  reservations, bounded retries, cancellation, late effects, VM/network
+  interruption and startup/restore fencing. A resumed workflow cannot bypass
+  current authority or protected evidence, replenish spend or lose unresolved
+  repository obligations.
+- Verify native macOS/Linux bootstrap, host-local SQLite support without
+  external infrastructure, recovery, coherent snapshot/restore of domain and
+  runtime state and artifacts, redacted checkpoint payloads, and compatible
+  recovery across a small version change.
+- Exercise a typed Pydantic AI proposal with a deterministic test model and,
+  if DBOS is selected, its pinned native integration. Check controller-mediated
+  tool dispatch and explicit replay/reconciliation of custom effects.
+  Actual bounded provider calls and isolated worker/remote integration
+  remain F1.3/F2/F3 evidence, not conclusions from mocked endpoints.
+
+Record exact versions, commands, failures, remaining integration code,
+dependencies, resource overhead and operational complexity against the same
+invariants. Adopt DBOS only after independent review of a passing comparison
+showing meaningful net reduction in implementation/maintenance burden without
+weakening correctness, portability, cost or authority enforcement. If it fails,
+record the disposition and continue with the original SQLite implementation.
+Keep domain contracts and acceptance gates identical; no permanent dual
+execution path is required. Rockwright may reuse the fixture or findings but
+must qualify its own integration.
+
 ### Cross-platform bootstrap and qualification
 
-Use a pinned Python toolchain and dependency lock (uv is the initial
-candidate) with the same bootstrap, CLI and test entry points on macOS and
+Use a pinned Python toolchain and uv dependency lock with the same bootstrap, CLI and test entry points on macOS and
 Linux. Document installation of Git and Podman, and explicit provisioning
 of the restricted Podman Machine VM on macOS; a default VM or an installed
 CLI alone is not an isolation test. Support Apple Silicon natively; qualify
@@ -252,11 +289,14 @@ later work only from actual accepted throughput and remaining dependency risks.
 Use interactive development on comparable prepared tasks as a baseline where
 practical; compare cost, correctness, and elapsed time, not lines or issue count.
 
-Adopt MAF only after the comparison in the design demonstrates a benefit. Add
-Durable Task/Temporal for a real orchestration/deployment requirement; add a
-second model adapter for measured quality, availability, or cost needs; increase
-concurrency when review and CI keep up. Persisted waiting states alone do not
-justify a distributed scheduler. No gate requires adopting those technologies.
+Select DBOS only if the F1 comparative spike passes and demonstrates a net
+benefit; otherwise retain the original SQLite controller. Qualify Pydantic AI
+when F3 adds bounded reasoning roles. Add a second model or coding harness for
+measured quality, availability or cost needs; evaluate ACP/MCP only when real
+interoperability requires them. Revisit Microsoft Agent Framework, Durable Task,
+Temporal, PostgreSQL or a versioned knowledge database only for demonstrated
+requirements. Increase concurrency when review and CI keep up. Persisted waiting
+states alone do not justify a distributed scheduler.
 
 ### Observe and test compounding
 

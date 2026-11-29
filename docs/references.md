@@ -5,6 +5,24 @@ Rockforge has implemented or qualified any capability. Pin exact dependencies
 and recheck their contracts during implementation. Product release labels do not
 establish that every language integration has the same guarantees.
 
+## Preferred durable execution and reasoning
+
+- [DBOS Python programming guide](https://docs.dbos.dev/python/programming-guide)
+  documents embedded workflows, step checkpoints and local SQLite configuration.
+  Local SQLite must be qualified for the supported single-host profile; the
+  documentation recommends PostgreSQL for production.
+- [DBOS workflow recovery](https://docs.dbos.dev/production/workflow-recovery)
+  and [workflow semantics](https://docs.dbos.dev/python/tutorials/workflow-tutorial)
+  explain replay and deterministic workflow control. Interrupted steps can run
+  again; neither GitHub effects nor provider charges are exactly-once by virtue
+  of a workflow checkpoint.
+- [Pydantic AI agents](https://pydantic.dev/docs/ai/core-concepts/agent/)
+  documents typed output, dependencies and tools.
+- [Pydantic AI durable execution with DBOS](https://pydantic.dev/docs/ai/capabilities/durable_execution/dbos/)
+  describes native integration, including the DBOSDurability capability and
+  explicit workflow wrapping. Custom tool I/O still needs its own durability
+  and reconciliation design. Pin and test the actual combination.
+
 ## Microsoft Agent Framework and durable execution
 
 - [Microsoft Agent Framework overview](https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview)
