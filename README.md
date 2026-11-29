@@ -77,8 +77,10 @@ changes; independently collected evidence controls acceptance.
 
 The preferred stack is Python, uv, Pydantic, Codex, SQLite, Git and Podman,
 with Pydantic AI for bounded reasoning and oversight as those roles are
-introduced. First evaluate Codex Goals, noninteractive execution, app-server
-and reusable Symphony mechanisms against a protected local task. Delegate
+introduced. First evaluate direct Codex against a protected local task:
+prefer App Server for programmatic lifecycle control, use the noninteractive
+CLI as the simple baseline and fallback, and reuse native Goals where supported.
+Symphony is reference material only, not an implementation dependency. Delegate
 the inner engineering loop to the harness and build only missing factory
 capabilities. Start with the smallest qualifying SQLite domain controller;
 consider embedded DBOS only if the baseline exposes a durable-execution gap

@@ -41,10 +41,10 @@ These are work packages to turn into small issues, not a fixed staffing plan.
 
 | ID | Scope | Dependencies | Concrete acceptance |
 | --- | --- | --- | --- |
-| F1.0 | Bounded Codex baseline, native lifecycle/Goals and Symphony capability assessment; identify residual factory guarantees | F0 | Protected local task and independent oracle; recorded real baseline or explicit external blocker; version-pinned capability/gap matrix, reuse decisions and minimum implementation scope reviewed before freezing F1.1–F1.3; no duplicate harness or remote integration |
+| F1.0 | Bounded direct Codex CLI baseline, preferred App Server lifecycle/Goals assessment; identify residual factory guarantees | F0 | Protected local task and independent oracle; recorded real baseline or explicit external blocker; version-pinned capability/gap matrix, reuse decisions and minimum implementation scope reviewed before freezing F1.1–F1.3; no duplicate harness or remote integration |
 | F1.1 | Pydantic boundary models, uv bootstrap, typed minimal local registration, static mandatory requirements, incremental task/dependency mapping, approved claims/evidence, protected paths, task/result records, TOML validation and bootstrap/test entry points | F1.0; basic bootstrap may start in parallel | Complete local fixture without GitHub ID; reject unknown fields, unsafe paths, ambiguous authority, unjustified mapping, unregistered producer, contradictory current evidence, omitted obligations and widened scope; demonstrate two-task incremental acceptance/dependency unlocking while requirement remains incomplete; preserve full all-of and regression floor; reproducible macOS and Linux bootstrap and trusted-fixture tests; no policy engine |
 | F1.2 | Minimal SQLite domain ledger, operational restrictions, evidence ordering and residual lifecycle/recovery mechanisms using the F1.0-selected approach | F1.1 | Transition conformance, atomic claims/reservations/current evidence and invalidation, cancellation and late effects, retry/wait/reopen, pre-launch identity, restart/stale-result rejection; quiescent completion; unresolved repository/scope effects and fences survive successor mission admission; no external call in transaction; backup rejects missing evidence; macOS sleep/VM interruption and local filesystem recovery |
-| F1.3 | Thin integration of selected Codex and reusable launcher/gateway mechanisms; standalone disposable clone, sanitized patch extraction and residual isolation/accounting gaps | F1.2 | Prove gateway/CLI/runtime compatibility, deny direct egress and unauthorized routes, verify credential isolation and accounting including in-flight provider request after worker stop; reserve all applicable billable exposure, refuse unbounded strict-budget effects; reject unsafe patches, handle malformed output/timeouts/cancellation/orphans; real bounded invocation on each claimed isolated profile or explicit blocker |
+| F1.3 | Thin integration of selected Codex and reusable launcher/gateway mechanisms; standalone disposable clone, sanitized patch extraction and residual isolation/accounting gaps | F1.2 | Prove gateway/selected Codex surface/runtime compatibility, deny direct egress and unauthorized routes, verify credential isolation and accounting including in-flight provider request after worker stop; reserve all applicable billable exposure, refuse unbounded strict-budget effects; reject unsafe patches, handle malformed output/timeouts/cancellation/orphans; real bounded invocation on each claimed isolated profile or explicit blocker |
 | F1.4 | Protected baseline execution, trusted observations, negative controls and retained evidence | F1.3 | Reject protected/transitive input edits before verification/push; known-good passes, known-bad and fake-success/weak-checker fail; enforce approved claim/producer and assurance mapping, current evidence and independent observation/resolution; bind exact tree, withhold qualification on unresolved contradictory evidence |
 | F2.1 | Owned candidate branch/PR publication and effect reconciliation | F1.4 | Enforce local gate, approved downstream authority profile and billable-effect admission before every triggering publication/retry; refuse unchanged privileged candidate workflow; prove candidate CI unprivileged; persist sub-phases; preflight exclusive integration; stable identity across repairs, lost response finds exact owned PR; collisions or unexpected remote state block |
 | F2.2 | Required CI then separate review and repair loop | F2.1 | Persist CI/review sub-phases; resume revalidates head/base/CI checkout/tested tree, downstream profile and current evidence; skip only valid stages; collect supported head/synthetic CI excluding final gate/approvals before review; reject unauthorized effects/producer, invalidate relevant changes; repair within original allowance |
@@ -135,9 +135,20 @@ Compare the following approaches incrementally:
 
 | Approach | What to evaluate |
 | --- | --- |
-| A — Direct Codex | Pinned noninteractive CLI and persistent Goals when supported; let Codex perform the full inner coding/testing/debugging loop. Capture an actual bounded run and independently check its result. Inspect app-server only to the extent needed for lifecycle control, resumability, usage and structured events. |
-| B — Codex with Symphony | Pin and inspect the upstream spec and implementation for reusable dispatch, workspaces, app-server client, continuation, retry and reconciliation. Run a local bounded integration experiment if it fits the fixture and authorized profile. Record unsupported integrations as gaps; do not introduce a production issue tracker or give a worker remote-write credentials merely to run the baseline. |
+| A — Direct Codex CLI | Pinned noninteractive CLI and native Goals where supported on that surface. Let Codex perform the full inner coding/testing/debugging loop. Capture an actual bounded run and independently check its result. This is the simplest baseline and fallback candidate. |
+| B — Direct Codex App Server | Preferred integration candidate. Pin the protocol and version; exercise programmatic lifecycle control, thread/turn identity, structured events, interruption, resumption, usage and supported native Goal behavior on the same fixture and qualified transport. Compare the integration burden with A. Report unsupported features or blocked live tests explicitly; do not implement a new harness to compensate. |
 | C — Minimal Rockforge | Identify the smallest additional domain layer from A/B. Once F1.4 is implemented, rerun the same protected comparison on the selected runtime and account for all additional controller, verification and recovery overhead. Do not require a completed Rockforge to finish F1.0. |
+
+Read the Symphony specification only as useful reference material for
+dispatch, workspaces and reconciliation. OpenAI describes it as a reference
+implementation that is not intended to be maintained as a standalone
+product. Do not run a Symphony baseline, inspect/fork/vendor its implementation
+as an integration task, add it as a dependency or introduce a tracker/service
+for it. The live comparison is between direct Codex surfaces, not orchestrators.
+Select App Server if its lifecycle control reduces residual complexity and
+it satisfies the existing guarantees; otherwise select the simpler qualifying
+CLI. A missing feature or unqualified transport is a gap, not permission to
+weaken the acceptance floor. Implement only one selected surface in F1.
 
 All live runs must use a separately provisioned, demonstrably adequate
 isolated environment, an authorized model route, enforceable resource
@@ -183,9 +194,9 @@ missing authority is a real blocker, not permission.
 The acceptance floor is unchanged. Codex owns its inner engineering loop;
 the controller owns policy, the project ledger, evidence acceptance and
 effects that cross the attempt boundary. Use one authoritative dispatcher
-and reconcile before retrying. Symphony is a candidate for reuse, not a
-required service, and its ordinary workspace/retry behavior is not presumed
-safe for this profile. If direct Codex plus minimal SQLite domain state
+and reconcile before retrying. Symphony is reference material only;
+no implementation dependency or execution experiment is required. If direct
+Codex plus minimal SQLite domain state
 satisfies the requirements, do not add a second workflow engine. A blocked
 baseline does not prevent safe bootstrap or static preparation, but it does
 not establish F1 qualification.

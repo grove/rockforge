@@ -10,10 +10,13 @@ factory. Do not report planned functionality or unexecuted checks as working.
   small, with one authoritative state machine. Start with one repository and one
   coding adapter. Add abstractions only for a second concrete use or a measured
   limitation.
-- Start with F1.0: establish the protected Codex baseline and evaluate native
-  Goals/CLI/app-server and Symphony reuse. Delegate the inner engineering
-  loop to Codex. Implement only measured gaps in factory guarantees; do not
-  duplicate harness context, planning, tools or repair loops.
+- Start with F1.0: establish the protected direct Codex CLI baseline and
+  qualify App Server as the preferred integration candidate; reuse native
+  Goals where supported. Choose the simplest qualifying surface. Symphony
+  is reference material only: do not fork, vendor, depend on or run it.
+  Delegate the inner engineering loop to Codex. Implement only measured gaps
+  in factory guarantees; do not duplicate harness context, planning, tools
+  or repair loops.
 - Use Python, uv, Pydantic, one qualified Codex integration and Pydantic AI for
   bounded reasoning as its roles enter F3. Keep standard SQLite and local
   artifacts. DBOS is optional, only for a residual gap and a passing comparative

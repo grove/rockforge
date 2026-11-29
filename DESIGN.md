@@ -243,7 +243,7 @@ useful delivery continues, not by the number of agents or reviews.
 | --- | --- | --- |
 | Language | Python, uv dependency lock, Pydantic boundary models and ordinary typed domain logic | Profiling or deployment requirements show a concrete limitation |
 | Durable execution | Harness-native lifecycle and recovery where qualified, minimal SQLite domain ledger/effect journal and OS supervision; DBOS only for a demonstrated residual gap and passing comparison | F1.0 capability evidence or a measured recovery/maintenance problem |
-| Coding agent | Pinned Codex; select the simplest qualifying noninteractive CLI or app-server integration in F1.0, reuse native goals and sessions where available; installation-owned metered gateway boundary | Another surface or adapter measurably improves acceptance quality, recovery or cost |
+| Coding agent | Direct pinned Codex App Server is the preferred integration candidate; noninteractive CLI is the simple baseline and fallback; reuse native Goals and sessions where supported and qualified; installation-owned metered gateway boundary | F1.0 shows that the CLI suffices or another surface measurably improves acceptance quality, recovery or cost |
 | Reasoning framework | Pydantic AI for bounded planning, direction, diagnosis and independent mission assurance; initially one pinned model configuration, introduced when the role is needed | Measured quality, cost or lifecycle limitations |
 | Knowledge and evidence | Standard SQLite with explicit knowledge revisions and provenance; Git for code, designs and reusable assets; immutable local artifacts | Demonstrated retrieval, collaboration or storage bottleneck |
 | Evaluation | pytest, focused fault injection and property-based tests (Hypothesis where useful); protected executable oracles | A measured evaluation need |
@@ -315,11 +315,17 @@ installation, authority, state, dependency pins and release lifecycles. Preserve
 the prepared-project handoff. Reuse proven patterns and conformance fixtures,
 not a shared framework, live database or runtime dependency.
 
-F1.0 starts with a pinned Codex baseline (including Goals where supported),
-evaluates the CLI/app-server and existing Symphony mechanisms, and maps
-observed capabilities to the required F1 contracts. Reuse session
-continuation, interruption and recovery rather than reconstructing harness
-internals. A persistent thread is not authoritative project state; its
+F1.0 starts with a pinned direct Codex CLI baseline (including native Goals
+where the selected surface supports them), then evaluates direct App Server
+as the preferred application integration. Map observed capabilities to the
+required F1 contracts. Prefer App Server for its structured lifecycle, thread
+and turn events, interruption and resumption when the pinned version and
+qualified transport support the required behavior. Select the CLI instead
+if it provides the necessary guarantees with less complexity or the App
+Server route cannot be qualified. Reuse native session continuation,
+interruption and recovery rather than reconstructing harness internals.
+Keep one selected integration in F1; a fallback is an alternative design
+choice, not automatic failover to an unqualified transport. A persistent thread is not authoritative project state; its
 completion or usage report cannot certify the candidate, guarantee a hard
 installation spending limit or reconcile arbitrary external effects.
 A workspace is not by itself an isolation boundary.
@@ -373,13 +379,15 @@ budget rules. Neither reasoning agents nor coding harnesses may certify
 their own output. Add a second harness only for a demonstrated benefit, with
 independent conformance; ACP and MCP are deferred interoperability options.
 
-Evaluate [Symphony](docs/references.md#coding-agent-orchestration) in F1.0 as
-an existing orchestration option, reusable implementation and reference.
-Use selected mechanisms only behind a qualified controller-owned boundary:
-no second authoritative scheduler, autonomous retries that bypass reservations,
-or unregistered tracker/remote writes. Its normal workspace, issue and approval
-policy may differ from this factory's. If direct Codex plus a thin controller
-suffices, do not adopt Symphony as a dependency. Defer Microsoft Agent Framework, Temporal,
+Use [Symphony's specification](docs/references.md#coding-agent-orchestration)
+as reference material only for dispatch, workspaces and reconciliation
+patterns. OpenAI explicitly positions Symphony as a reference implementation,
+not a maintained standalone product. Do not depend on, fork, vendor or run
+Symphony as part of F1.0 or the factory; no Symphony integration spike is
+required. Build the thin controller around direct Codex, not an additional
+orchestrator. No second authoritative scheduler, autonomous retries that
+bypass reservations, or unregistered tracker/remote writes.
+Defer Microsoft Agent Framework, Temporal,
 Durable Task, ACP, MCP, Dolt/DoltLite, PostgreSQL, vector search, dashboards and
 OpenTelemetry until an observed problem justifies them. Retain explicit knowledge
 revisions, provenance, counterevidence and invalidation in standard SQLite;
@@ -1079,8 +1087,9 @@ Bind it to job identity, allowed provider/model/protocol, request/time/output
 limits and resource reservation. Reject arbitrary destinations, credential
 overrides, unapproved tools and generic forwarding; redact logs, meter requests,
 revoke at stop/expiry and reconcile in-flight exposure. A Unix socket or
-isolated local bridge is acceptable only when tested with the actual pinned
-Codex CLI and runtime. The gateway is not a general HTTP tunnel.
+isolated local bridge is acceptable only when tested with the selected pinned
+Codex integration (App Server or CLI) and runtime. The gateway is not a
+general HTTP tunnel.
 
 Verification workers use network-disabled containers, read-only prepopulated
 dependency caches and no model credentials. Coding workers have no direct
