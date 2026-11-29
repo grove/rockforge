@@ -59,6 +59,80 @@ fast failure tests, but its adapter acceptance also requires a real bounded
 invocation. F2's integration behavior requires a disposable GitHub repository
 with the actual intended rules; a mocked API alone cannot establish it.
 
+### Bounded F1 formal verification pilot
+
+Keep F1.0 and the delivery order unchanged. Formal verification is an additional
+way to challenge existing guarantees, not a new factory capability, a new
+qualification gate or a reason to expand the controller. Use the F1.0-selected
+residual mechanisms rather than model a workflow the harness already owns.
+
+**F1.1 — predicate tests.** Where practical, keep deterministic admission,
+authority, evidence selection and acceptance predicates pure and test them with
+generated inputs and observation sequences. Cover the intersection of grants,
+unknown/stale/unregistered evidence, pass/fail/pass without independent
+resolution, the distinct task/dependency/full all-of predicates and preservation
+of established regression obligations. Use existing test tooling first;
+Hypothesis is a test-only option if it simplifies meaningful coverage. Retain
+minimal counterexamples as ordinary regression tests.
+
+**F1.2 — optional, timeboxed model-checking experiment.** After F1.0, alongside
+implementation of the selected ledger, try a small TLA+/TLC model in
+`verification/f1/` (specification, configuration and reproduction notes).
+Limit the initial experiment to one bounded engineering task with a predeclared
+effort/compute allowance and stop condition; do not delay F1 delivery for the
+experiment. Model only two dependent tasks, one permitted active worker,
+bounded attempt generations, revision-bound evidence, reservations, uncertain
+launch/effects, cancellation and crash/restart. Treat SQLite transactions and
+provider observations as explicit assumptions, not proven external behavior.
+Keep relevant state reads, guards and writes within the actual atomic
+transaction; a pure predicate alone is not an enforcement boundary.
+
+| ID | Invariant to check within the model | Example deliberate defect |
+| --- | --- | --- |
+| INV-01 | Dispatch requires current effective authority and applicable restrictions permit it | Admit a task that widens its grant |
+| INV-02 | Missing, stale or unresolved contradictory evidence cannot qualify a requirement or unlock affected dependent work | Treat a later pass as resolution of a failure |
+| INV-03 | Only the current authorized attempt generation can commit results | Accept a result from an old generation |
+| INV-04 | Accounted consumption plus outstanding reserved exposure stays within the modeled allowance; unknown exposure is retained | Release a reservation on timeout while the effect remains uncertain, then admit more work |
+| INV-05 | An ambiguous effect cannot be blindly reissued | Relaunch an uncertain worker without authoritative reconciliation |
+| INV-06 | Successful completion requires all current mandatory evidence, quiescence and no unresolved effects or containment obligations | Complete while a worker or effect is unresolved |
+
+Use the existing [task lifecycle](../DESIGN.md#mission-and-task-states),
+[recovery rules](../DESIGN.md#durable-state-without-a-workflow-platform),
+[resource accounting](../DESIGN.md#capacity-and-cost) and
+[current evidence contract](project-contract.md#current-evidence-and-contradictory-observations)
+as the normative sources. Model authority at dispatch, distinguish historical
+outcomes from current qualification, and allow safe blocking when external
+observations are unavailable. A real strict monetary cap still requires the
+F1.3/F2.4 service-boundary evidence; no model proves a provider's billing or
+isolation guarantees.
+
+For the pilot to be useful:
+
+- Pin the checker version and finite configuration, record the exact command,
+  explored bounds, verdict, assumptions, runtime and any counterexamples.
+  Check normal successful progress is reachable and each deliberate defect
+  produces an expected counterexample; a vacuous safety result is insufficient.
+- Have a non-author independently challenge the correspondence between the
+  model, existing contracts and selected implementation. Replay useful
+  counterexample traces and generated state/event sequences against the actual
+  Python/SQLite controller, including crash/restart and invalidation cases.
+- Record discoveries, retained tests, effort and expected upkeep against the
+  ordinary transition/fault-test baseline. Distinguish model-check results from
+  implementation conformance and operational qualification. A timeout or
+  incomplete run is not a passing check.
+
+If the pilot is inconclusive, too expensive or redundant, stop and retain
+useful findings; F1's existing acceptance remains mandatory. Address concrete
+contract violations through the normal implementation/review path regardless
+of whether the model is retained. If independently justified, retain the
+smallest useful model and exercise it and its conformance tests through the
+existing protected-check mechanism at F1.4; pin the checker, specification
+and assumptions, protect them from candidate weakening and use the existing
+acceptance-change procedure. No production dependency, additional agent role,
+shared verification framework, mandatory prover infrastructure, or F2 merge
+protocol in this pilot. See [AI-assisted formal verification research](https://www.anthropic.com/research/formal-verification)
+for motivation, not qualification evidence.
+
 ### F3–F5 work packages
 
 Implement these in the order of their dependencies, splitting them into small
