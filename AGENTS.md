@@ -40,9 +40,13 @@ factory. Do not report planned functionality or unexecuted checks as working.
   Exhaust reasonable authorized recovery alternatives within the existing
   allowance, record genuine blockers and continue independent authorized work.
   This file does not provision credentials or authorize a running deployment.
-- Respect the project constitution: preserve protected requirements, but
-  allow independently qualified choices inside explicitly delegated ranges.
-  Do not confuse a roadmap or failed architectural hypothesis with an invariant.
+- Respect the prepared design and project constitution: product requirements,
+  architecture, binding decisions, interfaces and technology constraints are
+  established upfront. Decompose and sequence execution within the prepared
+  roadmap; make local implementation choices and independently qualify only
+  explicitly delegated material adjustments. Do not reopen binding decisions,
+  infer authority from missing detail, or redesign a project to escape failure.
+  Document design conflicts with evidence and continue independent eligible work.
 - Treat verification assurance and organizational fixtures as part of the
   relevant gate. Retain counterexamples, use independent evidence, and never
   allow candidates to edit their own scoring or qualification rules. Measure

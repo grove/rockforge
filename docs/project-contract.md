@@ -10,8 +10,8 @@ general workflow language.
 | --- | --- |
 | Mission | A finite target, mandatory outcomes, exclusions, and completion criteria |
 | Instructions | Build conventions and how to navigate the repository |
-| Architecture | Binding contracts, compatibility promises, and permitted alternatives |
-| Roadmap | Work dependencies and the requirements each task advances |
+| Architecture and design decisions | Approved system architecture, ADRs or equivalent rationale, component boundaries, interfaces, technology constraints, compatibility promises and expressly delegated adjustment bounds |
+| Roadmap | Prepared milestones, binding dependencies and the requirements work advances; task sequencing and decomposition may be delegated |
 | Acceptance | Executable checks or explicit external evidence for each mandatory outcome |
 | Environment requirements | Toolchain, services, resource needs, and reproducible setup |
 
@@ -21,7 +21,10 @@ the same requirements into competing Markdown and YAML roadmaps. A small task
 record references the authoritative source and captures the executable acceptance
 criteria for its particular revision.
 
-Registration pins a commit and validates the project file, referenced paths,
+Registration pins a commit and approved design/decision references. Missing
+material design decisions or contradictory authority block admission of affected
+work rather than authorize agents to settle them. It validates the project file,
+referenced paths,
 environment, acceptance commands, allowed repository, and installation policy.
 F1 supports a local-only disposable Git repository identified by an
 installation-assigned local ID and approved canonical source path; no GitHub
@@ -82,28 +85,34 @@ on the controller host or substitute a different backend to obtain a pass.
 
 ### Autonomous mission boundaries
 
-Registration establishes the scope of autonomous architectural decisions,
-permitted experiment alternatives, requirements that cannot be relaxed, and
-the external inputs and standing resource envelope. Record a compact
+Registration establishes the prepared design, binding decisions, protected
+requirements and explicit adjustment bounds (permitted alternatives/ranges,
+constraints, selection criteria and evidence), external inputs and resource
+envelope. Record a compact
 [project constitution](../DESIGN.md#project-constitution-and-delegated-decisions).
-F1 records only static mandatory requirement/check mappings and protected
-scope as specified below. F3 extends the constitution to delegated product-target
-ranges, architectural choices and roadmap/implementation discretion, and adds
-revision-bound delegated change proposals
-with independent review, preserved obligations and affected-evidence
-invalidation. An unknown or contradictory classification is not an authority
-grant. Reuse referenced project documents; do not require a new TOML schema
-or duplicate their requirements. Initial F1/F2 missions
-may use a prepared task set. F3 admits planner-generated tasks, recovery and
-replanning through the same validated admission path; the authority boundary
-does not expand with autonomy.
+F1 uses static approved requirement/check mappings, pinned design references,
+protected design records, task conformance obligations and protected scope.
+F3 adds revision-bound proposals for execution replanning and explicitly
+delegated adjustments with independent design-conformance review, preserved
+obligations and affected-evidence invalidation. A proposal names the precise
+prepared grant; absent or contradictory authority grants no adjustment.
+Ordinary implementation choices remain autonomous within the prepared design.
+Product intent, binding decisions and fundamental design changes are external
+owner decisions, not factory tasks. A design conflict is reported with
+reproducible evidence and affected dependencies; independent authorized work
+continues. Reuse referenced project documents; do not require a new TOML schema
+or duplicate their requirements. Initial F1/F2 missions may use a prepared task
+set. F3 admits planner-generated tasks, recovery and replanning through the same
+validated admission path; the authority boundary does not expand with autonomy.
 
 At F3 a mission also has a predeclared progress/recovery policy and optional
 checkpoint cadence or milestone triggers. These are versioned registration
 records, not new mandatory v1 TOML fields. A checkpoint report is a projection
 of durable evidence, not an approval request. No response means continue under
 the incumbent mandate. Only authenticated steering under installation policy
-may revise authorized scope or priorities. Revisions must name the base
+may revise authorized scope or priorities. Changes to binding design or its
+adjustment bounds require a separately authorized external revision. Revisions
+must name the base
 mission/policy, preserve history and consumption, and invalidate affected
 evidence. No task, agent or external issue comment can change those permissions.
 
@@ -460,12 +469,14 @@ reconcile before dispatch. No force-push initially. See the
 
 ## 5. Evolving a registered project
 
-Ordinary patches may update implementation docs and add tests. Autonomous
-recovery and replanning retain all mandatory obligations and the original
-resource consumption; a stalled task is not permission to weaken the project
-contract. A changed mission,
-required suite, protected oracle, workflow, or recipe creates a proposed contract
-revision. It cannot retroactively qualify the patch that changed it. Use the
+Ordinary patches may update implementation docs and add tests, but may not
+change binding design records. Autonomous recovery and replanning retain all
+mandatory obligations, binding architecture and original resource consumption;
+a stalled task is not permission to weaken the contract or rewrite the design.
+A changed mission, binding design or adjustment bounds, required suite,
+protected oracle, workflow, or recipe creates a proposed contract revision.
+Changes to prepared design require external owner authorization through
+installation policy before execution; an agent conflict report is not authority. It cannot retroactively qualify the patch that changed it. Use the
 separate acceptance-change workflow in [the design](../DESIGN.md#4-project-contract-and-authority),
 or leave that work blocked while the initial frozen-contract profile applies.
 
