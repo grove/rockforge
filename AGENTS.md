@@ -20,7 +20,7 @@ Never weaken correctness, security, independent checks or mandatory guarantees.
   or second scheduler. DBOS is conditional; Pydantic AI reasoning enters F3.
 - Enforce the design's isolation, pinned profiles, metering, protected
   acceptance and external-effect reconciliation rules. No agent may grant
-  authority, access credentials, certify its own output or widen scope.
+  authority, access installation credentials, certify its own output or widen scope.
   Persist intent before external effects; reconcile uncertainty before retry.
 - Use native macOS/Linux controllers and qualified disposable Linux workers.
   Never run candidate code in the controller or weaken isolation for convenience.
@@ -29,8 +29,8 @@ Never weaken correctness, security, independent checks or mandatory guarantees.
   independent eligible work. No routine human approval; changes outside
   delegation need separate authority. Domain checks belong in Rockstream.
 - Use an isolated branch and focused PR; respect protections and independent
-  review. Reject unrelated features, speculative generality and unsupported
-  review findings. Do not bypass checks or invent approval.
+  review. Reject unrelated features and speculative generality; ground bloat
+  findings in concrete cases. Do not bypass checks or invent approval.
 - Test the affected behavior and required negative/recovery cases, including
   real external semantics where mocks cannot establish them. Retain useful
   counterexamples. Report actual commands, versions, results and limitations;

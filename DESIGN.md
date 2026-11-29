@@ -979,6 +979,115 @@ improvement in developing a distinct later capability, net of adaptation and
 upkeep. Retain failures and alternative explanations; simplify or retire
 obsolete optional assets without weakening mandatory controls or evidence.
 
+### Operational continuity and incidents
+
+Provision an explicit recovery envelope before unattended execution: supported
+credential lifetimes and renewal path, disk/artifact/backup capacity, pinned
+tool/dependency availability, health deadlines, provider retry and fallback
+rules, and resources for reconciliation and cleanup. F1/F2 exercise bounded
+local health checks, storage-pressure refusal, expiry, and restart; use
+short-lived GitHub App credentials renewed outside workers and provider
+credentials renewed only through an authorized mechanism. Verify effective
+scope after renewal. Never let a worker obtain the renewal root or invent a
+credential when rotation fails.
+
+A trusted supervisor or controller health path observes stalled jobs, failed
+backups, disk/resource pressure, unavailable services, suspect credentials
+and integrity violations. Apply bounded retries or authorized fallback,
+quarantine affected workers/artifacts, stop affected privileged dispatch,
+reconcile unknown effects, preserve evidence and emit a redacted incident
+record. Re-admit work only after the affected trust boundary is re-established
+and necessary checks rerun. Do not automatically erase evidence, broaden
+permissions or expose secrets to diagnose an incident. A suspected compromise
+of the root authority must fail closed and requires an independently trusted
+recovery path; it is not a normal autonomous code repair.
+
+By F4, exercise replacement-host restore, fencing of the old installation,
+backup/evidence integrity and reconstruction of post-snapshot effects and
+spend, plus dependency/toolchain availability and supported credential renewal.
+Automatic replacement requires independently provisioned compute and recovery
+authority; F4 does not require distributed scheduling or automatic failover.
+Losing every authorized provider, credential, or recovery resource is a real
+external boundary. Record whether a failure was autonomously recovered,
+correctly contained or dependent on external authority, rather than calling
+all safe stops availability successes.
+
+## 8. Isolation and credentials
+
+The controller and its state/credential directory are outside all job mounts.
+Workers use standalone disposable clones/exports with private Git metadata,
+never mounted host worktrees or shared Git object directories/alternates.
+Use trusted export/clone without hardlinks, inherited hooks, credential helpers,
+credential-bearing remotes or untrusted configuration. No host Docker socket,
+privileged container, host home, controller state, signing key, production
+credential or GitHub write token is available to project code.
+
+A coding worker exports a bounded patch/tree against its assigned base.
+Validate changed paths, file types, size/count, rename/delete endpoints and
+final tree; reject traversal, metadata tricks, unexpected gitlinks/submodules,
+`.gitmodules` changes and protected paths. The initial profile rejects all
+symlinks and submodules. Reconstruct in a fresh controller-owned repository
+with hooks, filters and external helpers disabled; never import worker Git
+objects/configuration, execute candidate code there or follow worker paths.
+Only the controller creates/publishes the verified commit. Verification uses
+fresh disposable candidate execution environments.
+
+Use a scoped GitHub App held by the controller for content/PR writes and the
+gate check, no Administration write or bypass. Read-only rule permissions
+are allowed as required by the supported profile. F1–F4 trust the pinned
+controller; F5 adds the separate authority boundary. F2 must demonstrate that
+workers cannot forge the gate or merge their own changes.
+
+F1.3 qualifies the smallest installation-owned metered model gateway
+implementation or reusable component that meets the following contract;
+provider credentials remain outside worker mounts and environments. Each coding job gets only a revocable
+job-scoped gateway capability; treat it as exposed to all job subprocesses.
+Bind it to job identity, allowed provider/model/protocol, request/time/output
+limits and resource reservation. Reject arbitrary destinations, credential
+overrides, unapproved tools and generic forwarding; redact logs, meter requests,
+revoke at stop/expiry and reconcile in-flight exposure. A Unix socket or
+isolated local bridge is acceptable only when tested with the selected pinned
+Codex integration (App Server or CLI) and runtime. The gateway is not a
+general HTTP tunnel.
+
+Verification workers use network-disabled containers, read-only prepopulated
+dependency caches and no model credentials. Coding workers have no direct
+external egress or host networking; expose only the job gateway endpoint
+through an enforceable boundary. Before real F1 coding work, demonstrate
+CLI/runtime compatibility on actual Linux workers in each claimed host
+profile (including the macOS VM transport): structured output, cancellation,
+endpoint authentication, subprocess exposure, direct network denial,
+unauthorized route/model rejection, conservative request accounting and
+unknown usage. If unsupported, stop and revise adapter/transport; never
+silently inject raw provider keys or disable the sandbox. Stage offline
+dependencies through trusted provisioning. Separate scoped service/cloud
+test jobs are explicitly registered exceptions, not implicit egress grants.
+
+Pin worker images, locks and executable dependency sources. Changes to
+dependencies, toolchains, CI runners or model configuration require impact
+review and affected rechecks. Private source leaves only through registered
+destinations. Verify retained artifact integrity and redact/restrict evidence.
+
+All issue bodies, source files, dependency logs, and model outputs are untrusted.
+Use argument arrays for subprocesses, never interpolate issue text into shell
+commands; validate paths and extracted artifacts against traversal and symlinks.
+Prompt-injection resistance comes from capability boundaries as well as clear
+instructions. A model review alone does not enforce security.
+
+The initial container profiles share the Linux worker kernel (the VM kernel
+on macOS) and are not advertised as hostile multi-tenant isolation. Use
+dedicated compute for sustained service and upgrade to appropriately isolated
+disposable VMs before accepting that threat model. Do not execute arbitrary public PR code
+on a persistent privileged runner. Candidate publication is an execution
+boundary, even for an unchanged workflow or a checked PR that will not merge.
+Before any triggering write, enforce the registered [downstream effect profile](docs/project-contract.md#publication-and-downstream-effect-profile),
+including recursively triggered workflows/integrations, credentials, runner
+privileges, artifacts/caches, permitted external destinations and release or
+deployment effects. Candidate CI is unprivileged and disposable; cloud
+qualification runs in a separate explicitly scoped environment with cleanup
+limits. Unknown or excessive downstream authority blocks the triggering
+write, not just the later acceptance gate.
+
 ## 9. Planning, decisions, and qualification
 
 Add planning after the task loop is proven. The planner proposes a small ready
@@ -986,8 +1095,9 @@ frontier from unmet mission requirements. Before admitting a change, use current
 admissible evidence or run the registered checks on the incumbent. If all
 applicable capability predicates already pass, retain the evidence and schedule
 no implementation task or PR; if only partly satisfied, address the remaining
-gap. Missing, stale or contradictory evidence cannot justify abstention.
-This F3 planning rule needs no new task outcome or F1/F2 transition. The controller checks schema, dependency acyclicity,
+gap. Missing, stale or contradictory evidence cannot establish satisfaction;
+obtain valid evidence or report a blocker. This F3 planning rule needs no new
+task outcome or F1/F2 transition. The controller checks schema, dependency acyclicity,
 scope, budget, and duplicate identities; an independent planning review checks
 coverage and whether acceptance matches the requirement. Semantic correctness
 of a plan is not something schema validation can prove.
@@ -1004,8 +1114,8 @@ critical path before creating more parallel work.
 At F3 justify dependencies by the needed capability/evidence; challenge missing
 or unnecessary edges and split obligations. Bound each task by required outcome,
 acceptance, exclusions and allowance; stop at the smallest sufficient change.
-Review extra scope against actual need, not patch size. Enforce safety, ownership and
-resource restrictions separately, including serialized integration. Continue
+Review extra scope against actual need, not patch size. Enforce safety,
+ownership and resource restrictions separately, including serialized integration. Continue
 independent eligible work; concurrency remains conditional at F4.
 
 Execution plans and candidates must conform to the prepared architecture and
