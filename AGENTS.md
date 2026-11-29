@@ -6,6 +6,14 @@ Read [README.md](README.md), [DESIGN.md](DESIGN.md),
 contracts. This repository currently contains a design, not an implemented
 factory. Do not report planned functionality or unexecuted checks as working.
 
+**Simplicity is a design constraint.** Eliminate unnecessary work first, then
+simplify, reuse, and use direct code before adding agent orchestration. Prefer
+the smallest solution that satisfies the current requirements. Add complexity
+only for a concrete obligation or demonstrated limitation; compare against
+no change and count lifetime implementation, verification, operation and upkeep.
+Remove obsolete code, rules and abstractions within authority. Never weaken
+correctness, security, independent verification or mandatory guarantees.
+
 - Implement the next runnable increment. Keep the deterministic controller
   small, with one authoritative state machine. Start with one repository and one
   coding adapter. Add abstractions only for a second concrete use or a measured
