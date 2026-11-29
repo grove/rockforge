@@ -1,9 +1,11 @@
 # Implementation plan
 
-Status: F0 passed independent follow-up and is closed; all eleven findings
-were accepted on corrected revision `3e735cba5b8ebf5d49b9723e45829c0449cdeec9`.
-See [the F0 review record](f0-review.md) for provenance and dispositions.
-F1.1 is next; F1 onward is unimplemented. Gate
+Status: F0 reopened after a second independent conditional pass on revision
+`d0d1f985ee2004529b1a3cc7141203304610bde7`; the previous PASS remains historical evidence.
+See [the F0 review record](f0-review.md) for the six proposed dispositions.
+F1.1 can proceed once its immediate contract clarifications are accepted;
+the other dispositions must be accepted before the affected gates.
+F1 onward is unimplemented. Gate
 names describe evidence to obtain, not configured capabilities or a delivery
 forecast. Start with the next runnable behavior, and keep each implementation PR
 focused on one behavior and its meaningful failure cases. Sustained unattended
@@ -37,14 +39,14 @@ These are work packages to turn into small issues, not a fixed staffing plan.
 
 | ID | Scope | Dependencies | Concrete acceptance |
 | --- | --- | --- | --- |
-| F1.1 | Typed minimal local registration, static mandatory requirement/check mapping, protected paths, task/result records, TOML validation and bootstrap/test entry points | F0 | Complete local fixture loads without GitHub ID; reject unknown fields, unsafe paths, ambiguous authority, omitted checks and widened scope; no delegated-choice engine; reproducible Linux setup |
-| F1.2 | SQLite mission/task/attempt/effect states, operational restrictions, evidence ordering and reconciliation | F1.1 | Transition conformance, atomic claims/reservations, cancellation and late effects, retry/wait/reopen, pre-launch identity, restart/stale-result rejection; no external call in transaction; backup rejects missing evidence |
-| F1.3 | Standalone disposable clone launcher, sanitized patch extraction, thin model gateway and pinned Codex adapter | F1.2 | Prove gateway/CLI/runtime compatibility, deny direct egress and unauthorized routes, verify credential isolation and accounting; reject unsafe patches, handle malformed output/timeouts/cancellation/orphans; real bounded invocation or explicit blocker |
-| F1.4 | Protected baseline execution, trusted observations, negative controls and retained evidence | F1.3 | Reject protected/transitive input edits before verification/push; known-good passes, known-bad and fake-success/weak-checker candidates fail; independent evidence binds exact tree; record in-process limits |
-| F2.1 | Owned candidate branch/PR publication and effect reconciliation | F1.4 | Persist local-verification and publication sub-phases/checkpoints; enforce local path/baseline gate before every push including after restart; deterministic identity reused across repairs; lost response finds exact owned PR; collisions and unexpected remote state block |
-| F2.2 | Required CI then separate review and repair loop | F2.1 | Persist CI and review sub-phases/checkpoints; restart/resume from waiting revalidates exact identity/evidence and skips only still-valid completed stages; collect CI excluding final gate/approvals before review; invalidate on relevant change; repair within original allowance |
-| F2.3 | Protected integration and post-merge observation | F2.2 | Verify effective rules, permissions and approval profile; reject stale head/base, missing/skipped/wrong-source checks; confirm actual merge/tree; distinguish transient observation waits from confirmed regression and contain without duplicate merge |
-| F2.4 | Operational qualification of the first release | F2.3 | Restore an older backup with the old installation fenced; reconstruct later effects/usage or block; metering, isolation, supported credential expiry/renewal, disk pressure and exhausted-budget behavior verified; run one real eligible project task unattended |
+| F1.1 | Typed minimal local registration, static mandatory requirement/check mapping, protected paths, task/result records, TOML validation and bootstrap/test entry points | F0 (immediate contract disposition accepted) | Complete local fixture loads without GitHub ID; reject unknown fields, unsafe paths, ambiguous authority, omitted checks and widened scope; validate fixed all-of completion predicates and check trust assumptions; distinguish task/candidate acceptance from integrated qualification; no delegated-choice engine; reproducible Linux setup |
+| F1.2 | SQLite mission/task/attempt/effect states, operational restrictions, evidence ordering and reconciliation | F1.1 | Transition conformance, atomic claims/reservations, cancellation and late effects, retry/wait/reopen, pre-launch identity, restart/stale-result rejection; enforce quiescent completion, separate outstanding observation/containment obligations and current qualification; no external call in transaction; backup rejects missing evidence |
+| F1.3 | Standalone disposable clone launcher, sanitized patch extraction, thin model gateway and pinned Codex adapter | F1.2 | Prove gateway/CLI/runtime compatibility, deny direct egress and unauthorized routes, verify credential isolation and accounting; reserve bounded exposure of all applicable billable effects, refuse unbounded strict-budget effects; reject unsafe patches, handle malformed output/timeouts/cancellation/orphans; real bounded invocation or explicit blocker |
+| F1.4 | Protected baseline execution, trusted observations, negative controls and retained evidence | F1.3 | Reject protected/transitive input edits before verification/push; known-good passes, known-bad and fake-success/weak-checker candidates fail; enforce registered check assurance floor, including independent external observation where candidate interference can invalidate required evidence; bind evidence to exact tree and restrict claims to demonstrated trust scope |
+| F2.1 | Owned candidate branch/PR publication and effect reconciliation | F1.4 | Persist local-verification and publication sub-phases/checkpoints; enforce local gate and billable-effect admission before every push including after restart; preflight PR-only/exclusive integration authority before enabling merge; deterministic identity reused across repairs; lost response finds exact owned PR; collisions and unexpected remote state block |
+| F2.2 | Required CI then separate review and repair loop | F2.1 | Persist CI and review sub-phases/checkpoints; restart/resume revalidates exact head/base/CI checkout/tested tree and evidence; skip only valid stages; collect supported head or verified synthetic merge CI excluding final gate/approvals before review; invalidate on relevant change; repair within original allowance |
+| F2.3 | Protected integration and post-merge observation | F2.2 | Demonstrate exclusive PR-only integration and reject other actors, direct pushes, stale same-SHA gate, cancelled authorization, stale head/base, missing/skipped/wrong-source checks; reconcile issued merges; confirm actual merge/tree and required observations; distinguish transient waits from regression, retain obligations without duplicate merge |
+| F2.4 | Operational qualification of the first release | F2.3 | Restore older backup with old installation fenced; reconstruct later effects/usage or block; demonstrate full mission budget across model, CI, infrastructure, external services, storage and cleanup where strict cap claimed; isolation, credential expiry/renewal, disk pressure and exhausted-budget behavior verified; real eligible task unattended |
 
 Durability, isolation, and resource limits are part of the first runner. They are
 not deferred until after agents have write authority. F1 can use a fake agent for
@@ -92,11 +94,12 @@ unnecessary for the initial operator.
 
 Before a live mission, provisioning must establish:
 
-- Registered mission/acceptance revisions, static requirement/check mapping, protected inputs, and
+- Registered mission/acceptance revisions, static requirement/check mapping and
+  completion predicates, check trust assumptions, protected inputs, and
   a finite resource allowance with verification, recovery and cleanup reserves.
 - Model gateway compatibility, pinned tool image, enforced worker network
   boundary, approved route and metering limits; strict-budget missions require
-  demonstrated hard exposure bounds. Required services are explicitly scoped.
+  demonstrated hard exposure bounds for all relevant billable services. Required services are explicitly scoped.
 - GitHub App credentials, effective branch rules, trusted gate source, and any
   distinct reviewer identity needed by existing repository policy.
 - Persistent state, consistent off-host backups, disk/artifact budgets,
@@ -145,6 +148,18 @@ Add focused F0 follow-up conformance cases at the relevant gate:
 | F2.1–F2.3 | Failed local verification: no push; CI precedes review; final gate excluded from wait; stale head/base/evidence invalidates review |
 | F2.1–F2.3 | Branch collision, unreadable rule, self-approval or incompatible approval rule: no unattended merge |
 | F3.5 | Same-model director/assurance share planted false assumption: independently score missed drift and correlated false negatives |
+
+Second independent review conformance cases (see
+[review record](f0-review.md#second-independent-review)):
+
+| Gate | Failure case and required observation |
+| --- | --- |
+| F1.1 | Missing observation, failed check, stale or mismatched revision, unjustified trust assumption, or unknown predicate cannot satisfy all-of; local task success alone cannot qualify integrated state |
+| F1.2, F2.3 | All mandatory evidence passes but optional merge is ambiguous or worker still live: no completion; inject late merge and regression after cancellation, retain historical outcome, invalidate qualification, record observation/containment obligation, freeze affected scope; no duplicate merge |
+| F1.3, F2.1, F2.4 | Model use fits cap but triggered CI/service/storage or cleanup exposure exceeds it or is unknown: no billable dispatch in strict profile; retain uncertain exposure, account without double counting, prove bounded recurring charges and cleanup |
+| F1.4 | Candidate compromises in-process checker or fakes success: a mandatory claim requiring independent external evidence cannot pass on that output; reject unsupported assurance scope |
+| F2.2–F2.3 | Check is attached to expected head but CI checked out wrong commit; synthetic merge has wrong base/parents/tree; same tree with revision-sensitive evidence: withhold review/gate or rerun affected checks; verify actual merge and observe actual merged revision |
+| F2.3 | Other actor attempts merge/direct push; old passing gate on same SHA under new policy; cancel after gate publication before dispatch; invalidate or block and reconcile; if dispatch already won, reconcile late success/failure and contain as needed |
 
 Also test the gate itself: removing a necessary check, inventing a passing
 artifact, or accepting a stale review must be detected. Log redaction and artifact
