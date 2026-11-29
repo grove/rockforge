@@ -40,7 +40,7 @@ an incomplete design is not delegation. A mission names mandatory outcomes
 separately from optional improvements; the planner cannot quietly omit
 mandatory work to report completion. Distinguish evidence of technical
 correctness from evidence that the result serves its intended use. Report
-credible value or requirement concerns through the existing steering path;
+credible value or requirement concerns in existing findings or steering reports;
 do not invent customer evidence or alter the prepared mandate.
 
 A complementary objective is to increase the ability to deliver subsequent
@@ -1216,8 +1216,8 @@ trends indicate deterioration. Check combined public paths, protected
 invariants, coupling, accumulated technical debt, regression history and
 coverage gaps, not merely per-PR correctness. Challenge prior conclusions and
 whether checks and metrics still represent the intended outcomes. Record
-findings with evidence; admit corrective work using the normal task policy and preserve mandatory
-requirements. Review cannot authorize weaker acceptance or evade an unresolved
+findings with evidence; admit corrective work using the normal task policy
+and preserve mandatory requirements. Review cannot authorize weaker acceptance or evade an unresolved
 blocking finding. A fresh agent must be able to resume meaningful work from
 the durable handoff without the previous agent's conversation.
 
