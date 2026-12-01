@@ -11,9 +11,11 @@ engineering feedback loop. Given a registered repository, a finite mission,
 acceptance criteria, credentials, and resource limits, Rockforge selects and
 replans execution within the prepared design, invokes agents,
 checks and integrates changes, repairs regressions, and evaluates completion.
-The target is zero required human interventions over long-running missions.
-Optional external assessment and steering are strategic inputs, never routine
-approvals or prerequisites for continued authorized execution.
+The target is zero required human interventions over long-running missions,
+while remaining observable, interruptible and recoverable. Autonomy serves the
+owner's intended outcomes, not activity. Optional external assessment and
+steering are strategic inputs, never routine approvals or prerequisites for
+continued authorized execution.
 
 The first useful product is **one existing, well-scoped task taken to an
 independently checked merge without human intervention**. This is an intermediate
@@ -36,7 +38,10 @@ adjustments, provided the permitted alternatives or ranges, constraints,
 selection criteria and evidence requirements are prepared upfront. Silence or
 an incomplete design is not delegation. A mission names mandatory outcomes
 separately from optional improvements; the planner cannot quietly omit
-mandatory work to report completion.
+mandatory work to report completion. Distinguish evidence of technical
+correctness from evidence that the result serves its intended use. Report
+credible value or requirement concerns in existing findings or steering reports;
+do not invent customer evidence or alter the prepared mandate.
 
 A complementary objective is to increase the ability to deliver subsequent
 authorized work. Accumulate useful engineering assets, turn them into
@@ -1114,9 +1119,11 @@ critical path before creating more parallel work.
 At F3 justify dependencies by the needed capability/evidence; challenge missing
 or unnecessary edges and split obligations. Bound each task by required outcome,
 acceptance, exclusions and allowance; stop at the smallest sufficient change.
-Review extra scope against actual need, not patch size. Enforce safety,
-ownership and resource restrictions separately, including serialized integration. Continue
-independent eligible work; concurrency remains conditional at F4.
+Prefer small independently useful increments for fast feedback and clear,
+changeable interfaces over speculative extensions. Review actual need and
+maintainability, not patch size. Enforce safety, ownership and resource
+restrictions separately, including serialized integration. Continue independent
+eligible work; concurrency remains conditional at F4.
 
 Execution plans and candidates must conform to the prepared architecture and
 binding decisions. Ordinary implementation choices need no separate design
@@ -1207,9 +1214,10 @@ reviews at selected
 milestones, on relevant invariant changes, and when progress or verification
 trends indicate deterioration. Check combined public paths, protected
 invariants, coupling, accumulated technical debt, regression history and
-coverage gaps, not merely per-PR correctness. Record findings with evidence;
-admit corrective work using the normal task policy and preserve mandatory
-requirements. Review cannot authorize weaker acceptance or evade an unresolved
+coverage gaps, not merely per-PR correctness. Challenge prior conclusions and
+whether checks and metrics still represent the intended outcomes. Record
+findings with evidence; admit corrective work using the normal task policy
+and preserve mandatory requirements. Review cannot authorize weaker acceptance or evade an unresolved
 blocking finding. A fresh agent must be able to resume meaningful work from
 the durable handoff without the previous agent's conversation.
 

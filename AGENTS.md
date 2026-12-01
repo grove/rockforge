@@ -11,8 +11,10 @@ the evidence and leave the code alone; partial or missing evidence is not
 success. Eliminate work, simplify, reuse, then implement directly. Add no
 speculative functionality, abstraction, dependency, option or agent role.
 Justify extra machinery by a current obligation or demonstrated limitation,
-including lifetime cost. Remove unrelated changes; stop when sufficient.
-Never weaken correctness, security, independent checks or mandatory guarantees.
+including lifetime cost. Prefer clear names, simple interfaces and small useful
+increments; make later changes easy rather than anticipating them. Remove
+unrelated changes; stop when sufficient. Never weaken correctness, security,
+independent checks or mandatory guarantees.
 
 **Stage mechanisms, not guarantees.** Implement the smallest solution that
 satisfies the current increment's full acceptance criteria. Do not introduce
